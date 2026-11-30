@@ -401,3 +401,17 @@ Elias no tiene BigQuery. Los datos se sacan de las mismas plataformas con un **A
 - **Sigue manual**: Planificador de palabras clave (mensual). Google Trends: a intentar.
 - El ID de la propiedad de GA4 va en Propiedades del script, no en el repo.
 
+
+## 14. La base: datos reales en el panel (30-nov-2026)
+
+Mientras no haya conector de Google Drive, los datos entran **subiendo el archivo al panel** (pestaña **Datos**): el Excel de la Sheet *Skullcandy · Datos SEO* (*Archivo → Descargar → Microsoft Excel*) o el `skullcandy_seo_datos.json` que deja el Apps Script en Drive. También se puede adjuntar en el chat y el agente lo carga.
+
+Al subirlo, el panel guarda en su base y calcula, solo con esas cifras:
+- **Datos**: últimos 28 días cerrados contra las mismas fechas del año pasado (clics, impresiones, CTR, posición, sesiones y venta orgánica de GA4), clics por mes contra el mismo mes del año anterior, búsquedas y páginas con más impresiones, peso de Google orgánico en sesiones y ventas por mes, visitas desde asistentes de IA, indexación.
+- **Campo de batalla**: impresiones, clics y posición de cada territorio (búsquedas que contienen sus palabras) contra el año pasado. Mientras no haya volumen del Planificador, el eje vertical usa impresiones.
+- **Radar**: lo que más se muestra (sin marca), lo que más sube contra el año pasado y las búsquedas tipo pregunta, cada una con una acción sugerida por reglas simples según su posición (defender, mejorar título y meta, reforzar la página, evaluar blog).
+- **Medición**: foto "último" y "año pasado"; la línea base se fija en la primera carga y no se pisa después.
+
+Probado de punta a punta con un archivo inventado en local (no publicado); la base publicada no tiene datos de prueba.
+
+**Más adelante (Elias)**: subir el proyecto a **Cloudflare** para que corra desde ahí. Pendiente de definir alcance.

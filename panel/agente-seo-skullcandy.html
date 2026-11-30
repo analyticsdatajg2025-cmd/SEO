@@ -8,7 +8,7 @@
   --bg:#f3f4f7; --surface:#ffffff; --sunk:#e9ebf1; --line:#d5d9e3; --fg:#161a24; --muted:#5b6275;
   --accent:#3b3fd8; --accent-ink:#ffffff; --accent-soft:#e6e7fb;
   --ok:#1f7a4d; --ok-soft:#dcf1e5; --warn:#9a5b00; --warn-soft:#fbecd2; --bad:#b4232c; --bad-soft:#fadcde;
-  --serp-title:#1a0dab; --serp-url:#1e6a39;
+  --serp-title:#1a0dab; --serp-url:#1e6a39; --s1:#3b3fd8; --s2:#c2620a;
   --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -18,12 +18,12 @@
   --bg:#12141b; --surface:#1a1d27; --sunk:#232735; --line:#323748; --fg:#e8eaf2; --muted:#9aa1b5;
   --accent:#8b8ef7; --accent-ink:#12141b; --accent-soft:#2a2c52;
   --ok:#5fcf95; --ok-soft:#173527; --warn:#f0b35a; --warn-soft:#3a2b12; --bad:#f2838a; --bad-soft:#3d1c20;
-  --serp-title:#a8b4ff; --serp-url:#7fd39d; color-scheme:dark}}
+  --serp-title:#a8b4ff; --serp-url:#7fd39d; --s1:#8b8ef7; --s2:#d48a3f; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12141b; --surface:#1a1d27; --sunk:#232735; --line:#323748; --fg:#e8eaf2; --muted:#9aa1b5;
   --accent:#8b8ef7; --accent-ink:#12141b; --accent-soft:#2a2c52;
   --ok:#5fcf95; --ok-soft:#173527; --warn:#f0b35a; --warn-soft:#3a2b12; --bad:#f2838a; --bad-soft:#3d1c20;
-  --serp-title:#a8b4ff; --serp-url:#7fd39d; color-scheme:dark}
+  --serp-title:#a8b4ff; --serp-url:#7fd39d; --s1:#8b8ef7; --s2:#d48a3f; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
@@ -151,6 +151,22 @@ textarea{resize:vertical;min-height:70px}
 .est{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .est.dom{color:var(--ok)} .est.dis{color:var(--accent)} .est.cer{color:var(--warn)} .est.con{color:var(--bad)} .est.sin{color:var(--muted)}
 
+/* Datos */
+.drop{display:flex;flex-direction:column;gap:4px;border:1.5px dashed var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;background:var(--surface);cursor:pointer}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:22px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tile b{font-size:24px;font-weight:500}
+.chart svg{width:100%;height:auto;display:block}
+.chart .ax{font-size:11px;fill:var(--muted);font-family:var(--f-mono)}
+.chart .dl{font-size:12px;font-weight:600;fill:var(--fg)}
+.chart .dl.muted2{fill:var(--muted);font-weight:500}
+.tip{position:absolute;background:var(--fg);color:var(--bg);font-size:12.5px;padding:7px 9px;border-radius:5px;pointer-events:none;min-width:130px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.dash{background:none;border-top:2px dashed;height:0}
+
 /* Calendario */
 .weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .week{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:6px}
@@ -196,6 +212,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     <a href="#radar" data-tab="radar">Radar<span class="n" id="n-radar"></span></a>
     <a href="#semana" data-tab="semana">Blogs nuevos<span class="n" id="n-semana"></span></a>
     <a href="#ajustes" data-tab="ajustes">Ajustes y técnico<span class="n" id="n-ajustes"></span></a>
+    <a href="#datos" data-tab="datos">Datos</a>
     <a href="#calendario" data-tab="calendario">Calendario</a>
     <a href="#medicion" data-tab="medicion">Medición</a>
   </nav>
@@ -211,7 +228,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtN = (n) => (n === null || n === undefined || n === "" || Number.isNaN(Number(n))) ? null : Number(n).toLocaleString("es-PE", { maximumFractionDigits: 2 });
-  const fmtFecha = (iso) => { if (!iso) return "—"; const d = new Date(iso); return Number.isNaN(d.getTime()) ? esc(iso) : d.toLocaleDateString("es-PE", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Lima" }); };
+  const fmtFecha = (iso) => { if (!iso) return "—"; const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? iso + "T12:00:00Z" : iso); return Number.isNaN(d.getTime()) ? esc(iso) : d.toLocaleDateString("es-PE", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Lima" }); };
   const nowISO = () => new Date().toISOString();
   function isoWeek(d) {
     const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -293,7 +310,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   // ---------- navegación ----------
   function route() {
     const h = (location.hash || "#radar").slice(1);
-    S.tab = ["radar", "semana", "ajustes", "calendario", "medicion"].includes(h) ? h : "radar";
+    S.tab = ["radar", "semana", "ajustes", "datos", "calendario", "medicion"].includes(h) ? h : "radar";
     S.sel = null; render();
   }
   window.addEventListener("hashchange", route);
@@ -315,6 +332,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     if (S.tab === "semana") renderList(v, blogs, "blog");
     else if (S.tab === "ajustes") renderList(v, otros, "otros");
     else if (S.tab === "radar") renderRadar(v);
+    else if (S.tab === "datos") renderDatos(v);
     else if (S.tab === "calendario") renderCal(v);
     else renderMed(v);
   }
@@ -556,10 +574,12 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   }
   function battlefield() {
     const T = S.terr.filter((t) => !t.archivado);
-    const pts = T.filter((t) => Number(t.volumen_mes) > 0 && Number(t.posicion) > 0);
+    const conVol = T.some((t) => Number(t.volumen_mes) > 0);
+    const dem = (t) => Number(conVol ? t.volumen_mes : t.impresiones) || 0;
+    const pts = T.filter((t) => dem(t) > 0 && Number(t.posicion) > 0);
     const W = 560, H = 380, L = 70, R = 16, Tp = 18, B = 40;
     const xs = (p) => { const lp = Math.log10(Math.min(100, Math.max(1, p))); return L + (1 - lp / 2) * (W - L - R); }; // posición 100 a la izquierda, 1 a la derecha
-    const vols = pts.map((t) => Number(t.volumen_mes));
+    const vols = pts.map(dem);
     const vmin = vols.length ? Math.min(...vols) : 10, vmax = vols.length ? Math.max(...vols) : 100000;
     const lo = Math.pow(10, Math.floor(Math.log10(Math.max(1, vmin)))), hi = Math.pow(10, Math.ceil(Math.log10(Math.max(vmax, lo * 10))));
     const ys = (v) => Tp + (1 - (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))) * (H - Tp - B);
@@ -574,9 +594,9 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       <text class="q" x="${L + 8}" y="${Tp + 14}">ATACAR</text><text class="q" x="${W - R - 8}" y="${Tp + 14}" text-anchor="end">DEFENDER</text>
       <text class="q" x="${L + 8}" y="${H - B - 8}">EXPLORAR</text><text class="q" x="${W - R - 8}" y="${H - B - 8}" text-anchor="end">ASEGURADO</text>
       <text class="ax" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Nuestra posición en Google (más a la derecha, mejor)</text>
-      <text class="ax" x="12" y="${(Tp + H - B) / 2}" text-anchor="middle" transform="rotate(-90 12 ${(Tp + H - B) / 2})">Búsquedas al mes</text>`;
+      <text class="ax" x="12" y="${(Tp + H - B) / 2}" text-anchor="middle" transform="rotate(-90 12 ${(Tp + H - B) / 2})">${conVol ? "Búsquedas al mes" : "Impresiones en 28 días"}</text>`;
     for (const t of pts) {
-      const [k] = estadoTerr(t); const x = xs(Number(t.posicion)), y = ys(Number(t.volumen_mes));
+      const [k] = estadoTerr(t); const x = xs(Number(t.posicion)), y = ys(dem(t));
       const r = 6 + Math.min(10, Math.sqrt(Number(t.clics) || 0) / 4);
       const anchor = x > W - 120 ? "end" : "start", dx = anchor === "end" ? -(r + 4) : r + 4;
       svg += `<circle class="pt" cx="${x}" cy="${y}" r="${r}" fill="${col[k]}"><title>${esc(t.nombre)}</title></circle><text class="pl" x="${x + dx}" y="${y + 4}" text-anchor="${anchor}">${esc(t.nombre)}</text>`;
@@ -588,6 +608,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       const st = [];
       if (fmtN(t.volumen_mes) !== null) st.push(`Demanda <b>${fmtN(t.volumen_mes)}</b>/mes ${yoy(t.volumen_mes, t.volumen_mes_prev)}`);
       if (fmtN(t.posicion) !== null) st.push(`Posición <b>${fmtN(t.posicion)}</b>${fmtN(t.posicion_prev) !== null ? ` (año pasado ${fmtN(t.posicion_prev)})` : ""}`);
+      if (fmtN(t.impresiones) !== null && !t.volumen_mes) st.push(`Impresiones (28 días) <b>${fmtN(t.impresiones)}</b> ${yoy(t.impresiones, t.impresiones_prev)}`);
       if (fmtN(t.clics) !== null) st.push(`Clics <b>${fmtN(t.clics)}</b> ${yoy(t.clics, t.clics_prev)}`);
       if (fmtN(t.clics) !== null && Number(t.volumen_mes) > 0) st.push(`Terreno ganado ≈ <b>${fmtN((Number(t.clics) / Number(t.volumen_mes)) * 100)}%</b> de las búsquedas (estimación)`);
       if (fmtN(t.ventas_org) !== null) st.push(`Venta orgánica <b>S/ ${fmtN(t.ventas_org)}</b> ${yoy(t.ventas_org, t.ventas_org_prev)}`);
@@ -595,10 +616,10 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       if ((t.busquedas || []).length) st.push(`Incluye: ${esc(t.busquedas.slice(0, 6).join(", "))}${t.busquedas.length > 6 ? "…" : ""}`);
       if (t.accion) st.push(`Próximo movimiento: <b style="font-family:var(--f-body)">${esc(t.accion)}</b>`);
       if (t.fuente) st.push(`Fuente: ${esc(t.fuente)}${t.fecha ? " · " + fmtFecha(t.fecha) : ""}`);
-      return `<div class="terr ${k}"><span class="n">${esc(t.nombre)}</span><span class="est ${k}">${lab}</span><div class="s">${st.join("")}</div></div>`;
+      return `<div class="terr ${k}"><span class="n">${esc(t.nombre)}</span><span class="est ${k}">${lab}</span><div class="s">${st.map((x) => `<span>${x}</span>`).join("")}</div></div>`;
     }).join("");
     return `<div class="metgroup"><h3>Campo de batalla</h3><p class="sources" style="margin:-4px 0 10px">Cada territorio es un grupo de búsquedas. Arriba a la izquierda está lo que más se busca y donde aún no aparecemos: ahí se ataca. La comparación con el año pasado orienta, pero no decide sola.</p>
-      <div class="field-wrap"><div class="card bf">${svg}${pts.length ? "" : `<p class="sources" style="text-align:center;margin:6px 0 0">Los puntos aparecen cuando haya datos de demanda y posición (primer ciclo).</p>`}</div>
+      <div class="field-wrap"><div class="card bf">${svg}${pts.length ? (conVol ? "" : `<p class="sources" style="text-align:center;margin:6px 0 0">Mientras no haya volumen del Planificador, el eje vertical usa las impresiones de Search Console.</p>`) : `<p class="sources" style="text-align:center;margin:6px 0 0">Los puntos aparecen al subir los datos en la pestaña Datos.</p>`}</div>
       <div class="terrs">${tiles || `<div class="empty"><h3>Sin territorios</h3><p>El agente los arma agrupando las búsquedas reales.</p></div>`}</div></div></div>`;
   }
   function renderRadar(v) {
@@ -721,6 +742,279 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     const notas = base?.notas ? Object.entries(base.notas) : [];
     if (notas.length) h += `<p class="sources">* ${notas.map(([, n]) => esc(n)).join(" · ")}</p>`;
     v.innerHTML = h;
+  }
+
+  // ---------- datos reales (importación desde la Sheet o el JSON del Apps Script) ----------
+  const D = { resumen: null, gscDia: null, gsc28: null, ga4Dia: null, ga4CanalMes: null, ga4Ia: null, idx: null, cargado: false, progreso: "" };
+  const MARCA_RE = /skull|skul|scull/i;
+  const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const toDate = (v) => {
+    if (typeof v === "number" && v > 30000 && v < 80000) { const d = new Date(Math.round((v - 25569) * 86400000)); return d.toISOString().slice(0, 10); }
+    if (v instanceof Date) return v.toISOString().slice(0, 10);
+    return String(v ?? "").slice(0, 10);
+  };
+  const toMes = (v) => { const s = toDate(v); return /^\d{4}-\d{2}/.test(s) ? s.slice(0, 7) : String(v ?? "").slice(0, 7); };
+  const n = (v) => { const x = Number(String(v ?? "").replace(/,/g, "")); return Number.isFinite(x) ? x : 0; };
+  const shiftYear = (iso, k) => { const [y, m, d] = iso.split("-").map(Number); return `${y + k}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; };
+
+  function watchDatos() {
+    if (!S.db || watchDatos.on) return; watchDatos.on = true;
+    const map = { resumen: "resumen", gsc_dia: "gscDia", gsc_28d: "gsc28", ga4_dia: "ga4Dia", ga4_canal_mes: "ga4CanalMes", ga4_ia: "ga4Ia", indexacion: "idx" };
+    for (const [doc, key] of Object.entries(map)) S.db.doc("datos/" + doc).onSnapshot((s) => { D[key] = s.exists ? s.data() : null; D.cargado = true; if (S.tab === "datos" && !S.sel) render(); }, () => {});
+  }
+
+  async function loadXLSX() {
+    if (window.XLSX) return window.XLSX;
+    await new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = ok; s.onerror = () => ko(new Error("No se pudo cargar el lector de Excel")); document.head.appendChild(s); });
+    return window.XLSX;
+  }
+  async function leerArchivo(file) {
+    const tabs = {};
+    if (/\.json$/i.test(file.name)) {
+      const j = JSON.parse(await file.text());
+      Object.assign(tabs, { gsc_dia: j.gsc?.dia, gsc_consultas_mes: j.gsc?.consultas_mes, gsc_paginas_mes: j.gsc?.paginas_mes, gsc_busqueda_pagina_28d: j.gsc?.busqueda_pagina_28d,
+        ga4_canales_dia: j.ga4?.canales_dia, ga4_paginas_organicas_mes: j.ga4?.paginas_organicas_mes, ga4_visitas_ia_dia: j.ga4?.visitas_ia_dia, indexacion: j.indexacion });
+      tabs._sitio = j.sitio; tabs._generado = j.generado;
+    } else {
+      const X = await loadXLSX();
+      const wb = X.read(await file.arrayBuffer(), { type: "array" });
+      for (const name of wb.SheetNames) tabs[name] = X.utils.sheet_to_json(wb.Sheets[name], { raw: true, defval: "" });
+    }
+    for (const k of Object.keys(tabs)) if (!k.startsWith("_") && !Array.isArray(tabs[k])) delete tabs[k];
+    if (!tabs.gsc_dia?.length && !tabs.gsc_busqueda_pagina_28d?.length && !tabs.ga4_canales_dia?.length) throw new Error("El archivo no tiene las pestañas del Apps Script (gsc_dia, gsc_busqueda_pagina_28d, ga4_canales_dia…).");
+    return tabs;
+  }
+
+  // Agrega búsqueda × página a nivel búsqueda (posición ponderada por impresiones).
+  function porBusqueda(rows) {
+    const m = new Map();
+    for (const r of rows) {
+      const q = String(r.busqueda ?? ""); if (!q) continue;
+      const o = m.get(q) || { q, clics: 0, impr: 0, posw: 0, top: null, topImpr: -1 };
+      const im = n(r.impresiones); o.clics += n(r.clics); o.impr += im; o.posw += n(r.posicion) * im;
+      if (im > o.topImpr) { o.topImpr = im; o.top = String(r.pagina ?? ""); }
+      m.set(q, o);
+    }
+    return [...m.values()].map((o) => ({ q: o.q, clics: o.clics, impr: o.impr, pos: o.impr ? o.posw / o.impr : null, pagina: o.top, marca: MARCA_RE.test(o.q) }));
+  }
+  function ventana(dias, desde, hasta) { return dias.filter((r) => r[0] >= desde && r[0] <= hasta); }
+  function sumGsc(f) { const c = f.reduce((s, r) => s + r[1], 0), i = f.reduce((s, r) => s + r[2], 0), pw = f.reduce((s, r) => s + r[4] * r[2], 0); return { clics: c, impr: i, ctr: i ? (c / i) * 100 : null, pos: i ? pw / i : null }; }
+  function sumGa4(f) { const t = (k) => f.reduce((s, r) => s + r[k], 0); const ses = t(1), comp = t(4), ing = t(5), ingT = t(8); return { ses, inter: t(2), cart: t(3), comp, ing, sesT: t(6), compT: t(7), ingT, tasa: ses ? (t(2) / ses) * 100 : null, conv: ses ? (comp / ses) * 100 : null, pct: ingT ? (ing / ingT) * 100 : null }; }
+  function accionPara(r) {
+    const p = r.pos, pag = r.pagina ? r.pagina.replace(/^https?:\/\/[^/]+/, "") || "/" : null;
+    if (p == null) return "Evaluar blog o texto de categoría";
+    if (p <= 3) return "Defender: mantener título, meta y FAQ al día";
+    if (p <= 10) return `Mejorar título y meta${pag ? " de " + pag : ""} para ganar clics`;
+    if (p <= 20) return `Reforzar ${pag || "la página"}: sección o H2 para esta búsqueda y FAQ`;
+    return "Evaluar blog nuevo o texto de categoría (hoy casi no aparecemos)";
+  }
+
+  async function importar(file) {
+    const set = (doc, data) => S.db.doc(doc).set(data);
+    const prog = (t) => { D.progreso = t; const el = $("#imp-prog"); if (el) el.textContent = t; };
+    try {
+      prog("Leyendo " + file.name + "…");
+      const T = await leerArchivo(file);
+      const hoy = nowISO().slice(0, 10);
+      // GSC por día
+      const dias = (T.gsc_dia || []).map((r) => [toDate(r.fecha), n(r.clics), n(r.impresiones), n(r.ctr), n(r.posicion)]).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0])).sort((a, b) => a[0].localeCompare(b[0]));
+      // GSC búsqueda × página 28 días
+      const qp = (T.gsc_busqueda_pagina_28d || []).map((r) => ({ periodo: r.periodo, desde: toDate(r.desde), hasta: toDate(r.hasta), busqueda: r.busqueda, pagina: r.pagina, clics: n(r.clics), impresiones: n(r.impresiones), posicion: n(r.posicion) }));
+      const act = qp.filter((r) => r.periodo === "actual"), ap = qp.filter((r) => r.periodo === "anio_pasado");
+      const qa = porBusqueda(act), qb = porBusqueda(ap), prevMap = new Map(qb.map((x) => [x.q, x]));
+      const win = act[0] ? { desde: act[0].desde, hasta: act[0].hasta } : (dias.length ? { desde: dias[Math.max(0, dias.length - 28)][0], hasta: dias[dias.length - 1][0] } : null);
+      const winAP = win ? { desde: shiftYear(win.desde, -1), hasta: shiftYear(win.hasta, -1) } : null;
+      // GA4 por día: orgánico y total
+      const g = new Map();
+      for (const r of T.ga4_canales_dia || []) {
+        const f = toDate(r.fecha); if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) continue;
+        const o = g.get(f) || [f, 0, 0, 0, 0, 0, 0, 0, 0];
+        if (String(r.canal) === "Organic Search") { o[1] += n(r.sesiones); o[2] += n(r.sesiones_interaccion); o[3] += n(r.agregar_carrito); o[4] += n(r.compras); o[5] += n(r.ingresos); }
+        o[6] += n(r.sesiones); o[7] += n(r.compras); o[8] += n(r.ingresos); g.set(f, o);
+      }
+      const ga4Dia = [...g.values()].sort((a, b) => a[0].localeCompare(b[0]));
+      const cm = new Map();
+      for (const r of T.ga4_canales_dia || []) { const k = toMes(r.fecha) + "|" + r.canal; const o = cm.get(k) || [toMes(r.fecha), String(r.canal), 0, 0, 0]; o[2] += n(r.sesiones); o[3] += n(r.compras); o[4] += n(r.ingresos); cm.set(k, o); }
+      const ia = (T.ga4_visitas_ia_dia || []).map((r) => [toDate(r.fecha), String(r.fuente), n(r.sesiones), n(r.compras), n(r.ingresos)]);
+      const idx = (T.indexacion || []).map((r) => [String(r.url), String(r.veredicto), String(r.estado), String(r.ultimo_rastreo || ""), String(r.canonical_google || "")]);
+
+      prog("Guardando datos de Search Console…");
+      await set("datos/gsc_dia", { filas: dias });
+      const top = (arr, k, c) => arr.slice().sort((a, b) => b[k] - a[k]).slice(0, c);
+      await set("datos/gsc_28d", { desde: win?.desde || null, hasta: win?.hasta || null, desde_ap: winAP?.desde || null, hasta_ap: winAP?.hasta || null,
+        actual: top(qa, "impr", 600).map((x) => [x.q, x.clics, x.impr, x.pos, x.pagina]), anio_pasado: top(qb, "impr", 600).map((x) => [x.q, x.clics, x.impr, x.pos, x.pagina]),
+        paginas: Object.values(act.reduce((m, r) => { const p = String(r.pagina || ""); const o = m[p] || (m[p] = [p, 0, 0, 0]); o[1] += r.clics; o[2] += r.impresiones; o[3] += r.posicion * r.impresiones; return m; }, {})).map((o) => [o[0], o[1], o[2], o[2] ? o[3] / o[2] : null]).sort((a, b) => b[2] - a[2]).slice(0, 200) });
+      const meses = {};
+      for (const r of T.gsc_consultas_mes || []) { const m = toMes(r.mes); (meses[m] = meses[m] || { c: [], p: [] }).c.push([String(r.busqueda), String(r.tipo), n(r.clics), n(r.impresiones), n(r.posicion)]); }
+      for (const r of T.gsc_paginas_mes || []) { const m = toMes(r.mes); (meses[m] = meses[m] || { c: [], p: [] }).p.push([String(r.pagina), n(r.clics), n(r.impresiones), n(r.posicion)]); }
+      for (const [m, v] of Object.entries(meses)) { if (!/^\d{4}-\d{2}$/.test(m)) continue; prog("Guardando " + m + "…"); await set("gsc_mes/" + m, { consultas: v.c.sort((a, b) => b[3] - a[3]).slice(0, 400), paginas: v.p.sort((a, b) => b[2] - a[2]).slice(0, 200) }); }
+
+      prog("Guardando GA4 e indexación…");
+      await set("datos/ga4_dia", { filas: ga4Dia });
+      await set("datos/ga4_canal_mes", { filas: [...cm.values()].sort((a, b) => a[0].localeCompare(b[0]) || b[2] - a[2]) });
+      await set("datos/ga4_ia", { filas: ia });
+      if (idx.length) await set("datos/indexacion", { filas: idx, fecha: toDate((T.indexacion[0] || {}).revisado) || hoy });
+
+      // Métricas: último (28 días), año pasado (mismas fechas) y línea base (solo la primera vez)
+      prog("Calculando métricas…");
+      const val = (q, gsc, ga, iaW) => ({
+        impresiones: gsc.impr, clics: gsc.clics, ctr: gsc.ctr, posicion_media: gsc.pos,
+        impresiones_sin_marca: q.filter((x) => !x.marca).reduce((s, x) => s + x.impr, 0), clics_sin_marca: q.filter((x) => !x.marca).reduce((s, x) => s + x.clics, 0),
+        consultas_distintas: q.filter((x) => x.impr > 0).length, consultas_top3: q.filter((x) => x.pos != null && x.pos <= 3).length, consultas_top10: q.filter((x) => x.pos != null && x.pos <= 10).length,
+        sesiones_org: ga.ses, tasa_interaccion: ga.tasa, add_to_cart_org: ga.cart, conversion_org: ga.conv, venta_org: ga.ing, venta_total: ga.ingT, pct_venta_org: ga.pct, margen_org: ga.ing ? ga.ing * 0.42 : null,
+        visitas_ia: iaW });
+      const iaSum = (w) => ia.filter((r) => w && r[0] >= w.desde && r[0] <= w.hasta).reduce((s, r) => s + r[2], 0);
+      const notas = { consultas_distintas: "Búsquedas con impresiones en 28 días. Google oculta las búsquedas muy raras.", margen_org: "Venta orgánica × 42% (margen de docs/03).", venta_org: "Ingresos GA4 de sesiones Organic Search." };
+      if (win) {
+        const vAct = val(qa, sumGsc(ventana(dias, win.desde, win.hasta)), sumGa4(ventana(ga4Dia, win.desde, win.hasta)), iaSum(win));
+        const vAP = val(qb, sumGsc(ventana(dias, winAP.desde, winAP.hasta)), sumGa4(ventana(ga4Dia, winAP.desde, winAP.hasta)), iaSum(winAP));
+        const okAP = ventana(dias, winAP.desde, winAP.hasta).length > 0;
+        const ga4AP = ventana(ga4Dia, winAP.desde, winAP.hasta).length > 0;
+        if (!ga4AP) for (const k of ["sesiones_org", "tasa_interaccion", "add_to_cart_org", "conversion_org", "venta_org", "venta_total", "pct_venta_org", "margen_org", "visitas_ia"]) vAP[k] = null;
+        if (idx.length) { vAct.paginas_indexadas = idx.filter((r) => r[1] === "PASS").length; const s1 = new Set((S.items.find((i) => i.id === "tec-s1")?.urls) || []); vAct.ajenas_indexadas = idx.filter((r) => r[1] === "PASS" && s1.has(r[0])).length; }
+        const fuente = `Search Console y GA4 vía Apps Script (${file.name}), ${win.desde} a ${win.hasta}`;
+        await set("metricas/" + win.hasta, { periodo: `28 días al ${win.hasta}`, fecha: win.hasta, fuente, valores: vAct, notas });
+        if (okAP) await set("metricas/anio_pasado", { periodo: `Mismos 28 días de ${winAP.hasta.slice(0, 4)}`, fecha: winAP.hasta, fuente: `Search Console${ga4AP ? " y GA4" : " (GA4 sin datos ese periodo)"}, ${winAP.desde} a ${winAP.hasta}`, valores: vAP, notas });
+        const base = S.metricas.find((m) => m.id === "base");
+        if (!base || base.valores?.impresiones == null) {
+          await set("metricas/base", { periodo: `Antes del agente: 28 días al ${win.hasta} + auditoría 24-nov-2026`, fecha: win.hasta, fuente: fuente + "; " + (base?.fuente || ""), valores: { ...(base?.valores || {}), ...vAct }, notas: { ...(base?.notas || {}), ...notas } });
+        }
+      }
+
+      // Territorios: suma de las búsquedas reales que coinciden con sus patrones
+      prog("Actualizando el campo de batalla…");
+      for (const t of S.terr) {
+        const pats = (t.patrones || t.busquedas || []).map(norm).filter(Boolean);
+        const match = (x) => t.tipo === "marca" ? x.marca : pats.some((p) => norm(x.q).includes(p));
+        const A = qa.filter(match), B = qb.filter(match);
+        const agg = (L) => { const i = L.reduce((s, x) => s + x.impr, 0); return { impr: i, clics: L.reduce((s, x) => s + x.clics, 0), pos: i ? L.reduce((s, x) => s + (x.pos || 0) * x.impr, 0) / i : null }; };
+        const a = agg(A), b = agg(B);
+        await S.db.doc("territorios/" + t.id).update({ impresiones: a.impr, clics: a.clics, posicion: a.pos, impresiones_prev: B.length ? b.impr : null, clics_prev: B.length ? b.clics : null, posicion_prev: b.pos, consultas: A.length,
+          fuente: `Search Console, búsquedas que contienen: ${t.tipo === "marca" ? "skull…" : pats.join(", ")}`, fecha: win?.hasta || hoy });
+      }
+
+      // Radar automático (reemplaza el anterior)
+      prog("Armando el radar…");
+      for (const r of S.radar.filter((x) => x.auto)) await S.db.doc("radar/" + r.id).delete();
+      const fuenteR = win ? `Search Console, 28 días al ${win.hasta}` : "Search Console";
+      const items = [];
+      top(qa.filter((x) => !x.marca), "impr", 10).forEach((x, k) => items.push({ id: "auto-ahora-" + k, horizonte: "ahora", titulo: x.q, valor: x.impr, unidad: "impresiones", valor_prev: prevMap.get(x.q)?.impr ?? null, detalle: `Posición ${fmtN(x.pos)} · ${fmtN(x.clics)} clics`, accion: accionPara(x) }));
+      qa.filter((x) => x.impr >= 20).map((x) => ({ x, d: x.impr - (prevMap.get(x.q)?.impr || 0) })).filter((o) => o.d > 0).sort((a, b) => b.d - a.d).slice(0, 10)
+        .forEach(({ x }, k) => items.push({ id: "auto-sube-" + k, horizonte: "subiendo", titulo: x.q, valor: x.impr, unidad: "impresiones", valor_prev: prevMap.get(x.q)?.impr ?? 0, detalle: `Posición ${fmtN(x.pos)}${prevMap.get(x.q) ? "" : " · no aparecía el año pasado"}`, accion: accionPara(x) }));
+      top(qa.filter((x) => /^(que|como|cual|cuanto|cuando|donde|por que|porque|mejor|mejores)\b|\bvs\b|\bo\b.*\?/.test(norm(x.q))), "impr", 10)
+        .forEach((x, k) => items.push({ id: "auto-preg-" + k, horizonte: "preguntas", titulo: x.q, valor: x.impr, unidad: "impresiones", valor_prev: prevMap.get(x.q)?.impr ?? null, detalle: `Posición ${fmtN(x.pos)}`, accion: x.pos != null && x.pos <= 10 ? "Responder directo en la página y sumar a la FAQ" : "Blog que responda esta pregunta (con tabla y FAQ)" }));
+      for (const it of items) { const { id, ...d } = it; await set("radar/" + id, { ...d, auto: true, fuente: fuenteR + " · acción sugerida por reglas", fecha: win?.hasta || hoy }); }
+
+      await set("datos/resumen", { importado_en: nowISO(), importado_por: S.me || null, archivo: file.name, sitio: T._sitio || null, generado: T._generado || null,
+        ventana: win, conteos: { dias_gsc: dias.length, busquedas_28d: qa.length, dias_ga4: ga4Dia.length, urls_indexacion: idx.length }, desde_gsc: dias[0]?.[0] || null, hasta_gsc: dias[dias.length - 1]?.[0] || null });
+      await S.db.doc("config/agente").update({ datos_estado: `Datos al ${win?.hasta || hoy}`, radar_actualizado: nowISO() }).catch(() => {});
+      prog(""); toast("Datos cargados: " + qa.length + " búsquedas, " + dias.length + " días");
+    } catch (e) {
+      prog(""); toast("No se pudo cargar: " + (e?.message || e?.code || "error"));
+    }
+  }
+
+  // ----- vista -----
+  function lineYoY(points) {
+    // points: [{mes, a, b}] a = este periodo, b = mismo mes del año anterior (puede ser null)
+    const W = 720, H = 260, L = 56, R = 16, T = 16, B = 34;
+    const max = Math.max(1, ...points.flatMap((p) => [p.a || 0, p.b || 0]));
+    const step = Math.pow(10, Math.floor(Math.log10(max))); const top = Math.ceil(max / step) * step;
+    const xs = (i) => L + (points.length <= 1 ? 0 : (i / (points.length - 1)) * (W - L - R));
+    const ys = (v) => T + (1 - v / top) * (H - T - B);
+    const ticks = [0, top / 4, top / 2, (3 * top) / 4, top];
+    const path = (k) => { let d = "", on = false; points.forEach((p, i) => { if (p[k] == null) { on = false; return; } d += `${on ? "L" : "M"}${xs(i).toFixed(1)},${ys(p[k]).toFixed(1)}`; on = true; }); return d; };
+    const last = points.length - 1;
+    const lastB = points.map((p, i) => [p, i]).filter(([p]) => p.b != null).pop();
+    return `<div class="chart" style="position:relative"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Clics por mes desde Google: este año contra el año anterior">
+      ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 8}" y="${ys(v) + 4}" text-anchor="end" class="ax">${fmtN(v)}</text>`).join("")}
+      ${points.map((p, i) => (i % 2 === last % 2) ? `<text x="${xs(i)}" y="${H - 12}" text-anchor="middle" class="ax">${esc(p.mes.slice(2).replace("-", "/"))}</text>` : "").join("")}
+      <path d="${path("b")}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="${path("a")}" fill="none" stroke="var(--s1)" stroke-width="2"/>
+      ${points.map((p, i) => p.a != null ? `<circle cx="${xs(i)}" cy="${ys(p.a)}" r="${i === last ? 4.5 : 2.5}" fill="var(--s1)" stroke="var(--surface)" stroke-width="1.5"/>` : "").join("")}
+      ${points[last]?.a != null ? `<text x="${xs(last) - 8}" y="${ys(points[last].a) - 10}" text-anchor="end" class="dl">${fmtN(points[last].a)}</text>` : ""}
+      ${lastB ? `<text x="${xs(lastB[1]) - 6}" y="${ys(lastB[0].b) + 18}" text-anchor="end" class="dl muted2">Año anterior</text>` : ""}
+      ${points.map((p, i) => `<rect class="hit" data-i="${i}" x="${xs(i) - (W - L - R) / Math.max(1, points.length - 1) / 2}" y="${T}" width="${(W - L - R) / Math.max(1, points.length - 1)}" height="${H - T - B}" fill="transparent"/>`).join("")}
+      <line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1" opacity="0"/>
+    </svg><div class="tip" hidden></div></div>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Clics del mes</span><span><i class="dash" style="border-color:var(--s2)"></i>Mismo mes del año anterior</span></div>`;
+  }
+  function wireLine(root, points) {
+    const svg = root.querySelector(".chart svg"); if (!svg) return;
+    const tip = root.querySelector(".tip"), xh = svg.querySelector(".xh");
+    svg.querySelectorAll(".hit").forEach((h) => {
+      h.addEventListener("mouseenter", () => {
+        const p = points[+h.dataset.i]; const x = +h.getAttribute("x") + +h.getAttribute("width") / 2;
+        xh.setAttribute("x1", x); xh.setAttribute("x2", x); xh.setAttribute("opacity", ".5");
+        const ch = p.a != null && p.b ? pct(p.a, p.b) : null;
+        tip.innerHTML = `<b>${esc(p.mes)}</b><br>Clics: ${fmtN(p.a) ?? "—"}<br>Año anterior: ${fmtN(p.b) ?? "sin dato"}${ch !== null ? `<br>${ch >= 0 ? "+" : ""}${fmtN(ch)}%` : ""}`;
+        tip.hidden = false; const r = svg.getBoundingClientRect(); const px = (x / 720) * r.width;
+        tip.style.left = Math.min(r.width - 150, Math.max(0, px + 10)) + "px"; tip.style.top = "8px";
+      });
+      h.addEventListener("mouseleave", () => { tip.hidden = true; xh.setAttribute("opacity", "0"); });
+    });
+  }
+  function tile(label, a, b, fmt = (x) => fmtN(x), dir = 1) {
+    const p = pct(a, b); const good = p === null ? null : p * dir > 0;
+    return `<div class="tile"><span class="lbl">${esc(label)}</span><b class="mono">${a == null ? "—" : fmt(a)}</b><span class="${p === null ? "muted" : good ? "up" : "down"}" style="font-size:13px">${p === null ? "Sin año anterior" : `${p >= 0 ? "+" : ""}${fmtN(p)}% vs año pasado`}</span></div>`;
+  }
+  function renderDatos(v) {
+    watchDatos();
+    const R = D.resumen;
+    let h = `<div class="toolbar"><h2>Datos reales</h2><span class="muted" style="font-size:14px">${R ? `Cargado ${fmtFecha(R.importado_en)} desde ${esc(R.archivo)} · Search Console ${esc(R.desde_gsc || "")} a ${esc(R.hasta_gsc || "")}` : "Aún no hay datos cargados"}</span></div>
+      <label class="drop" id="drop" for="imp-file"><b>Subir datos</b><span>Arrastra aquí el Excel de la Sheet <i>Skullcandy · Datos SEO</i> (Archivo → Descargar → Microsoft Excel) o el archivo <span class="mono">skullcandy_seo_datos.json</span> de Drive.</span><input type="file" id="imp-file" accept=".xlsx,.json"><span id="imp-prog" class="mono" style="font-size:12px">${esc(D.progreso)}</span></label>`;
+    if (!R) { v.innerHTML = h + `<div class="empty"><h3>Sin datos todavía</h3><p>Con el archivo se llenan esta pestaña, el campo de batalla, el radar y la medición. Solo se guardan cifras que vienen de Search Console y GA4.</p></div>`; wireDrop(v); return; }
+    const dias = D.gscDia?.filas || [], ga = D.ga4Dia?.filas || [], w = R.ventana;
+    const wAP = w ? { desde: shiftYear(w.desde, -1), hasta: shiftYear(w.hasta, -1) } : null;
+    const gA = w ? sumGsc(ventana(dias, w.desde, w.hasta)) : {}, gB = wAP ? sumGsc(ventana(dias, wAP.desde, wAP.hasta)) : {};
+    const aA = w ? sumGa4(ventana(ga, w.desde, w.hasta)) : {}, aBrows = wAP ? ventana(ga, wAP.desde, wAP.hasta) : [], aB = aBrows.length ? sumGa4(aBrows) : {};
+    const hasB = wAP && ventana(dias, wAP.desde, wAP.hasta).length > 0;
+    h += `<p class="sources">Últimos 28 días cerrados (${esc(w?.desde || "")} a ${esc(w?.hasta || "")}) contra las mismas fechas del año pasado. Orienta, no decide solo.</p>
+      <div class="tiles">
+        ${tile("Clics desde Google", gA.clics, hasB ? gB.clics : null)}
+        ${tile("Impresiones", gA.impr, hasB ? gB.impr : null)}
+        ${tile("CTR", gA.ctr, hasB ? gB.ctr : null, (x) => fmtN(x) + "%")}
+        ${tile("Posición media", gA.pos, hasB ? gB.pos : null, (x) => fmtN(x), -1)}
+        ${tile("Sesiones orgánicas (GA4)", aA.ses, aB.ses ?? null)}
+        ${tile("Venta orgánica (GA4)", aA.ing, aB.ing ?? null, (x) => "S/ " + fmtN(x))}
+      </div>`;
+    // clics por mes, este año contra el anterior
+    const porMes = {}; for (const r of dias) { porMes[r[0].slice(0, 7)] = (porMes[r[0].slice(0, 7)] || 0) + r[1]; }
+    const ms = Object.keys(porMes).sort(); const ult = ms.slice(-12);
+    const pts = ult.map((m) => ({ mes: m, a: porMes[m], b: porMes[`${Number(m.slice(0, 4)) - 1}${m.slice(4)}`] ?? null }));
+    if (pts.length > 1) h += `<div class="metgroup"><h3>Clics desde Google por mes</h3><div class="card">${lineYoY(pts)}<p class="sources">El mes en curso va hasta ${esc(R.hasta_gsc || "")}. Fuente: Search Console.</p></div></div>`;
+    // búsquedas
+    const A = D.gsc28?.actual || [], Bm = new Map((D.gsc28?.anio_pasado || []).map((r) => [r[0], r]));
+    h += `<div class="metgroup"><h3>Búsquedas que más nos muestran (28 días)</h3><div class="tablewrap"><table class="met"><thead><tr><th>Búsqueda</th><th>Tipo</th><th style="text-align:right">Impresiones</th><th style="text-align:right">Clics</th><th style="text-align:right">CTR</th><th style="text-align:right">Posición</th><th style="text-align:right">Impr. año pasado</th><th style="text-align:right">Cambio</th></tr></thead><tbody>
+      ${A.slice(0, 25).map((r) => { const b = Bm.get(r[0]); const p = b ? pct(r[2], b[2]) : null; return `<tr><td>${esc(r[0])}</td><td>${MARCA_RE.test(r[0]) ? "marca" : "sin marca"}</td><td class="num">${fmtN(r[2])}</td><td class="num">${fmtN(r[1])}</td><td class="num">${r[2] ? fmtN((r[1] / r[2]) * 100) + "%" : "—"}</td><td class="num">${fmtN(r[3]) ?? "—"}</td><td class="num">${b ? fmtN(b[2]) : '<span class="na">no aparecía</span>'}</td><td class="num ${p === null ? "" : p >= 0 ? "up" : "down"}">${p === null ? "—" : (p >= 0 ? "+" : "") + fmtN(p) + "%"}</td></tr>`; }).join("")}
+      </tbody></table></div><p class="sources">${fmtN(R.conteos?.busquedas_28d)} búsquedas distintas en total. Fuente: Search Console.</p></div>`;
+    // páginas
+    const P = D.gsc28?.paginas || [];
+    if (P.length) h += `<div class="metgroup"><h3>Páginas que más aparecen (28 días)</h3><div class="tablewrap"><table class="met"><thead><tr><th>Página</th><th style="text-align:right">Impresiones</th><th style="text-align:right">Clics</th><th style="text-align:right">Posición</th></tr></thead><tbody>
+      ${P.slice(0, 15).map((r) => `<tr><td style="overflow-wrap:anywhere">${esc(String(r[0]).replace(/^https?:\/\/[^/]+/, "") || "/")}</td><td class="num">${fmtN(r[2])}</td><td class="num">${fmtN(r[1])}</td><td class="num">${fmtN(r[3]) ?? "—"}</td></tr>`).join("")}</tbody></table></div></div>`;
+    // GA4 por mes
+    const cmes = D.ga4CanalMes?.filas || [];
+    if (cmes.length) {
+      const by = {}; for (const r of cmes) { const o = by[r[0]] || (by[r[0]] = { ses: 0, sesO: 0, ing: 0, ingO: 0, comp: 0, compO: 0 }); o.ses += r[2]; o.ing += r[4]; o.comp += r[3]; if (r[1] === "Organic Search") { o.sesO += r[2]; o.ingO += r[4]; o.compO += r[3]; } }
+      const mm = Object.keys(by).sort().slice(-12).reverse();
+      h += `<div class="metgroup"><h3>Google orgánico en las ventas (GA4)</h3><div class="tablewrap"><table class="met"><thead><tr><th>Mes</th><th style="text-align:right">Sesiones orgánicas</th><th style="text-align:right">% de sesiones</th><th style="text-align:right">Compras orgánicas</th><th style="text-align:right">Venta orgánica S/</th><th style="text-align:right">% de la venta</th></tr></thead><tbody>
+        ${mm.map((m) => { const o = by[m]; return `<tr><td class="mono">${esc(m)}</td><td class="num">${fmtN(o.sesO)}</td><td class="num">${o.ses ? fmtN((o.sesO / o.ses) * 100) + "%" : "—"}</td><td class="num">${fmtN(o.compO)}</td><td class="num">${fmtN(o.ingO)}</td><td class="num">${o.ing ? fmtN((o.ingO / o.ing) * 100) + "%" : "—"}</td></tr>`; }).join("")}</tbody></table></div><p class="sources">Fuente: GA4, canal Organic Search.</p></div>`;
+    }
+    // IA e indexación
+    const ia = D.ga4Ia?.filas || []; const iaW = w ? ia.filter((r) => r[0] >= w.desde && r[0] <= w.hasta) : [];
+    const iaBy = {}; iaW.forEach((r) => (iaBy[r[1]] = (iaBy[r[1]] || 0) + r[2]));
+    const idx = D.idx?.filas || []; const idxBy = {}; idx.forEach((r) => (idxBy[r[2] || r[1]] = (idxBy[r[2] || r[1]] || 0) + 1));
+    h += `<div class="field-wrap" style="margin-bottom:10px"><div class="metgroup"><h3>Visitas desde asistentes de IA (28 días)</h3>${Object.keys(iaBy).length ? `<div class="tablewrap"><table class="met"><tbody>${Object.entries(iaBy).sort((a, b) => b[1] - a[1]).map(([k, x]) => `<tr><td>${esc(k)}</td><td class="num">${fmtN(x)} sesiones</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Sin visitas registradas desde ChatGPT, Perplexity, Gemini, Copilot o Claude en este periodo.</p>`}</div>
+      <div class="metgroup"><h3>Indexación${D.idx?.fecha ? " al " + esc(D.idx.fecha) : ""}</h3>${idx.length ? `<div class="tablewrap"><table class="met"><tbody>${Object.entries(idxBy).sort((a, b) => b[1] - a[1]).map(([k, x]) => `<tr><td>${esc(k)}</td><td class="num">${fmtN(x)} URLs</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Corre «Revisar indexación» en la Sheet y vuelve a subir el archivo.</p>`}</div></div>`;
+    v.innerHTML = h; wireDrop(v); wireLine(v, pts);
+  }
+  function wireDrop(v) {
+    const drop = $("#drop", v), inp = $("#imp-file", v); if (!drop) return;
+    const go = (f) => { if (!f) return; if (!S.db) { toast("Abre el panel con tu sesión de claude.ai."); return; } importar(f); };
+    inp.addEventListener("change", () => go(inp.files[0]));
+    ["dragover", "dragenter"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((e) => drop.addEventListener(e, () => drop.classList.remove("over")));
+    drop.addEventListener("drop", (ev) => { ev.preventDefault(); go(ev.dataTransfer.files[0]); });
   }
 
   route();

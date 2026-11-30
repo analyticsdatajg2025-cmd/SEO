@@ -26,8 +26,10 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 
 - 2026-11-30: sin BigQuery → **Apps Script propio** para Search Console y GA4 de Skullcandy (`herramientas/apps-script-skullcandy/`, `docs/10 §13`): diario, 16 meses, búsqueda × página contra el año pasado, visitas desde IA, indexación semanal y resumen JSON en Drive. El agente lo lee con el conector de Google Drive.
 
+- 2026-11-30 (2): panel con pestaña **Datos**: se sube el Excel de la Sheet o el JSON del Apps Script y el panel calcula 28 días vs año pasado, clics por mes vs año anterior, búsquedas, páginas, GA4 orgánico, visitas IA e indexación; llena el campo de batalla, el radar (con acción sugerida por reglas) y la medición (`docs/10 §14`). Cloudflare: para más adelante.
+
 ## Pendiente (orden)
-0. **Datos del agente** (`herramientas/apps-script-skullcandy/README.md`): Elias instala el Apps Script con la cuenta de LC/EFE, corre la carga inicial y conecta Google Drive en claude.ai; luego se abre una sesión nueva.
+0. **Datos del agente**: Elias instala el Apps Script (`herramientas/apps-script-skullcandy/README.md`) con la cuenta de LC/EFE, corre la carga inicial y sube el Excel o el JSON a la pestaña Datos del panel (o lo adjunta en el chat). Conectar Google Drive es opcional para automatizar.
 0b. **Piloto agente Skullcandy** (`docs/10 §7-8`): Elias sube los exportes de GSC y GA4 (paso a paso en `docs/10 §8b`); armar el panel y la tarea programada semanal (`docs/10 §6`); Kevin valida ritmo; ticket TI S1-S4/S8; lote 1 de títulos y metas. Preguntas AG1-AG6 en `docs/06 §D`.
 1. **Elias**: responder las preguntas de `docs/06`, dar los accesos A1-A8 y pedir a Efectibank los datos EF1-EF9 (`docs/08 §5`). Sin GSC y Ads por término no se confirma ni se mide nada.
 1b. **Elias**: entregar las cifras verificadas de agosto 2026 vs PY y el registro de cambios SEO (B11) para la referencia histórica; decidir el presupuesto de herramientas (`docs/09 §2b`).
