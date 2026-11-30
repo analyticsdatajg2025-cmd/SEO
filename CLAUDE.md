@@ -33,6 +33,7 @@ Equipo SEO: **Josh Kevin Seminario** (SEO Senior: estrategia multimarca, auditor
 | `docs/10-agente-seo-ia-skullcandy.md` | Propuesta de agente SEO con IA (piloto Skullcandy): auditoría, ciclo leer→proponer→aprobar→medir, límites, opciones de infraestructura. |
 | `panel/agente-seo-skullcandy.html` | Fuente del panel del agente (artifact privado, URL en `docs/10 §6`). Publicar siempre sobre el mismo artifact; capacidades `db` + `user` (perfil). |
 | `herramientas/auditar_sitio.py` | Auditoría SEO pública de un sitio Magento desde su sitemap (solo lectura). `python3 herramientas/auditar_sitio.py https://skullcandy.com.pe` |
+| `herramientas/apps-script-skullcandy/` | Apps Script que baja Search Console y GA4 de Skullcandy a una Sheet y a un JSON en Drive (solo lectura). Se pega a mano en el editor; IDs solo en Propiedades del script. |
 | `grafo/ecosistema-seo.html` | Grafo visual del ecosistema: negocios, activos, datos, sistemas, acciones. Abrir en el navegador. |
 
 ## Reglas de negocio que no se tocan sin preguntar

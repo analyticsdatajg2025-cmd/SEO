@@ -389,3 +389,15 @@ Cada territorio muestra demanda, posición, clics, venta orgánica (cada uno con
 | 6. **Una sola vez**, para el año pasado: subir el exporte de GSC de 16 meses y el de GA4 del año anterior (§8b). Las exportaciones a BigQuery no traen historia hacia atrás; el agente carga esos archivos en BigQuery y no se vuelven a pedir | Elias | Chat |
 
 Lo que sigue siendo manual (sin herramientas de pago): el **Planificador de palabras clave**, una vez al mes (la API de Google Ads exige un token de desarrollador aprobado). **Google Trends**: el agente intentará leerlo directo; si no puede, un exporte al mes. Todo lo demás (GSC, GA4, ventas orgánicas) se lee solo cada semana.
+
+## 13. Lectura de datos con Apps Script (decisión 30-nov-2026, reemplaza a BigQuery)
+
+Elias no tiene BigQuery. Los datos se sacan de las mismas plataformas con un **Apps Script propio** (proyecto y Sheet separados del hub de Juntoz), autorizado con la cuenta de Google de La Curacao / EFE, que es la que ve Search Console (propiedad tipo *prefijo de URL*) y GA4 de Skullcandy. Código e instalación: `herramientas/apps-script-skullcandy/`.
+
+- **Diario (6 am Lima)**: Search Console por día, búsquedas y páginas por mes (16 meses: el año pasado sale solo, sin exportes), búsqueda × página de 28 días contra el mismo periodo del año anterior; GA4 por canal y día, páginas de entrada orgánicas por mes, visitas desde asistentes de IA.
+- **Lunes (5 am)**: indexación de cada URL del sitemap (URL Inspection API).
+- **Salida**: pestañas en la Sheet + `skullcandy_seo_datos.json` en la carpeta *Skullcandy SEO (agente)* de Drive.
+- **Cómo lo lee el agente**: con el **conector de Google Drive** de claude.ai (instalado, hoy desconectado). Compartir la Sheet no alcanza porque el agente no tiene cuenta de Google; el conector es el acceso.
+- **Sigue manual**: Planificador de palabras clave (mensual). Google Trends: a intentar.
+- El ID de la propiedad de GA4 va en Propiedades del script, no en el repo.
+
