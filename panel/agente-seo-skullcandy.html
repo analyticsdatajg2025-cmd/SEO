@@ -151,6 +151,23 @@ textarea{resize:vertical;min-height:70px}
 .est{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .est.dom{color:var(--ok)} .est.dis{color:var(--accent)} .est.cer{color:var(--warn)} .est.con{color:var(--bad)} .est.sin{color:var(--muted)}
 
+/* Inicio */
+.resumen{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;max-width:900px}
+.resumen p{margin:0}
+.task{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.task.auto{border-left-color:var(--ok)} .task.tec{border-left-color:var(--warn)}
+.task h3{font-size:17px;font-family:var(--f-body);font-weight:600}
+.task .why{font-size:14px;color:var(--muted)}
+.task .foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted)}
+.tasks{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+details.glos{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;font-size:14px;max-width:900px}
+details.glos summary{cursor:pointer;font-weight:600}
+details.glos dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:10px 0 2px}
+details.glos dt{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
 /* Datos */
 .drop{display:flex;flex-direction:column;gap:4px;border:1.5px dashed var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;background:var(--surface);cursor:pointer}
 .drop.over{border-color:var(--accent);background:var(--accent-soft)}
@@ -209,11 +226,10 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   </header>
 
   <nav class="tabs" aria-label="Secciones">
-    <a href="#radar" data-tab="radar">Radar<span class="n" id="n-radar"></span></a>
-    <a href="#semana" data-tab="semana">Blogs nuevos<span class="n" id="n-semana"></span></a>
-    <a href="#ajustes" data-tab="ajustes">Ajustes y técnico<span class="n" id="n-ajustes"></span></a>
+    <a href="#inicio" data-tab="inicio">Inicio</a>
+    <a href="#tareas" data-tab="tareas">Tareas<span class="n" id="n-tareas"></span></a>
+    <a href="#oportunidades" data-tab="oportunidades">Oportunidades</a>
     <a href="#datos" data-tab="datos">Datos</a>
-    <a href="#calendario" data-tab="calendario">Calendario</a>
     <a href="#medicion" data-tab="medicion">Medición</a>
   </nav>
 
@@ -268,11 +284,14 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
 
   const ESTADOS = { borrador: "Borrador", en_revision: "En revisión", cambios: "Cambios pedidos", aprobado: "Aprobado", publicado: "Publicado", rechazado: "Rechazado" };
   const ESTADOS_TEC = { borrador: "Por revisar", en_revision: "En revisión", cambios: "Cambios pedidos", aprobado: "Listo para ticket", publicado: "Aplicado por TI", rechazado: "Descartado" };
-  const TIPOS = { "blog-nuevo": "Blog nuevo", "ajuste-blog": "Ajuste de blog", categoria: "Categoría", ficha: "Ficha", tecnico: "Técnico" };
+  const TIPOS = { "blog-nuevo": "Blog nuevo", "ajuste-blog": "Ajuste de blog", pagina: "Página", categoria: "Categoría", ficha: "Ficha", tecnico: "Técnico" };
+  const GRUPOS = { todas: "Todas", blogs: "Blogs", ajustes: "Títulos y textos", tecnico: "Técnico (para TI)" };
+  const grupoTipo = (i) => S.filtroTipo === "todas" || (S.filtroTipo === "blogs" && i.tipo === "blog-nuevo") || (S.filtroTipo === "tecnico" && i.tipo === "tecnico") || (S.filtroTipo === "ajustes" && !["blog-nuevo", "tecnico"].includes(i.tipo));
+  const RESPONSABLES = ["Por asignar", "Elias", "Kevin", "Carol", "Contenidos", "TI", "Comercial"];
   const pill = (e, tipo) => `<span class="pill ${esc(e)}">${esc((tipo === "tecnico" ? ESTADOS_TEC : ESTADOS)[e] || e)}</span>`;
 
   // ---------- estado ----------
-  const S = { db: null, user: null, me: null, items: [], metricas: [], radar: [], terr: [], config: null, loaded: false, error: null, sel: null, tab: "radar", semana: "todas", filtroEstado: "activos", names: {} };
+  const S = { db: null, user: null, me: null, items: [], metricas: [], radar: [], terr: [], config: null, loaded: false, error: null, sel: null, tab: "inicio", filtroTipo: "todas", semana: "todas", filtroEstado: "activos", names: {} };
 
   // ---------- datos ----------
   async function boot() {
@@ -309,8 +328,9 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
 
   // ---------- navegación ----------
   function route() {
-    const h = (location.hash || "#radar").slice(1);
-    S.tab = ["radar", "semana", "ajustes", "datos", "calendario", "medicion"].includes(h) ? h : "radar";
+    const alias = { radar: "oportunidades", semana: "tareas", ajustes: "tareas", calendario: "inicio" };
+    let h = (location.hash || "#inicio").slice(1); h = alias[h] || h;
+    S.tab = ["inicio", "tareas", "oportunidades", "datos", "medicion"].includes(h) ? h : "inicio";
     S.sel = null; render();
   }
   window.addEventListener("hashchange", route);
@@ -321,19 +341,16 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     for (const a of document.querySelectorAll("nav.tabs a")) { if (a.dataset.tab === S.tab && !S.sel) a.setAttribute("aria-current", "page"); else if (a.dataset.tab === S.tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
     const blogs = S.items.filter((i) => i.tipo === "blog-nuevo"), otros = S.items.filter((i) => i.tipo !== "blog-nuevo");
     const act = (arr) => arr.filter((i) => !["publicado", "rechazado"].includes(i.estado)).length;
-    $("#n-semana").textContent = S.loaded ? act(blogs) || "" : "";
-    $("#n-ajustes").textContent = S.loaded ? act(otros) || "" : "";
-    $("#n-radar").textContent = S.loaded ? S.radar.filter((r) => !r.archivado).length || "" : "";
+    $("#n-tareas").textContent = S.loaded ? act(S.items) || "" : "";
     renderStatus();
     const b = $("#banner"); b.hidden = !S.error; b.textContent = S.error || "";
     if (soft && S.sel && document.activeElement && $("#view").contains(document.activeElement)) return; // no pisar lo que se está escribiendo
     const v = $("#view");
     if (S.sel) { const it = S.items.find((i) => i.id === S.sel); if (it) { renderEditor(v, it); return; } S.sel = null; }
-    if (S.tab === "semana") renderList(v, blogs, "blog");
-    else if (S.tab === "ajustes") renderList(v, otros, "otros");
-    else if (S.tab === "radar") renderRadar(v);
+    if (S.tab === "inicio") renderInicio(v);
+    else if (S.tab === "tareas") renderList(v, S.items.filter(grupoTipo), "tareas");
+    else if (S.tab === "oportunidades") renderRadar(v);
     else if (S.tab === "datos") renderDatos(v);
-    else if (S.tab === "calendario") renderCal(v);
     else renderMed(v);
   }
 
@@ -353,19 +370,21 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     else if (S.filtroEstado !== "todos") rows = rows.filter((i) => i.estado === S.filtroEstado);
     const orden = { cambios: 0, en_revision: 1, borrador: 2, aprobado: 3, publicado: 4, rechazado: 5 };
     rows.sort((a, b) => (orden[a.estado] ?? 9) - (orden[b.estado] ?? 9) || String(a.prioridad || "z").localeCompare(String(b.prioridad || "z")) || String(b.creado || "").localeCompare(String(a.creado || "")));
-    const title = kind === "blog" ? "Blogs nuevos" : "Ajustes, categorías, fichas y técnico";
-    let h = `<div class="toolbar"><h2>${title}</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
+    const title = kind === "tareas" ? "Tareas que preparó el agente" : kind === "blog" ? "Blogs nuevos" : "Ajustes, categorías, fichas y técnico";
+    let h = kind === "tareas" ? `<div class="chips" role="group" aria-label="Tipo">${Object.entries(GRUPOS).map(([k, l]) => `<button class="chip" data-g="${k}" aria-pressed="${S.filtroTipo === k}">${l}</button>`).join("")}</div>` : "";
+    h += `<div class="toolbar"><h2>${title}</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
       <select id="f-sem" aria-label="Semana"><option value="todas">Todas las semanas</option>${semanas.map((s) => `<option ${s === S.semana ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
       <select id="f-est" aria-label="Estado"><option value="activos">Pendientes</option><option value="todos">Todos</option>${Object.keys(ESTADOS).map((e) => `<option value="${e}" ${e === S.filtroEstado ? "selected" : ""}>${ESTADOS[e]}</option>`).join("")}</select>
     </div></div>`;
     if (!S.loaded && !S.error) h += `<p class="muted">Cargando…</p>`;
-    else if (!arr.length) h += kind === "blog" ? emptyBlogs() : `<div class="empty"><h3>Sin ajustes todavía</h3><p>Aquí aparecen los cambios a blogs existentes, textos de categorías, fichas y tickets técnicos para TI.</p></div>`;
+    else if (!arr.length) h += kind !== "otros" ? emptyBlogs() : `<div class="empty"><h3>Sin ajustes todavía</h3><p>Aquí aparecen los cambios a blogs existentes, textos de categorías, fichas y tickets técnicos para TI.</p></div>`;
     else if (!rows.length) h += `<p class="muted">Nada con este filtro.</p>`;
     else h += `<div class="list">${rows.map(itemRow).join("")}</div>`;
     v.innerHTML = h;
     const fs = $("#f-sem"), fe = $("#f-est");
     if (fe) fe.value = S.filtroEstado;
     fs && fs.addEventListener("change", () => { S.semana = fs.value; render(); });
+    v.querySelectorAll(".chip[data-g]").forEach((b) => b.addEventListener("click", () => { S.filtroTipo = b.dataset.g; render(); }));
     fe && fe.addEventListener("change", () => { S.filtroEstado = fe.value; render(); });
     v.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { S.sel = el.dataset.open; window.scrollTo(0, 0); render(); }));
   }
@@ -391,7 +410,8 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     if (i.semana) bits.push(`<span class="mono">${esc(i.semana)}</span>`);
     if (pend) bits.push(`<span class="warnc">${pend} pendiente${pend > 1 ? "s" : ""} de dato</span>`);
     if (alertas) bits.push(`<span class="warnc">${alertas} alerta${alertas > 1 ? "s" : ""} del verificador</span>`);
-    return `<button class="item" data-open="${esc(i.id)}"><span class="t">${esc(i.titulo || "(sin título)")}</span>${pill(i.estado || "borrador", i.tipo)}<span class="meta">${bits.join("")}</span></button>`;
+    if (i.responsable) bits.push(`<span>Responsable: ${esc(i.responsable)}</span>`);
+    return `<button class="item" data-open="${esc(i.id)}"><span class="t">${esc(i.resumen || i.titulo || "(sin título)")}</span>${pill(i.estado || "borrador", i.tipo)}<span class="meta">${bits.join("")}</span></button>`;
   }
 
   // ---------- chequeos automáticos ----------
@@ -405,7 +425,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       return out;
     }
     add(tit && tit.length <= 60 ? "ok" : "bad", `Título de 60 caracteres o menos (${tit.length})`);
-    if (["blog-nuevo", "ajuste-blog", "categoria", "ficha"].includes(i.tipo)) add(meta.length >= 70 && meta.length <= 155 ? "ok" : "bad", `Meta entre 70 y 155 caracteres (${meta.length})`);
+    if (["blog-nuevo", "ajuste-blog", "categoria", "ficha", "pagina"].includes(i.tipo)) add(meta.length >= 70 && meta.length <= 155 ? "ok" : "bad", `Meta entre 70 y 155 caracteres (${meta.length})`);
     if (q) add(tit.toLowerCase().includes(q) ? "ok" : "wn", "La búsqueda objetivo aparece en el título");
     if (i.tipo === "blog-nuevo" || i.tipo === "ajuste-blog") {
       const tmp = document.createElement("div"); tmp.innerHTML = body || "";
@@ -461,7 +481,10 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
           <div class="sources">${i.nivel === "auto" ? "Nivel automático: el agente lo aplica solo cuando tenga acceso a Magento, guarda el antes y se revierte con un clic. Puedes rechazarlo antes." : "Necesita aprobación de Kevin antes de subirse."}</div>
           ${i.busqueda_objetivo ? `<div><span class="lbl">Búsqueda objetivo</span><div style="font-weight:600;font-size:17px">${esc(i.busqueda_objetivo)}</div>${(i.busquedas_relacionadas || []).length ? `<div class="muted" style="font-size:13px">También: ${esc(i.busquedas_relacionadas.join(" · "))}</div>` : ""}</div>` : ""}
           ${datos.length ? `<div class="datos">${datos.map(([k, x]) => `<div><span class="lbl">${k}</span><b>${fmtN(x)}</b></div>`).join("")}</div>${d.fuente ? `<div class="sources">Fuente: ${esc(d.fuente)}${d.periodo ? " · " + esc(d.periodo) : ""}</div>` : ""}` : ""}
+          ${i.resumen ? `<div><span class="lbl">Qué es</span><div style="font-weight:600">${esc(i.resumen)}</div></div>` : ""}
           ${i.por_que ? `<div><span class="lbl">Por qué lo propone</span><div class="why">${esc(i.por_que)}</div></div>` : ""}
+          ${i.impacto ? `<div><span class="lbl">Qué podría sumar</span><div class="why">${esc(i.impacto)}</div></div>` : ""}
+          <div class="field"><label class="lbl" for="e-resp">Responsable</label><select id="e-resp">${RESPONSABLES.map((r) => `<option ${r === (i.responsable || "Por asignar") ? "selected" : ""}>${esc(r)}</option>`).join("")}</select></div>
         </div>
         <div class="card stack"><span class="lbl">Chequeo automático</span><ul class="checks" id="checks"></ul></div>
         ${(i.pendientes || []).length ? `<div class="card stack"><span class="lbl">Datos pendientes</span><ul class="src">${i.pendientes.map((p) => `<li><span class="pend">PENDIENTE</span> ${esc(p)}</li>`).join("")}</ul></div>` : ""}
@@ -486,6 +509,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       </div>`;
     v.innerHTML = `<button class="back" id="back">← Volver a la lista</button><div class="editor">${tec ? leftTec : leftContent}${right}</div>`;
     $("#back").addEventListener("click", () => { S.sel = null; render(); });
+    $("#e-resp")?.addEventListener("change", (e) => save(i.id, { responsable: e.target.value }, "Responsable: " + e.target.value));
 
     const draft = () => {
       const p = {};
@@ -557,12 +581,59 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     return out;
   }
 
+  // ---------- inicio ----------
+  function renderInicio(v) {
+    watchDatos();
+    const ult = S.metricas.filter((m) => m.id !== "base" && m.id !== "anio_pasado" && m.fecha).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
+    const ap = S.metricas.find((m) => m.id === "anio_pasado");
+    const U = ult?.valores || {}, A = ap?.valores || {};
+    const ch = (a, b) => { const p = pct(a, b); return p === null ? "" : ` (${p >= 0 ? "+" : ""}${fmtN(p)}% contra el año pasado)`; };
+    const frases = [];
+    if (ult) {
+      frases.push(`En los últimos 28 días (hasta el ${fmtFecha(ult.fecha)}) Google te mostró <b>${fmtN(U.impresiones)}</b> veces${ch(U.impresiones, A.impresiones)} y la gente hizo <b>${fmtN(U.clics)}</b> clics${ch(U.clics, A.clics)}.`);
+      if (U.clics) { const sm = U.clics_sin_marca || 0; frases.push(`<b>${fmtN(Math.round(((U.clics - sm) / U.clics) * 100))} de cada 100 clics</b> vienen de gente que ya busca «skullcandy». A quien busca sin la marca casi no le apareces: ${fmtN(U.impresiones_sin_marca)} impresiones${A.impresiones_sin_marca != null ? `, contra ${fmtN(A.impresiones_sin_marca)} el año pasado` : ""}.`); }
+      if (U.pct_venta_org != null) frases.push(`Google orgánico es el <b>${fmtN(U.pct_venta_org)}%</b> de la venta web según GA4 (S/ ${fmtN(U.venta_org)} de S/ ${fmtN(U.venta_total)}).`);
+    }
+    const act = S.items.filter((i) => !["publicado", "rechazado"].includes(i.estado));
+    const ordTipo = { pagina: 0, ficha: 1, categoria: 2, "ajuste-blog": 3, "blog-nuevo": 4, tecnico: 5 };
+    act.sort((a, b) => String(a.prioridad || "9").localeCompare(String(b.prioridad || "9")) || (ordTipo[a.tipo] ?? 9) - (ordTipo[b.tipo] ?? 9));
+    const top = act.slice(0, 8);
+    const pub = S.items.filter((i) => i.estado === "publicado").sort((a, b) => String(b.publicado_en || "").localeCompare(String(a.publicado_en || "")));
+    const hoy = nowISO().slice(0, 10);
+    const fechas = (S.config?.fechas || []).filter((f) => f.fecha && f.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    let h = `<div class="toolbar"><h2>Cómo vas</h2><span class="muted" style="font-size:14px">${ult ? esc(ult.fuente || "") : ""}</span></div>`;
+    h += frases.length ? `<div class="resumen">${frases.map((f) => `<p>${f}</p>`).join("")}</div>` : `<div class="empty" style="margin-bottom:20px"><h3>Sin datos todavía</h3><p>Sube el Excel de la Sheet en la pestaña <a href="#datos">Datos</a>.</p></div>`;
+    h += `<div class="toolbar"><h2>Qué hacer esta semana</h2><a href="#tareas" class="muted" style="font-size:14px">Ver todas (${act.length})</a></div>`;
+    h += top.length ? `<div class="tasks">${top.map((i) => {
+      const cls = i.tipo === "tecnico" ? "tec" : i.nivel === "auto" ? "auto" : "";
+      const why = String(i.por_que || i.descripcion || "").split("\n")[0];
+      return `<div class="task ${cls}"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="tag">${esc(TIPOS[i.tipo] || i.tipo)}</span>${i.tipo === "tecnico" ? `<span class="tag">Para TI</span>` : i.nivel === "auto" ? `<span class="tag auto">Automático cuando haya acceso a Magento</span>` : `<span class="tag">Necesita aprobación</span>`}${pill(i.estado || "borrador", i.tipo)}</div>
+        <h3>${esc(i.resumen || i.titulo)}</h3>
+        ${why ? `<div class="why">${esc(why.length > 260 ? why.slice(0, 257) + "…" : why)}</div>` : ""}
+        ${i.impacto ? `<div class="why"><b>Qué podría sumar:</b> ${esc(i.impacto)}</div>` : ""}
+        <div class="foot"><span>Responsable: <b>${esc(i.responsable || "Por asignar")}</b></span>${(i.pendientes || []).length ? `<span class="warnc" style="color:var(--warn);font-weight:600">${i.pendientes.length} dato${i.pendientes.length > 1 ? "s" : ""} pendiente${i.pendientes.length > 1 ? "s" : ""}</span>` : ""}<button class="btn" data-open="${esc(i.id)}">Abrir</button></div></div>`;
+    }).join("")}</div>` : `<div class="empty" style="margin-bottom:20px"><h3>Nada pendiente</h3><p>El agente deja aquí las tareas de cada semana.</p></div>`;
+    if (pub.length) h += `<div class="metgroup"><h3>Ya subido · midiendo</h3><div class="tablewrap"><table class="met"><thead><tr><th>Qué</th><th>Subido</th><th>Lectura de resultados</th></tr></thead><tbody>${pub.map((i) => { const d = i.publicado_en ? new Date(i.publicado_en) : null; const l = d ? new Date(d.getTime() + 28 * 864e5) : null; return `<tr><td>${esc(i.resumen || i.titulo)}</td><td>${d ? fmtFecha(i.publicado_en) : "—"}</td><td>${l ? fmtFecha(l.toISOString()) : "—"}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+    if (fechas.length) h += `<div class="metgroup"><h3>Próximas fechas</h3><ul class="src">${fechas.map((f) => `<li><b>${fmtFecha(f.fecha)}</b> · ${esc(f.nota)}</li>`).join("")}</ul></div>`;
+    h += `<details class="glos"><summary>¿Qué significa cada término?</summary><dl>
+      <dt>Impresión</dt><dd>Una vez que Google mostró tu página en sus resultados.</dd>
+      <dt>Clic</dt><dd>Una vez que alguien entró a tu web desde Google.</dd>
+      <dt>CTR</dt><dd>De cada 100 personas que te ven en Google, cuántas entran.</dd>
+      <dt>Posición o puesto</dt><dd>En qué lugar sales en Google (1 = primero). Del 1 al 10 es la primera página.</dd>
+      <dt>Con marca / sin marca</dt><dd>Si la búsqueda incluye «skullcandy» o no. Sin marca = gente que todavía no te conoce.</dd>
+      <dt>Automático / con aprobación</dt><dd>Automático: cambios chicos que el agente sube solo (cuando tenga acceso a Magento) y se pueden revertir. Con aprobación: blogs, textos largos y técnico.</dd></dl></details>`;
+    v.innerHTML = h;
+    v.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { S.sel = el.dataset.open; window.scrollTo(0, 0); render(); }));
+  }
+
   // ---------- radar ----------
   const HORIZ = [
-    ["ahora", "Lo que más se busca ahora", "Búsquedas con más volumen o impresiones hoy. Fuente: Search Console, Planificador de palabras clave."],
-    ["subiendo", "Lo que está subiendo", "Búsquedas que crecen frente a las semanas anteriores o al año pasado. Fuente: Google Trends, Search Console."],
-    ["viene", "Lo que viene", "Fechas del calendario comercial y lo que pasó el año pasado en esas mismas semanas."],
-    ["preguntas", "Lo que la gente pregunta", "Preguntas de Google («Más preguntas»), autocompletado y lo que aparece en las respuestas de IA."],
+    ["cerca", "Cerca de la cima: aquí empujar rinde más", "Búsquedas con 100 o más impresiones en las que estamos entre el puesto 4 y el 20. Subir unos puestos multiplica los clics."],
+    ["marca", "Tu marca: lo que más te buscan por nombre", "Las búsquedas con «skullcandy» que más te muestran. Si estamos arriba y entra poca gente, hay que mejorar el título y la descripción."],
+    ["subiendo", "Lo que está creciendo contra el año pasado", "Búsquedas con 100 o más impresiones que crecieron frente a las mismas fechas del año pasado."],
+    ["generico", "Gente que no te busca por nombre", "Búsquedas sin la marca con 100 o más impresiones. Es el terreno que hay que ganar."],
+    ["preguntas", "Lo que la gente pregunta", "Preguntas, comparaciones y búsquedas de precio con 50 o más impresiones."],
+    ["ahora", "Lo más mostrado (carga anterior)", "Vuelve a subir los datos para verlo con las reglas nuevas."],
   ];
   // Campo de batalla: cada territorio es un grupo de búsquedas. Eje X: nuestra posición en Google; eje Y: demanda mensual.
   const pct = (a, b) => { a = Number(a); b = Number(b); return (b && !Number.isNaN(a) && !Number.isNaN(b)) ? ((a - b) / b) * 100 : null; };
@@ -618,13 +689,13 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       if (t.fuente) st.push(`Fuente: ${esc(t.fuente)}${t.fecha ? " · " + fmtFecha(t.fecha) : ""}`);
       return `<div class="terr ${k}"><span class="n">${esc(t.nombre)}</span><span class="est ${k}">${lab}</span><div class="s">${st.map((x) => `<span>${x}</span>`).join("")}</div></div>`;
     }).join("");
-    return `<div class="metgroup"><h3>Campo de batalla</h3><p class="sources" style="margin:-4px 0 10px">Cada territorio es un grupo de búsquedas. Arriba a la izquierda está lo que más se busca y donde aún no aparecemos: ahí se ataca. La comparación con el año pasado orienta, pero no decide sola.</p>
+    return `<div class="metgroup"><h3>Campo de batalla</h3><p class="sources" style="margin:-4px 0 10px">Cada punto es un grupo de búsquedas. Más arriba = más gente lo busca. Más a la derecha = mejor puesto en Google. <b>Arriba a la izquierda</b> está lo que mucha gente busca y donde no aparecemos: ahí se ataca. La marca va aparte; los demás grupos cuentan solo búsquedas <b>sin</b> la palabra «skullcandy».</p>
       <div class="field-wrap"><div class="card bf">${svg}${pts.length ? (conVol ? "" : `<p class="sources" style="text-align:center;margin:6px 0 0">Mientras no haya volumen del Planificador, el eje vertical usa las impresiones de Search Console.</p>`) : `<p class="sources" style="text-align:center;margin:6px 0 0">Los puntos aparecen al subir los datos en la pestaña Datos.</p>`}</div>
       <div class="terrs">${tiles || `<div class="empty"><h3>Sin territorios</h3><p>El agente los arma agrupando las búsquedas reales.</p></div>`}</div></div></div>`;
   }
   function renderRadar(v) {
     const rows = S.radar.filter((r) => !r.archivado);
-    let h = `<div class="toolbar"><h2>Radar de búsquedas</h2><span class="muted" style="font-size:14px">${S.config?.radar_actualizado ? "Actualizado " + fmtFecha(S.config.radar_actualizado) : "Se actualiza en cada ciclo del agente"}</span></div>`;
+    let h = `<div class="toolbar"><h2>Oportunidades</h2><span class="muted" style="font-size:14px">${S.config?.radar_actualizado ? "Actualizado " + fmtFecha(S.config.radar_actualizado) : "Se actualiza en cada ciclo del agente"}</span></div>`;
     if (!S.loaded && !S.error) { v.innerHTML = h + `<p class="muted">Cargando…</p>`; return; }
     h += battlefield();
     if (!rows.length) {
@@ -746,7 +817,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
 
   // ---------- datos reales (importación desde la Sheet o el JSON del Apps Script) ----------
   const D = { resumen: null, gscDia: null, gsc28: null, ga4Dia: null, ga4CanalMes: null, ga4Ia: null, idx: null, cargado: false, progreso: "" };
-  const MARCA_RE = /skull|skul|scull/i;
+  const MARCA_RE = /skull|skul|scull|s?c?hool ?candy|scool ?candy/i;
   const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const toDate = (v) => {
     if (typeof v === "number" && v > 30000 && v < 80000) { const d = new Date(Math.round((v - 25569) * 86400000)); return d.toISOString().slice(0, 10); }
@@ -801,12 +872,13 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   function sumGsc(f) { const c = f.reduce((s, r) => s + r[1], 0), i = f.reduce((s, r) => s + r[2], 0), pw = f.reduce((s, r) => s + r[4] * r[2], 0); return { clics: c, impr: i, ctr: i ? (c / i) * 100 : null, pos: i ? pw / i : null }; }
   function sumGa4(f) { const t = (k) => f.reduce((s, r) => s + r[k], 0); const ses = t(1), comp = t(4), ing = t(5), ingT = t(8); return { ses, inter: t(2), cart: t(3), comp, ing, sesT: t(6), compT: t(7), ingT, tasa: ses ? (t(2) / ses) * 100 : null, conv: ses ? (comp / ses) * 100 : null, pct: ingT ? (ing / ingT) * 100 : null }; }
   function accionPara(r) {
-    const p = r.pos, pag = r.pagina ? r.pagina.replace(/^https?:\/\/[^/]+/, "") || "/" : null;
+    const p = r.pos, ctr = r.impr ? (r.clics / r.impr) * 100 : 0;
     if (p == null) return "Evaluar blog o texto de categoría";
-    if (p <= 3) return "Defender: mantener título, meta y FAQ al día";
-    if (p <= 10) return `Mejorar título y meta${pag ? " de " + pag : ""} para ganar clics`;
-    if (p <= 20) return `Reforzar ${pag || "la página"}: sección o H2 para esta búsqueda y FAQ`;
-    return "Evaluar blog nuevo o texto de categoría (hoy casi no aparecemos)";
+    if (p <= 3 && ctr < 10) return `Estamos arriba pero solo ${Math.round(ctr)} de cada 100 entra: mejorar título y meta`;
+    if (p <= 3) return "Defender: mantener la página al día";
+    if (p <= 10) return "Mejorar título y meta para ganar clics";
+    if (p <= 20) return "Reforzar la página (sección y preguntas frecuentes) para subir a la primera página";
+    return "Casi no aparecemos: evaluar blog o texto de categoría";
   }
 
   async function importar(file) {
@@ -885,7 +957,8 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       prog("Actualizando el campo de batalla…");
       for (const t of S.terr) {
         const pats = (t.patrones || t.busquedas || []).map(norm).filter(Boolean);
-        const match = (x) => t.tipo === "marca" ? x.marca : pats.some((p) => norm(x.q).includes(p));
+        const pats2 = t.tipo === "marca" ? pats : pats.map((p) => p.replace(/ ?skullcandy ?/g, " ").trim()).filter(Boolean);
+        const match = (x) => t.tipo === "marca" ? x.marca : (!x.marca && pats2.some((p) => norm(x.q).includes(p)));
         const A = qa.filter(match), B = qb.filter(match);
         const agg = (L) => { const i = L.reduce((s, x) => s + x.impr, 0); return { impr: i, clics: L.reduce((s, x) => s + x.clics, 0), pos: i ? L.reduce((s, x) => s + (x.pos || 0) * x.impr, 0) / i : null }; };
         const a = agg(A), b = agg(B);
@@ -898,12 +971,15 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       for (const r of S.radar.filter((x) => x.auto)) await S.db.doc("radar/" + r.id).delete();
       const fuenteR = win ? `Search Console, 28 días al ${win.hasta}` : "Search Console";
       const items = [];
-      top(qa.filter((x) => !x.marca), "impr", 10).forEach((x, k) => items.push({ id: "auto-ahora-" + k, horizonte: "ahora", titulo: x.q, valor: x.impr, unidad: "impresiones", valor_prev: prevMap.get(x.q)?.impr ?? null, detalle: `Posición ${fmtN(x.pos)} · ${fmtN(x.clics)} clics`, accion: accionPara(x) }));
-      qa.filter((x) => x.impr >= 20).map((x) => ({ x, d: x.impr - (prevMap.get(x.q)?.impr || 0) })).filter((o) => o.d > 0).sort((a, b) => b.d - a.d).slice(0, 10)
-        .forEach(({ x }, k) => items.push({ id: "auto-sube-" + k, horizonte: "subiendo", titulo: x.q, valor: x.impr, unidad: "impresiones", valor_prev: prevMap.get(x.q)?.impr ?? 0, detalle: `Posición ${fmtN(x.pos)}${prevMap.get(x.q) ? "" : " · no aparecía el año pasado"}`, accion: accionPara(x) }));
-      top(qa.filter((x) => /^(que|como|cual|cuanto|cuando|donde|por que|porque|mejor|mejores)\b|\bvs\b|\bo\b.*\?/.test(norm(x.q))), "impr", 10)
-        .forEach((x, k) => items.push({ id: "auto-preg-" + k, horizonte: "preguntas", titulo: x.q, valor: x.impr, unidad: "impresiones", valor_prev: prevMap.get(x.q)?.impr ?? null, detalle: `Posición ${fmtN(x.pos)}`, accion: x.pos != null && x.pos <= 10 ? "Responder directo en la página y sumar a la FAQ" : "Blog que responda esta pregunta (con tabla y FAQ)" }));
-      for (const it of items) { const { id, ...d } = it; await set("radar/" + id, { ...d, auto: true, fuente: fuenteR + " · acción sugerida por reglas", fecha: win?.hasta || hoy }); }
+      const enlace = (q) => S.items.find((i) => i.busqueda_objetivo === q || (i.busquedas_relacionadas || []).includes(q))?.id || null;
+      const mk = (h, k, x) => items.push({ id: `auto-${h}-${k}`, horizonte: h, titulo: x.q, valor: x.impr, unidad: "impresiones", valor_prev: prevMap.get(x.q)?.impr ?? null,
+        detalle: `Puesto ${fmtN(x.pos)} · ${fmtN(x.clics)} clics · entran ${fmtN(x.impr ? (x.clics / x.impr) * 100 : 0)} de cada 100`, accion: accionPara(x), item_id: enlace(x.q) });
+      top(qa.filter((x) => x.marca), "impr", 6).forEach((x, k) => mk("marca", k, x));
+      top(qa.filter((x) => x.impr >= 100 && x.pos != null && x.pos >= 4 && x.pos <= 20), "impr", 10).forEach((x, k) => mk("cerca", k, x));
+      top(qa.filter((x) => !x.marca && x.impr >= 100), "impr", 10).forEach((x, k) => mk("generico", k, x));
+      qa.filter((x) => x.impr >= 100).map((x) => ({ x, d: x.impr - (prevMap.get(x.q)?.impr || 0) })).filter((o) => o.d > 0).sort((a, b) => b.d - a.d).slice(0, 8).forEach(({ x }, k) => mk("subiendo", k, x));
+      top(qa.filter((x) => x.impr >= 50 && /^(que|como|cual|cuanto|cuando|donde|por que|porque|mejor|mejores)\b|\bvs\b|\bprecio\b|\boriginal/.test(norm(x.q))), "impr", 8).forEach((x, k) => mk("preguntas", k, x));
+      for (const it of items) { const { id, ...d } = it; if (!d.item_id) delete d.item_id; await set("radar/" + id, { ...d, auto: true, fuente: fuenteR + " · acción sugerida por reglas", fecha: win?.hasta || hoy }); }
 
       await set("datos/resumen", { importado_en: nowISO(), importado_por: S.me || null, archivo: file.name, sitio: T._sitio || null, generado: T._generado || null,
         ventana: win, conteos: { dias_gsc: dias.length, busquedas_28d: qa.length, dias_ga4: ga4Dia.length, urls_indexacion: idx.length }, desde_gsc: dias[0]?.[0] || null, hasta_gsc: dias[dias.length - 1]?.[0] || null });

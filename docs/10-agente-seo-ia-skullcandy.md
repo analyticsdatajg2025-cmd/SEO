@@ -415,3 +415,30 @@ Al subirlo, el panel guarda en su base y calcula, solo con esas cifras:
 Probado de punta a punta con un archivo inventado en local (no publicado); la base publicada no tiene datos de prueba.
 
 **Más adelante (Elias)**: subir el proyecto a **Cloudflare** para que corra desde ahí. Pendiente de definir alcance.
+
+## 15. Primer ciclo con datos reales y rediseño del panel (1-dic-2026)
+
+**Feedback de Elias** con data real cargada: no se entendía qué hacer (radar y mapa sin acciones), el calendario no aportaba, Blogs vacío, ruido (preguntas con 4 impresiones). Objetivo: que el agente haga todo y él solo mire, mida y confíe; mientras no haya acceso a Magento, híbrido.
+
+**Rediseño** (`panel/agente-seo-skullcandy.html`):
+- **Inicio**: resumen en tres frases (28 días contra el año pasado, peso de la marca, peso de Google en la venta) + **«Qué hacer esta semana»**: tareas en lenguaje simple con por qué, qué podría sumar (estimación con supuesto), responsable, nivel (automático / con aprobación / para TI) y botón Abrir. Debajo: lo ya subido con fecha de lectura a 28 días, próximas fechas (solo si hay) y glosario.
+- **Tareas**: todo lo que preparó el agente, con filtro Blogs / Títulos y textos / Técnico; responsable editable.
+- **Oportunidades** (antes Radar): grupos claros con reglas visibles: cerca de la cima (puesto 4-20, ≥100 impresiones), marca, creciendo contra el año pasado, sin marca (≥100), preguntas y precio (≥50). Cada fila enlaza a su tarea si existe.
+- **Marca separada de lo genérico** en todo el panel (incluye errores de escritura: «skull candy», «school candy»). Los territorios genéricos cuentan solo búsquedas sin la marca.
+- Calendario fuera de las pestañas (vuelve como «Próximas fechas» cuando Marketing pase fechas).
+
+**Primer lote del agente** (todo con fuente; lo que no está en las fichas va como PENDIENTE):
+| Tarea | Tipo · nivel | Búsqueda y dato |
+|---|---|---|
+| Título de la página de inicio con «Tienda oficial en Perú» | Página · automático | «skullcandy»: 45,194 impr, puesto 1.6, CTR 6.4% |
+| Categoría «Accesorios» → «Lentes de sol Skullcandy» (título, H1, texto, FAQ) | Categoría · aprobación | Lentes: 7,119 impr; cae en ficha agotada |
+| Blog «Skullcandy Crusher: cuál elegir» (3 pendientes) | Blog · aprobación | Familia Crusher: 4,234 impr; puesto 9.4 / 16.4 |
+| Blog «Dónde comprar Skullcandy original en Perú» (2 pendientes) | Blog · aprobación | «skullcandy peru» 1,748 impr; fuga de la marca |
+| Título y meta Method 360 by Bose | Ficha · automático | 1,382 + 660 impr, CTR 7% |
+| Título Crusher Wireless con «Wireless» | Ficha · automático | Puesto 16.4 |
+| Fichas que se contradicen | Técnico | Crusher ANC 2, Method 360 |
+| Políticas que se contradicen / desactualizadas | Técnico | 7 vs 10 días; envíos COVID |
+| Sacar páginas ajenas (actualizado: 27 indexadas) | Técnico | Indexación GSC |
+
+Preguntas que siguen abiertas (Elias no sabe): qué pasó con la web entre 2025 y 2026 (caída de ~48% en impresiones), quién ejecuta (responsables "Por asignar"), si los lentes son línea prioritaria.
+
