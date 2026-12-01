@@ -468,3 +468,24 @@ Desde **Oportunidades** («Crear blog con esta oportunidad») o desde **Tareas**
 
 Probado en local con IA simulada (crear desde búsqueda → guion → aprobar → redacción → afinación → editor): sin errores. La IA real corre con la cuenta de Claude de quien usa el panel.
 
+## 18. Agente automático: elige solo qué atacar (1-dic-2026)
+Elias: «eso debería hacerlo la IA automáticamente; recuerda que será automático». El humano ya no elige el blog.
+
+- **Cada lunes, 7:43 am (Lima)**, una tarea programada corre el ciclo de `agente/CICLO.md`.
+- **Fase 1 sin IA y con reglas fijas** (`herramientas/agente_ciclo.py`): agrupa las búsquedas por tema (modelo o intención), calcula `impresiones × factor de puesto × (1 + crecimiento/2)`, descarta lo ya cubierto y lo de menos de 300 impresiones, y decide la acción: tema genérico con puesto > 3 → blog; modelo con ficha propia → ajuste de ficha (salvo búsquedas comparativas → blog); marca general → ajuste de página.
+- **Fases 2-3 por el agente**; el guion se aprueba solo si `config.autoaprobar_guion` es verdadero (interruptor en Inicio). **Fase 4 siempre humana.**
+- **Bitácora** en `ciclos/<semana>` y en Inicio («Lo que hizo el agente esta semana»): qué eligió, qué hizo, impresiones, puesto, contra el año pasado, y qué descartó y por qué.
+- Las tareas del agente llevan la etiqueta «Creado por el agente». Crear un blog a mano desde Oportunidades o Tareas sigue disponible como opción.
+
+**Primer ciclo automático (1-dic-2026)**, con los datos del 1 al 28 de noviembre:
+| Tema elegido | Acción | Impresiones | Puesto | vs año pasado |
+|---|---|---|---|---|
+| Audífonos inalámbricos | Blog «Audífonos inalámbricos Skullcandy: cuál elegir según tu uso» | 7,140 | 5.4 | −70% |
+| Cancelación de ruido | Blog «Skullcandy ANC: cuál elegir con cancelación de ruido» | 1,571 | 7.2 | +23% |
+| Smokin Buds | Ajuste de ficha | 3,382 | 4.9 | +22% |
+| Dime | Ajuste de ficha | 2,876 | 4.2 | −53% |
+| Hesh | Ajuste de ficha (y nombre) | 991 | 15.4 | +31% |
+Descartados por ya estar cubiertos: marca general, lentes, Method 360, Crusher. Catálogo ampliado a 20 fichas. Nuevas contradicciones en fichas: Sesh ANC Active (IP67 vs IP55), Icon ANC (60 vs 50 h), Rail ANC, Dime Evo, Dime 3 Bone, nombre del Hesh (540 vs ANC 2), Method 360 (IPX4 vs IP55).
+
+**Dependencia**: los datos de Search Console y GA4 siguen entrando cuando alguien sube el Excel. Para que el ciclo sea 100% automático: conectar Google Drive en claude.ai (el agente lee el JSON del Apps Script) o pasar a Cloudflare (`docs/11`).
+

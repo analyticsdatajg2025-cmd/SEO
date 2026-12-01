@@ -34,6 +34,8 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 
 - 2026-12-01 (3): **agente de blogs por fases** en el panel (1 Datos → 2 Guion con aprobación → 3 Redacción y afinación SEO → 4 Revisión humana), catálogo real en el panel para la IA, imágenes de ambientación con IA sin logos (prompt + subida) y fotos de catálogo para productos (`docs/10 §17`, `docs/11 §2b`).
 
+- 2026-12-01 (4): **agente automático**: elige solo qué atacar (`herramientas/agente_ciclo.py`), pasa por las fases y deja bitácora; tarea programada cada lunes 7:43 Lima (`agente/CICLO.md`). Primer ciclo: blogs de inalámbricos y ANC, ajustes de Smokin Buds, Dime y Hesh; catálogo con 20 fichas (`docs/10 §18`).
+
 ## Pendiente (orden)
 0. **Datos del agente**: Elias instala el Apps Script (`herramientas/apps-script-skullcandy/README.md`) con la cuenta de LC/EFE, corre la carga inicial y sube el Excel o el JSON a la pestaña Datos del panel (o lo adjunta en el chat). Conectar Google Drive es opcional para automatizar.
 0b. **Piloto agente Skullcandy** (`docs/10 §7-8`): Elias sube los exportes de GSC y GA4 (paso a paso en `docs/10 §8b`); armar el panel y la tarea programada semanal (`docs/10 §6`); Kevin valida ritmo; ticket TI S1-S4/S8; lote 1 de títulos y metas. Preguntas AG1-AG6 en `docs/06 §D`.

@@ -57,6 +57,9 @@ nav.tabs a .n{font-family:var(--f-mono);font-size:12px;margin-left:6px;color:var
 .pill.aprobado{background:var(--ok-soft);color:var(--ok)}
 .pill.publicado{background:var(--ok);color:var(--surface)}
 .pill.rechazado{background:var(--bad-soft);color:var(--bad)}
+.tag.ag{color:var(--accent);border-color:var(--accent)}
+.switch{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
+.agente{margin-bottom:22px;border-left:4px solid var(--accent)}
 .tag.auto{color:var(--ok);border-color:var(--ok)}
 .tag{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
 
@@ -339,7 +342,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   const pill = (e, tipo) => `<span class="pill ${esc(e)}">${esc((tipo === "tecnico" ? ESTADOS_TEC : ESTADOS)[e] || e)}</span>`;
 
   // ---------- estado ----------
-  const S = { db: null, user: null, me: null, items: [], metricas: [], radar: [], terr: [], catalogo: [], config: null, loaded: false, error: null, sel: null, tab: "inicio", filtroTipo: "todas", semana: "todas", filtroEstado: "activos", names: {}, chats: {}, notasIA: {} };
+  const S = { db: null, user: null, me: null, items: [], metricas: [], radar: [], terr: [], catalogo: [], ciclos: [], config: null, loaded: false, error: null, sel: null, tab: "inicio", filtroTipo: "todas", semana: "todas", filtroEstado: "activos", names: {}, chats: {}, notasIA: {} };
 
   // ---------- datos ----------
   async function boot() {
@@ -351,10 +354,11 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     } catch (e) { S.db = null; }
     if (!S.db) { clearTimeout(timer); S.error = "Abre el panel con tu sesión de claude.ai para ver y editar los borradores."; render(); return; }
     try { S.me = await S.user?.id?.(); } catch (e) { S.me = null; }
-    let pending = 6; const done = () => { if (--pending <= 0) { S.loaded = true; clearTimeout(timer); } render(); };
+    let pending = 7; const done = () => { if (--pending <= 0) { S.loaded = true; clearTimeout(timer); } render(); };
     const fail = (e) => { S.error = "No se pudo leer la base: " + (e?.message || e?.code || "error"); clearTimeout(timer); render(); };
     S.db.collection("borradores").onSnapshot((snap) => { S.items = snap.docs.map((d) => ({ id: d.id, ...d.data() })); resolveNames(); done(); }, fail);
     S.db.collection("metricas").onSnapshot((snap) => { S.metricas = snap.docs.map((d) => ({ id: d.id, ...d.data() })); done(); }, fail);
+    S.db.collection("ciclos").onSnapshot((snap) => { S.ciclos = snap.docs.map((d) => ({ id: d.id, ...d.data() })); done(); }, fail);
     S.db.collection("catalogo").onSnapshot((snap) => { S.catalogo = snap.docs.map((d) => ({ id: d.id, ...d.data() })); done(); }, fail);
     S.db.collection("territorios").onSnapshot((snap) => { S.terr = snap.docs.map((d) => ({ id: d.id, ...d.data() })); done(); }, fail);
     S.db.collection("radar").onSnapshot((snap) => { S.radar = snap.docs.map((d) => ({ id: d.id, ...d.data() })); done(); }, fail);
@@ -453,6 +457,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     const d = i.datos || {};
     const bits = [];
     bits.push(`<span class="tag">${esc(TIPOS[i.tipo] || i.tipo)}</span>`);
+    if (i.origen === "agente") bits.push(`<span class="tag ag">Creado por el agente</span>`);
     bits.push(i.nivel === "auto" ? `<span class="tag auto">Automático</span>` : `<span class="tag">Con aprobación</span>`);
     if (i.busqueda_objetivo) bits.push(`<span>Búsqueda: <b>${esc(i.busqueda_objetivo)}</b></span>`);
     if (fmtN(d.impresiones) !== null) bits.push(`<span class="mono">${fmtN(d.impresiones)} impr.</span>`);
@@ -910,11 +915,21 @@ PEDIDO: ${pedido}`;
     const fechas = (S.config?.fechas || []).filter((f) => f.fecha && f.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
     let h = `<div class="toolbar"><h2>Cómo vas</h2><span class="muted" style="font-size:14px">${ult ? esc(ult.fuente || "") : ""}</span></div>`;
     h += frases.length ? `<div class="resumen">${frases.map((f) => `<p>${f}</p>`).join("")}</div>` : `<div class="empty" style="margin-bottom:20px"><h3>Sin datos todavía</h3><p>Sube el Excel de la Sheet en la pestaña <a href="#datos">Datos</a>.</p></div>`;
+    const cic = S.ciclos.slice().sort((a, b) => String(b.id).localeCompare(String(a.id)))[0];
+    const auto = S.config?.autoaprobar_guion !== false;
+    h += `<div class="toolbar"><h2>Lo que hizo el agente esta semana</h2><label class="switch"><input type="checkbox" id="sw-guion" ${auto ? "checked" : ""}> Aprobar el guion automáticamente</label></div>`;
+    h += cic ? `<div class="card stack agente">
+        <div class="sources">${esc(cic.semana || cic.id)} · ${esc(cic.modo || "")} · Datos: ${esc(cic.datos || "")} · Próximo ciclo: ${esc(S.config?.proximo_ciclo ? fmtFecha(S.config.proximo_ciclo) : "—")}</div>
+        <div class="tablewrap"><table class="met"><thead><tr><th>Eligió atacar</th><th>Qué hizo</th><th style="text-align:right">Impresiones</th><th style="text-align:right">Puesto</th><th style="text-align:right">vs año pasado</th><th></th></tr></thead><tbody>
+        ${(cic.elegidos || []).map((e) => `<tr><td><b>${esc(({ inalambricos: "Audífonos inalámbricos", "cancelacion de ruido": "Cancelación de ruido", gamer: "Audífonos gamer", deporte: "Deporte", "marca general": "Marca en general" })[e.tema] || (e.tema.charAt(0).toUpperCase() + e.tema.slice(1)))}</b><br><span class="sources">«${esc(e.busqueda || "")}»</span></td><td>${e.accion === "blog" ? "Blog nuevo (4 fases)" : "Ajuste de ficha o página"}</td><td class="num">${fmtN(e.impresiones)}</td><td class="num">${fmtN(e.posicion) ?? "—"}</td><td class="num ${e.crecimiento == null ? "" : e.crecimiento >= 0 ? "up" : "down"}">${e.crecimiento == null ? "—" : (e.crecimiento >= 0 ? "+" : "") + e.crecimiento + "%"}</td><td>${e.tarea && S.items.some((i) => i.id === e.tarea) ? `<button class="btn" data-open="${esc(e.tarea)}">Revisar</button>` : ""}</td></tr>`).join("")}
+        </tbody></table></div>
+        <details><summary class="sources" style="cursor:pointer">Por qué eligió esto y qué dejó para después</summary><p class="sources">${esc(cic.regla || "")}</p><ul class="src">${(cic.descartados || []).map((d) => `<li><b>${esc(d.tema)}</b>: ${esc(d.motivo)}</li>`).join("")}</ul>${(cic.hallazgos || []).length ? `<p class="sources"><b>Hallazgos:</b> ${esc(cic.hallazgos.join(" · "))}</p>` : ""}</details>
+      </div>` : `<div class="empty" style="margin-bottom:20px"><h3>El agente todavía no corrió</h3><p>Cada lunes elige solo qué atacar con los datos, escribe los blogs por fases y deja aquí lo que hizo.</p></div>`;
     h += `<div class="toolbar"><h2>Qué hacer esta semana</h2><a href="#tareas" class="muted" style="font-size:14px">Ver todas (${act.length})</a></div>`;
     h += top.length ? `<div class="tasks">${top.map((i) => {
       const cls = i.tipo === "tecnico" ? "tec" : i.nivel === "auto" ? "auto" : "";
       const why = String(i.por_que || i.descripcion || "").split("\n")[0];
-      return `<div class="task ${cls}"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="tag">${esc(TIPOS[i.tipo] || i.tipo)}</span>${i.tipo === "tecnico" ? `<span class="tag">Para TI</span>` : i.nivel === "auto" ? `<span class="tag auto">Automático cuando haya acceso a Magento</span>` : `<span class="tag">Necesita aprobación</span>`}${pill(i.estado || "borrador", i.tipo)}</div>
+      return `<div class="task ${cls}"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="tag">${esc(TIPOS[i.tipo] || i.tipo)}</span>${i.origen === "agente" ? `<span class="tag ag">Creado por el agente</span>` : ""}${i.tipo === "tecnico" ? `<span class="tag">Para TI</span>` : i.nivel === "auto" ? `<span class="tag auto">Automático cuando haya acceso a Magento</span>` : `<span class="tag">Necesita aprobación</span>`}${pill(i.estado || "borrador", i.tipo)}</div>
         <h3>${esc(i.resumen || i.titulo)}</h3>
         ${i.objetivo ? `<div class="why"><b>Objetivo:</b> ${esc(objetivoTxt(i.objetivo))}</div>` : ""}
         ${why ? `<div class="why">${esc(why.length > 260 ? why.slice(0, 257) + "…" : why)}</div>` : ""}
@@ -932,6 +947,7 @@ PEDIDO: ${pedido}`;
       <dt>Automático / con aprobación</dt><dd>Automático: cambios chicos que el agente sube solo (cuando tenga acceso a Magento) y se pueden revertir. Con aprobación: blogs, textos largos y técnico.</dd></dl></details>`;
     v.innerHTML = h;
     v.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { S.sel = el.dataset.open; window.scrollTo(0, 0); render(); }));
+    $("#sw-guion")?.addEventListener("change", async (e) => { try { await S.db.doc("config/agente").update({ autoaprobar_guion: e.target.checked }); toast(e.target.checked ? "El agente aprobará los guiones solo; tú revisas el blog final" : "El agente te pedirá aprobar cada guion antes de redactar"); } catch (err) { toast("No se guardó"); } });
   }
 
   // ---------- radar ----------
