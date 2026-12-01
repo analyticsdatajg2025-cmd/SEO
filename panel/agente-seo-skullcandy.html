@@ -151,6 +151,22 @@ textarea{resize:vertical;min-height:70px}
 .est{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .est.dom{color:var(--ok)} .est.dis{color:var(--accent)} .est.cer{color:var(--warn)} .est.con{color:var(--bad)} .est.sin{color:var(--muted)}
 
+/* Editor: objetivo, chat, imágenes */
+.obj{display:flex;flex-direction:column;gap:4px;border-left:4px solid var(--accent)}
+.obj b{font-size:16px}
+.chatlog{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
+.msg{padding:8px 11px;border-radius:8px;font-size:14px;max-width:92%;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.msg.yo{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}
+.msg.ia{align-self:flex-start;background:var(--sunk)}
+.msg.pens{color:var(--muted);font-style:italic}
+.article figure{margin:14px 0}
+.article figure img{max-width:100%;max-height:340px;display:block;border-radius:6px;background:#fff}
+.article figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.article img.noimg,.noimg{display:block;width:100%;min-height:120px;background:var(--sunk);border-radius:6px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.imgc{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted)}
+.imgc img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
+
 /* Inicio */
 .resumen{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;max-width:900px}
 .resumen p{margin:0}
@@ -258,7 +274,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   const SITE = "https://skullcandy.com.pe";
 
   // HTML del blog: lista blanca de etiquetas; todo lo demás se descarta.
-  const ALLOWED = new Set(["H2", "H3", "P", "UL", "OL", "LI", "STRONG", "B", "EM", "I", "A", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD", "BR", "BLOCKQUOTE", "SPAN"]);
+  const ALLOWED = new Set(["H2", "H3", "P", "UL", "OL", "LI", "STRONG", "B", "EM", "I", "A", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD", "BR", "BLOCKQUOTE", "SPAN", "FIGURE", "FIGCAPTION", "IMG"]);
   function sanitize(html) {
     const doc = new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html");
     const out = document.createElement("div");
@@ -268,6 +284,12 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
         if (n.nodeType !== 1) continue;
         let tag = n.tagName === "H1" ? "H2" : n.tagName;
         if (!ALLOWED.has(tag)) { if (!["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED"].includes(tag)) walk(n, dst); continue; }
+        if (tag === "IMG") {
+          const src = n.getAttribute("data-src") || n.getAttribute("src") || "";
+          if (!/^https:\/\/(www\.)?skullcandy\.com\.pe\//i.test(src)) continue;
+          const im = document.createElement("img"); im.setAttribute("src", src); im.setAttribute("alt", n.getAttribute("alt") || ""); im.setAttribute("loading", "lazy");
+          dst.appendChild(im); continue;
+        }
         const el = document.createElement(tag);
         if (tag === "A") {
           const href = n.getAttribute("href") || "";
@@ -282,6 +304,20 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     return out.innerHTML;
   }
 
+  // Las fotos del catálogo viven en skullcandy.com.pe; el panel no puede cargarlas, así que muestra la copia subida al panel (preview /_blob/…).
+  function previewImgs(root, item) {
+    root.querySelectorAll("img").forEach((img) => {
+      const src = img.getAttribute("data-src") || img.getAttribute("src") || "";
+      img.setAttribute("data-src", src);
+      const m = (item.imagenes || []).find((x) => x.src === src);
+      if (m && typeof m.preview === "string" && m.preview.startsWith("/_blob/")) img.setAttribute("src", m.preview);
+      else { img.removeAttribute("src"); img.classList.add("noimg"); }
+    });
+  }
+  let sampleFn;
+  async function getSample() { if (sampleFn === undefined) { try { sampleFn = (await window.claude?.use?.("sample")) || null; } catch (e) { sampleFn = null; } } return sampleFn; }
+  const objetivoTxt = (o) => o ? `${o.estrategia ? o.estrategia + " · " : ""}${o.territorio ? o.territorio + " — " : ""}${o.meta || ""}` : "";
+
   const ESTADOS = { borrador: "Borrador", en_revision: "En revisión", cambios: "Cambios pedidos", aprobado: "Aprobado", publicado: "Publicado", rechazado: "Rechazado" };
   const ESTADOS_TEC = { borrador: "Por revisar", en_revision: "En revisión", cambios: "Cambios pedidos", aprobado: "Listo para ticket", publicado: "Aplicado por TI", rechazado: "Descartado" };
   const TIPOS = { "blog-nuevo": "Blog nuevo", "ajuste-blog": "Ajuste de blog", pagina: "Página", categoria: "Categoría", ficha: "Ficha", tecnico: "Técnico" };
@@ -291,7 +327,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   const pill = (e, tipo) => `<span class="pill ${esc(e)}">${esc((tipo === "tecnico" ? ESTADOS_TEC : ESTADOS)[e] || e)}</span>`;
 
   // ---------- estado ----------
-  const S = { db: null, user: null, me: null, items: [], metricas: [], radar: [], terr: [], config: null, loaded: false, error: null, sel: null, tab: "inicio", filtroTipo: "todas", semana: "todas", filtroEstado: "activos", names: {} };
+  const S = { db: null, user: null, me: null, items: [], metricas: [], radar: [], terr: [], config: null, loaded: false, error: null, sel: null, tab: "inicio", filtroTipo: "todas", semana: "todas", filtroEstado: "activos", names: {}, chats: {}, notasIA: {} };
 
   // ---------- datos ----------
   async function boot() {
@@ -472,10 +508,18 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
           <span class="lbl">${blog ? "Artículo · se edita directo sobre el texto" : "Texto · se edita directo"}</span>
           <div class="h1" contenteditable="true" id="e-h1" aria-label="H1">${esc(i.h1 || i.titulo || "")}</div>
           <div class="tablewrap"><div contenteditable="true" id="e-body" aria-label="Cuerpo">${body || '<p class="muted">Sin texto todavía.</p>'}</div></div>
+          ${(i.imagenes || []).length ? `<div class="faq"><span class="lbl">Fotos del catálogo para este texto</span><div class="imgs">${i.imagenes.map((m, k) => `<div class="imgc">${typeof m.preview === "string" && m.preview.startsWith("/_blob/") ? `<img src="${esc(m.preview)}" alt="${esc(m.alt || "")}">` : `<div class="noimg"></div>`}<span>${esc(m.alt || "")}</span><button class="btn" type="button" data-img="${k}">Insertar al final</button></div>`).join("")}</div><p class="sources">Son las fotos de las fichas de skullcandy.com.pe. En la web se ven desde el sitio; aquí, una copia para revisar.</p></div>` : ""}
           ${blog ? `<div class="faq"><span class="lbl">Preguntas frecuentes (van con FAQPage)</span><div id="faq">${(i.faq || []).map((f, k) => faqRow(f, k)).join("")}</div><button class="btn" id="faq-add" type="button">Agregar pregunta</button></div>` : ""}
         </div>
       </div>`;
+    const chatCard = tec ? "" : `<div class="card stack" id="chatcard"><span class="lbl">Pedir cambios a la IA</span>
+          <div class="chatlog" id="chatlog">${(S.chats[i.id] || []).map(chatBubble).join("") || `<p class="sources" style="margin:0">Escribe lo que quieres cambiar. Ejemplos: «hazlo más corto», «agrega una pregunta sobre la garantía», «el primer párrafo más directo», «tono más juvenil».</p>`}</div>
+          <textarea id="chat-in" rows="2" placeholder="¿Qué cambio quieres?"></textarea>
+          <div class="actions"><button class="btn primary" id="chat-send">Enviar</button><button class="btn" id="chat-stop" hidden>Detener</button></div>
+          <p class="sources" style="margin:0">La IA solo usa los datos de las fuentes de este borrador; lo que falte lo marca PENDIENTE. Los cambios se ven al apretar «Aplicar» y se guardan con «Guardar cambios».</p></div>`;
     const right = `<div class="stack">
+        ${i.objetivo ? `<div class="card obj"><span class="lbl">Objetivo</span><b>${esc(i.objetivo.estrategia || "")}${i.objetivo.territorio ? " · " + esc(i.objetivo.territorio) : ""}</b><span>${esc(i.objetivo.meta || "")}</span>${i.objetivo.indicador ? `<span class="sources">Se mide con: ${esc(i.objetivo.indicador)}. Lectura 28 días después de subir.</span>` : ""}</div>` : ""}
+        ${chatCard}
         <div class="card stack">
           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span class="tag">${esc(TIPOS[i.tipo] || i.tipo)}</span>${pill(i.estado || "borrador", i.tipo)}</div>
           <div class="sources">${i.nivel === "auto" ? "Nivel automático: el agente lo aplica solo cuando tenga acceso a Magento, guarda el antes y se revierte con un clic. Puedes rechazarlo antes." : "Necesita aprobación de Kevin antes de subirse."}</div>
@@ -494,7 +538,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
           <div class="actions">
             <button class="btn" id="a-save">Guardar cambios</button>
             <button class="btn good" id="a-ok">${tec ? "Listo para ticket" : "Aprobar"}</button>
-            <button class="btn" id="a-chg">${tec ? "Pedir ajuste" : "Pedir cambios a la IA"}</button>
+            <button class="btn" id="a-chg">${tec ? "Pedir ajuste" : "Dejar nota para el agente"}</button>
             <button class="btn danger" id="a-no">${tec ? "Descartar" : "Rechazar"}</button>
           </div>
           <div class="actions">
@@ -531,8 +575,47 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       $("#checks").innerHTML = checks(cur, cur.cuerpo_html).map((c) => `<li class="${c.st}"><span class="ic">${ic[c.st]}</span><span>${esc(c.txt)}</span></li>`).join("");
       return cur;
     };
+    if ($("#e-body")) previewImgs($("#e-body"), i);
     v.querySelectorAll("input,textarea,[contenteditable]").forEach((el) => el.addEventListener("input", refresh));
     refresh();
+    v.querySelectorAll("[data-img]").forEach((b) => b.addEventListener("click", () => {
+      const m = i.imagenes[+b.dataset.img]; const body = $("#e-body");
+      body.insertAdjacentHTML("beforeend", sanitize(`<figure><img src="${esc(m.src)}" alt="${esc(m.alt || "")}"><figcaption>${esc(m.pie || m.alt || "")}</figcaption></figure>`));
+      previewImgs(body, i); refresh(); toast("Foto insertada al final del texto");
+    }));
+    // ----- chat con la IA (capacidad sample: usa la cuenta de Claude de quien mira) -----
+    let ctl = null;
+    const log = $("#chatlog");
+    const pintar = () => { if (!log) return; log.innerHTML = (S.chats[i.id] || []).map(chatBubble).join(""); log.scrollTop = log.scrollHeight;
+      log.querySelectorAll("[data-apply]").forEach((b) => b.addEventListener("click", () => aplicar(+b.dataset.apply))); };
+    const aplicar = (k) => {
+      const c = (S.chats[i.id] || [])[k]?.cambios; if (!c) return;
+      if (typeof c.titulo === "string") $("#e-tit").value = c.titulo;
+      if (typeof c.meta === "string") $("#e-meta").value = c.meta;
+      if (typeof c.h1 === "string") $("#e-h1").textContent = c.h1;
+      if (typeof c.cuerpo_html === "string") { $("#e-body").innerHTML = sanitize(c.cuerpo_html); previewImgs($("#e-body"), i); }
+      if (Array.isArray(c.faq) && $("#faq")) { $("#faq").innerHTML = c.faq.filter((f) => f && typeof f.q === "string").map((f, j) => faqRow({ q: f.q, a: String(f.a || "") }, j)).join(""); $("#faq").querySelectorAll("input,textarea").forEach((el) => el.addEventListener("input", refresh)); }
+      S.chats[i.id][k].aplicado = true; (S.notasIA[i.id] = S.notasIA[i.id] || []).push(S.chats[i.id][k - 1]?.texto || "cambio");
+      refresh(); pintar(); toast("Aplicado. Revisa y aprieta «Guardar cambios».");
+    };
+    $("#chat-send")?.addEventListener("click", async () => {
+      const inp = $("#chat-in"); const msg = inp.value.trim(); if (!msg) { inp.focus(); return; }
+      const sample = await getSample();
+      if (!sample) { toast("El chat con la IA no está disponible en esta vista."); return; }
+      const hist = (S.chats[i.id] = S.chats[i.id] || []);
+      hist.push({ rol: "yo", texto: msg }); hist.push({ rol: "ia", texto: "Pensando… (puede tardar hasta un minuto)", pensando: true }); inp.value = ""; pintar();
+      ctl = new AbortController(); $("#chat-stop").hidden = false; $("#chat-send").disabled = true;
+      try {
+        const r = await sample.json(promptIA({ ...i, ...draft() }, hist.slice(0, -2), msg), { cache: false, signal: ctl.signal, modelTier: "default" });
+        const cambios = r && typeof r.cambios === "object" && r.cambios ? r.cambios : null;
+        hist[hist.length - 1] = { rol: "ia", texto: String((r && r.respuesta) || "Listo."), cambios: cambios && Object.keys(cambios).length ? cambios : null };
+      } catch (e) {
+        const t = { not_granted: "Para usar el chat hay que permitir que el panel use Claude (lo pide la primera vez).", rate_limited: "Muchos pedidos seguidos. Espera un momento.", cancelled: "Detenido." }[e?.code] || "No se pudo completar. Intenta con un pedido más corto.";
+        hist[hist.length - 1] = { rol: "ia", texto: t };
+      } finally { $("#chat-stop").hidden = true; $("#chat-send").disabled = false; ctl = null; pintar(); }
+    });
+    $("#chat-stop")?.addEventListener("click", () => ctl?.abort());
+    pintar();
     $("#faq-add")?.addEventListener("click", () => { const box = $("#faq"); const k = box.children.length; box.insertAdjacentHTML("beforeend", faqRow({ q: "", a: "" }, k)); box.lastElementChild.querySelector("input").focus(); box.lastElementChild.querySelectorAll("input,textarea").forEach((el) => el.addEventListener("input", refresh)); });
 
     const inline = (label, placeholder, okText, onOk, type = "text") => {
@@ -544,7 +627,10 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     };
     const comment = (texto) => [...(i.comentarios || []), { quien: S.me || null, cuando: nowISO(), texto }];
 
-    $("#a-save").addEventListener("click", () => save(i.id, { ...draft(), estado: i.estado === "borrador" ? "en_revision" : i.estado }, "Guardado"));
+    $("#a-save").addEventListener("click", () => {
+      const notas = S.notasIA[i.id] || []; const extra = notas.length ? { comentarios: comment("Ajustado con la IA del panel: " + notas.join(" · ")) } : {};
+      S.notasIA[i.id] = []; save(i.id, { ...draft(), ...extra, estado: i.estado === "borrador" ? "en_revision" : i.estado }, "Guardado");
+    });
     $("#a-ok").addEventListener("click", () => {
       const cur = refresh();
       if ((cur.pendientes || []).length && !tec) { toast("Resuelve los datos pendientes antes de aprobar."); return; }
@@ -565,6 +651,39 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       try { await navigator.clipboard.writeText(html); toast("HTML copiado: pégalo en el contenido del post"); }
       catch (e) { inline("Copia este HTML (Ctrl+C)", "", "Listo", () => {}, "area"); const ta = $("#in-x"); ta.value = html; ta.rows = 10; ta.select(); }
     });
+  }
+  function chatBubble(m, k) {
+    if (m.rol === "yo") return `<div class="msg yo">${esc(m.texto)}</div>`;
+    const campos = m.cambios ? Object.keys(m.cambios).map((c) => ({ titulo: "título", meta: "meta", h1: "H1", cuerpo_html: "texto", faq: "preguntas frecuentes" }[c] || c)).join(", ") : "";
+    return `<div class="msg ia${m.pensando ? " pens" : ""}">${esc(m.texto)}${m.cambios ? `<div class="sources">Cambia: ${esc(campos)}</div>${m.aplicado ? `<span class="pill aprobado">Aplicado</span>` : `<button class="btn" data-apply="${k}">Aplicar</button>`}` : ""}</div>`;
+  }
+  function promptIA(cur, hist, pedido) {
+    const prev = hist.filter((m) => !m.pensando).slice(-6).map((m) => (m.rol === "yo" ? "Usuario: " : "IA: ") + m.texto).join("\n");
+    return `Eres el editor SEO del blog de Skullcandy Perú (skullcandy.com.pe). Modifica el borrador según el PEDIDO.
+
+REGLAS OBLIGATORIAS
+1. Cero invención: no agregues cifras, especificaciones, precios, fechas, garantías, testimonios ni afirmaciones que no estén en FUENTES o en el TEXTO ACTUAL. Si el pedido exige un dato que no está, no lo inventes: escribe <span class="pend">PENDIENTE: qué falta</span> y dilo en "respuesta".
+2. Conserva los <span class="pend"> existentes, salvo que el usuario dé el dato en el pedido.
+3. HTML permitido en cuerpo_html: h2, h3, p, ul, ol, li, strong, em, a (href https://skullcandy.com.pe/...), table, thead, tbody, tr, th, td, figure, img (solo src de skullcandy.com.pe, ya presentes), figcaption, span class="pend". Sin h1, sin estilos, sin scripts.
+4. SEO y búsquedas con IA: título de 60 caracteres o menos con la búsqueda objetivo; meta entre 70 y 155; primer párrafo que responda directo en 25 a 70 palabras; subtítulos H2 como preguntas reales; enlaces a fichas y categorías de skullcandy.com.pe.
+5. Español peruano, claro, sin relleno.
+6. Responde SOLO con JSON: {"respuesta": "qué cambiaste, en 1 a 3 frases", "cambios": {"titulo": "...", "meta": "...", "h1": "...", "cuerpo_html": "...", "faq": [{"q": "...", "a": "..."}]}}. Incluye en "cambios" solo los campos que cambias (objeto vacío si no cambias nada).
+
+OBJETIVO DEL TEXTO: ${objetivoTxt(cur.objetivo) || "no definido"}
+BÚSQUEDA OBJETIVO: ${cur.busqueda_objetivo || "—"}${(cur.busquedas_relacionadas || []).length ? " (relacionadas: " + cur.busquedas_relacionadas.join(", ") + ")" : ""}
+FUENTES:
+${(cur.fuentes || []).map((f) => "- " + (f.dato || "") + ": " + (f.fuente || "") + (f.url ? " (" + f.url + ")" : "")).join("\n") || "- (sin fuentes)"}
+DATOS PENDIENTES:
+${(cur.pendientes || []).map((p) => "- " + p).join("\n") || "- ninguno"}
+
+TEXTO ACTUAL
+Título: ${cur.titulo || ""}
+Meta: ${cur.meta || ""}
+H1: ${cur.h1 || ""}
+Cuerpo (HTML): ${cur.cuerpo_html || ""}
+Preguntas frecuentes (JSON): ${JSON.stringify(cur.faq || [])}
+${prev ? "\nCONVERSACIÓN PREVIA\n" + prev + "\n" : ""}
+PEDIDO: ${pedido}`;
   }
   function faqRow(f, k) {
     return `<div class="faq-item"><input type="text" aria-label="Pregunta ${k + 1}" placeholder="Pregunta" value="${esc(f.q || "")}"><textarea rows="2" aria-label="Respuesta ${k + 1}" placeholder="Respuesta">${esc(f.a || "")}</textarea></div>`;
@@ -609,6 +728,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       const why = String(i.por_que || i.descripcion || "").split("\n")[0];
       return `<div class="task ${cls}"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="tag">${esc(TIPOS[i.tipo] || i.tipo)}</span>${i.tipo === "tecnico" ? `<span class="tag">Para TI</span>` : i.nivel === "auto" ? `<span class="tag auto">Automático cuando haya acceso a Magento</span>` : `<span class="tag">Necesita aprobación</span>`}${pill(i.estado || "borrador", i.tipo)}</div>
         <h3>${esc(i.resumen || i.titulo)}</h3>
+        ${i.objetivo ? `<div class="why"><b>Objetivo:</b> ${esc(objetivoTxt(i.objetivo))}</div>` : ""}
         ${why ? `<div class="why">${esc(why.length > 260 ? why.slice(0, 257) + "…" : why)}</div>` : ""}
         ${i.impacto ? `<div class="why"><b>Qué podría sumar:</b> ${esc(i.impacto)}</div>` : ""}
         <div class="foot"><span>Responsable: <b>${esc(i.responsable || "Por asignar")}</b></span>${(i.pendientes || []).length ? `<span class="warnc" style="color:var(--warn);font-weight:600">${i.pendientes.length} dato${i.pendientes.length > 1 ? "s" : ""} pendiente${i.pendientes.length > 1 ? "s" : ""}</span>` : ""}<button class="btn" data-open="${esc(i.id)}">Abrir</button></div></div>`;

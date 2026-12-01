@@ -442,3 +442,10 @@ Probado de punta a punta con un archivo inventado en local (no publicado); la ba
 
 Preguntas que siguen abiertas (Elias no sabe): qué pasó con la web entre 2025 y 2026 (caída de ~48% en impresiones), quién ejecuta (responsables "Por asignar"), si los lentes son línea prioritaria.
 
+## 16. Blogs con objetivo, imágenes y chat con la IA (1-dic-2026)
+- **Objetivo visible** en cada tarea (Inicio y editor): estrategia (Atacar, Defender la marca, Ganar clics, Limpiar, Confianza), territorio, meta medible y con qué se mide. Regla del agente: **no hay blog sin objetivo ligado a una oportunidad con datos**.
+- **Imágenes**: fotos reales del catálogo (fichas de skullcandy.com.pe), con texto alternativo y pie. En el HTML para Magento van con la dirección del sitio; en el panel se ve una copia para revisar. Nada de imágenes generadas de productos. Botón «Insertar al final» en el editor.
+- **Chat con la IA** en el editor («Pedir cambios a la IA»): se le pide un cambio en palabras simples, propone el texto nuevo con las mismas reglas (cero invención, PENDIENTE donde falte un dato, HTML permitido, título y meta con largos SEO) y se aplica con un botón; se guarda con «Guardar cambios» y queda en el historial. Usa la cuenta de Claude de quien lo abre (pide permiso la primera vez).
+- El botón anterior «Pedir cambios a la IA» pasó a llamarse «Dejar nota para el agente» (lo toma el siguiente ciclo).
+- Costo, Cloudflare y escalado a LC/EFE: `docs/11`.
+

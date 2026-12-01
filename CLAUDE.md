@@ -31,7 +31,8 @@ Equipo SEO: **Josh Kevin Seminario** (SEO Senior: estrategia multimarca, auditor
 | `docs/08-efectibank-360.md` | Efectibank: cifras públicas, margen de mercado, auditoría de su web, palancas SEO en plata neta, datos que faltan por responsable, tiempos. |
 | `docs/09-capacidad-herramientas-y-riesgos.md` | Capacidad real del equipo (horas), herramientas disponibles y su impacto operativo, ventanas de riesgo Cyber, plazos de rastreo e indexación. |
 | `docs/10-agente-seo-ia-skullcandy.md` | Propuesta de agente SEO con IA (piloto Skullcandy): auditoría, ciclo leer→proponer→aprobar→medir, límites, opciones de infraestructura. |
-| `panel/agente-seo-skullcandy.html` | Fuente del panel del agente (artifact privado, URL en `docs/10 §6`). Publicar siempre sobre el mismo artifact; capacidades `db` + `user` (perfil). |
+| `docs/11-arquitectura-cloudflare-y-costos.md` | Costo estimado de la IA por blog y por mes, arquitectura propuesta en Cloudflare (Pages, Workers, D1, R2, AI Gateway, Cron) y escalado a La Curacao y EFE. |
+| `panel/agente-seo-skullcandy.html` | Fuente del panel del agente (artifact privado, URL en `docs/10 §6`). Publicar siempre sobre el mismo artifact; capacidades `db` + `user` (perfil) + `sample` (chat con IA) + `assets` (fotos). |
 | `herramientas/auditar_sitio.py` | Auditoría SEO pública de un sitio Magento desde su sitemap (solo lectura). `python3 herramientas/auditar_sitio.py https://skullcandy.com.pe` |
 | `herramientas/apps-script-skullcandy/` | Apps Script que baja Search Console y GA4 de Skullcandy a una Sheet y a un JSON en Drive (solo lectura). Se pega a mano en el editor; IDs solo en Propiedades del script. |
 | `grafo/ecosistema-seo.html` | Grafo visual del ecosistema: negocios, activos, datos, sistemas, acciones. Abrir en el navegador. |
