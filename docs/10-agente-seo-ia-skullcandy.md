@@ -449,3 +449,22 @@ Preguntas que siguen abiertas (Elias no sabe): qué pasó con la web entre 2025 
 - El botón anterior «Pedir cambios a la IA» pasó a llamarse «Dejar nota para el agente» (lo toma el siguiente ciclo).
 - Costo, Cloudflare y escalado a LC/EFE: `docs/11`.
 
+## 17. Agente de blogs por fases (1-dic-2026)
+Desde **Oportunidades** («Crear blog con esta oportunidad») o desde **Tareas** (escribir una búsqueda que exista en Search Console). Si la búsqueda no está en los datos, el panel no crea el blog.
+
+| Fase | Quién | Qué hace |
+|---|---|---|
+| **1 · Datos** | El panel, sin IA | Reúne la búsqueda objetivo (impresiones, clics, puesto, mismo periodo del año pasado, página que Google muestra hoy), las búsquedas relacionadas que comparten palabras, y los productos o políticas del **catálogo** que coinciden. Fija el **objetivo** según el puesto: Atacar, Atacar · cerca de la cima, Ganar clics, Defender la marca |
+| **2 · Guion** | IA → humano | La IA propone título, para quién es, 4 a 6 secciones como preguntas reales (cada una dice qué dato usa), preguntas frecuentes, hasta 2 imágenes de ambientación con prompt para IA y lo que falta. El humano edita, regenera o aprueba |
+| **3 · Redacción y SEO** | IA | Escribe siguiendo el guion aprobado (con fotos del catálogo), y luego hace una pasada de afinación SEO: búsqueda en título, meta, primer párrafo y un H2; relacionadas naturales; largos; FAQ cortas; enlaces. Lista lo que ajustó |
+| **4 · Revisión humana** | Humano (+ chat IA) | Editor normal: edición directa, chat con la IA, imágenes, chequeo automático; no se aprueba con PENDIENTES |
+
+**Catálogo** (colección `catalogo` del panel): fichas y políticas reales leídas por el agente con fecha (hoy: Crusher ANC 2, Crusher Wireless, Crusher PLYR 720, Method 360 ANC, lentes, Beneficios, Cambios, Compra segura). La IA del panel no puede leer la web; solo usa esto y Search Console. Ampliar el catálogo es tarea del agente en cada ciclo (en Cloudflare, automática).
+
+**Imágenes**:
+- Productos: siempre fotos reales del catálogo.
+- Ambientación o temporada (por ejemplo Navidad): imágenes **generadas con IA**, con prompt que exige **sin logotipos, sin texto, sin marcas, sin productos de marca reconocibles, sin personas reconocibles**. Nunca para mostrar un producto Skullcandy (sería inventarlo).
+- Hoy: el guion trae el prompt → «Copiar prompt» → se genera en el generador que elija Marketing → «Subir imagen generada» al panel para revisarla → se sube a la biblioteca de medios de Magento y se pega su dirección → «Insertar en el blog». En Cloudflare, el paso de generar es automático (`docs/11 §2b`).
+
+Probado en local con IA simulada (crear desde búsqueda → guion → aprobar → redacción → afinación → editor): sin errores. La IA real corre con la cuenta de Claude de quien usa el panel.
+

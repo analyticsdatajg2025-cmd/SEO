@@ -55,6 +55,11 @@ Cron Triggers (diario y lunes) ──► Workflow del agente:
 
 Costo de Cloudflare: el plan pagado de Workers (desde ~USD 5/mes) cubre este volumen. `ESTIMACIÓN`: confirmar con la página de precios al momento de contratar.
 
+### 2b. El agente de blogs por fases en Cloudflare
+El mismo flujo del panel (`docs/10 §17`), pero corriendo en un **Workflow** de Cloudflare: cada fase es un paso con reintentos y su resultado queda en D1. Datos → Guion → (espera la aprobación del humano en el panel) → Redacción → Afinación SEO → Imágenes → Revisión humana. El catálogo se refresca leyendo las fichas del sitio en cada ciclo.
+
+**Imágenes con IA**: Claude no genera imágenes. En el paso «Imágenes» el Worker manda el prompt del guion a un modelo de imágenes y guarda el resultado en R2; el humano lo ve en el panel y, al aprobar, el Worker lo sube a la biblioteca de medios de Magento. Opciones: modelos de texto a imagen de **Workers AI** (dentro de Cloudflare, más simple) o un proveedor externo por API elegido por Marketing (calidad y licencia de uso comercial a revisar). Reglas fijas en el prompt: sin logotipos, sin texto, sin marcas, sin productos de marca ni personas reconocibles; solo ambientación. Costo por imagen: `SIN DATO` (depende del proveedor; confirmar en su página de precios).
+
 **Workers AI** (modelos abiertos que corren en Cloudflare) sirve para tareas simples y baratas, como clasificar búsquedas en marca o sin marca. Para escribir blogs en español con cero invención conviene Claude.
 
 Alternativa para el ciclo del agente: **Claude Managed Agents** (Anthropic aloja el agente y lo corre con horario). En ese caso Cloudflare solo guarda el panel y los datos.

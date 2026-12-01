@@ -167,6 +167,18 @@ textarea{resize:vertical;min-height:70px}
 .imgc{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted)}
 .imgc img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
 
+.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 14px}
+.steps li{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--muted);background:var(--surface)}
+.steps li b{font-family:var(--f-mono);margin-right:4px}
+.steps li.done{color:var(--ok);border-color:var(--ok)}
+.steps li.cur{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.faded{opacity:.55}
+.g-sec{display:flex;flex-direction:column;gap:4px;border-left:3px solid var(--accent-soft);padding-left:8px}
+.g-h2{font-weight:600}
+.newblog{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px}
+.newblog input{flex:1;min-width:220px;width:auto}
+.iaimg{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+
 /* Inicio */
 .resumen{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;max-width:900px}
 .resumen p{margin:0}
@@ -327,7 +339,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   const pill = (e, tipo) => `<span class="pill ${esc(e)}">${esc((tipo === "tecnico" ? ESTADOS_TEC : ESTADOS)[e] || e)}</span>`;
 
   // ---------- estado ----------
-  const S = { db: null, user: null, me: null, items: [], metricas: [], radar: [], terr: [], config: null, loaded: false, error: null, sel: null, tab: "inicio", filtroTipo: "todas", semana: "todas", filtroEstado: "activos", names: {}, chats: {}, notasIA: {} };
+  const S = { db: null, user: null, me: null, items: [], metricas: [], radar: [], terr: [], catalogo: [], config: null, loaded: false, error: null, sel: null, tab: "inicio", filtroTipo: "todas", semana: "todas", filtroEstado: "activos", names: {}, chats: {}, notasIA: {} };
 
   // ---------- datos ----------
   async function boot() {
@@ -339,10 +351,11 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     } catch (e) { S.db = null; }
     if (!S.db) { clearTimeout(timer); S.error = "Abre el panel con tu sesión de claude.ai para ver y editar los borradores."; render(); return; }
     try { S.me = await S.user?.id?.(); } catch (e) { S.me = null; }
-    let pending = 5; const done = () => { if (--pending <= 0) { S.loaded = true; clearTimeout(timer); } render(); };
+    let pending = 6; const done = () => { if (--pending <= 0) { S.loaded = true; clearTimeout(timer); } render(); };
     const fail = (e) => { S.error = "No se pudo leer la base: " + (e?.message || e?.code || "error"); clearTimeout(timer); render(); };
     S.db.collection("borradores").onSnapshot((snap) => { S.items = snap.docs.map((d) => ({ id: d.id, ...d.data() })); resolveNames(); done(); }, fail);
     S.db.collection("metricas").onSnapshot((snap) => { S.metricas = snap.docs.map((d) => ({ id: d.id, ...d.data() })); done(); }, fail);
+    S.db.collection("catalogo").onSnapshot((snap) => { S.catalogo = snap.docs.map((d) => ({ id: d.id, ...d.data() })); done(); }, fail);
     S.db.collection("territorios").onSnapshot((snap) => { S.terr = snap.docs.map((d) => ({ id: d.id, ...d.data() })); done(); }, fail);
     S.db.collection("radar").onSnapshot((snap) => { S.radar = snap.docs.map((d) => ({ id: d.id, ...d.data() })); done(); }, fail);
     S.db.doc("config/agente").onSnapshot((snap) => { S.config = snap.exists ? snap.data() : null; done(); }, fail);
@@ -399,6 +412,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   }
 
   function renderList(v, arr, kind) {
+    if (kind === "tareas") watchDatos();
     const semanas = [...new Set(arr.map((i) => i.semana).filter(Boolean))].sort().reverse();
     let rows = arr.slice();
     if (S.semana !== "todas") rows = rows.filter((i) => i.semana === S.semana);
@@ -407,7 +421,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     const orden = { cambios: 0, en_revision: 1, borrador: 2, aprobado: 3, publicado: 4, rechazado: 5 };
     rows.sort((a, b) => (orden[a.estado] ?? 9) - (orden[b.estado] ?? 9) || String(a.prioridad || "z").localeCompare(String(b.prioridad || "z")) || String(b.creado || "").localeCompare(String(a.creado || "")));
     const title = kind === "tareas" ? "Tareas que preparó el agente" : kind === "blog" ? "Blogs nuevos" : "Ajustes, categorías, fichas y técnico";
-    let h = kind === "tareas" ? `<div class="chips" role="group" aria-label="Tipo">${Object.entries(GRUPOS).map(([k, l]) => `<button class="chip" data-g="${k}" aria-pressed="${S.filtroTipo === k}">${l}</button>`).join("")}</div>` : "";
+    let h = kind === "tareas" ? `<div class="newblog"><label class="lbl" for="nb-q">Crear un blog desde una búsqueda real (tiene que estar en los datos de Search Console)</label><div class="actions"><input type="text" id="nb-q" list="nb-list" placeholder="Ej.: skullcandy crusher evo"><datalist id="nb-list">${(D.gsc28?.actual || []).slice(0, 200).map((r) => `<option value="${esc(r[0])}"></option>`).join("")}</datalist><button class="btn primary" id="nb-go">Crear blog</button></div></div><div class="chips" role="group" aria-label="Tipo">${Object.entries(GRUPOS).map(([k, l]) => `<button class="chip" data-g="${k}" aria-pressed="${S.filtroTipo === k}">${l}</button>`).join("")}</div>` : "";
     h += `<div class="toolbar"><h2>${title}</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
       <select id="f-sem" aria-label="Semana"><option value="todas">Todas las semanas</option>${semanas.map((s) => `<option ${s === S.semana ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
       <select id="f-est" aria-label="Estado"><option value="activos">Pendientes</option><option value="todos">Todos</option>${Object.keys(ESTADOS).map((e) => `<option value="${e}" ${e === S.filtroEstado ? "selected" : ""}>${ESTADOS[e]}</option>`).join("")}</select>
@@ -420,6 +434,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     const fs = $("#f-sem"), fe = $("#f-est");
     if (fe) fe.value = S.filtroEstado;
     fs && fs.addEventListener("change", () => { S.semana = fs.value; render(); });
+    $("#nb-go")?.addEventListener("click", () => crearBlog($("#nb-q").value, ""));
     v.querySelectorAll(".chip[data-g]").forEach((b) => b.addEventListener("click", () => { S.filtroTipo = b.dataset.g; render(); }));
     fe && fe.addEventListener("change", () => { S.filtroEstado = fe.value; render(); });
     v.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { S.sel = el.dataset.open; window.scrollTo(0, 0); render(); }));
@@ -481,6 +496,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
 
   // ---------- editor ----------
   function renderEditor(v, i) {
+    if (i.tipo === "blog-nuevo" && (i.fase === "guion" || i.fase === "redaccion")) { renderFases(v, i); return; }
     const tec = i.tipo === "tecnico", blog = i.tipo === "blog-nuevo" || i.tipo === "ajuste-blog";
     const body = sanitize(i.cuerpo_html || "");
     const d = i.datos || {};
@@ -508,6 +524,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
           <span class="lbl">${blog ? "Artículo · se edita directo sobre el texto" : "Texto · se edita directo"}</span>
           <div class="h1" contenteditable="true" id="e-h1" aria-label="H1">${esc(i.h1 || i.titulo || "")}</div>
           <div class="tablewrap"><div contenteditable="true" id="e-body" aria-label="Cuerpo">${body || '<p class="muted">Sin texto todavía.</p>'}</div></div>
+          ${iaImgsCard(i)}
           ${(i.imagenes || []).length ? `<div class="faq"><span class="lbl">Fotos del catálogo para este texto</span><div class="imgs">${i.imagenes.map((m, k) => `<div class="imgc">${typeof m.preview === "string" && m.preview.startsWith("/_blob/") ? `<img src="${esc(m.preview)}" alt="${esc(m.alt || "")}">` : `<div class="noimg"></div>`}<span>${esc(m.alt || "")}</span><button class="btn" type="button" data-img="${k}">Insertar al final</button></div>`).join("")}</div><p class="sources">Son las fotos de las fichas de skullcandy.com.pe. En la web se ven desde el sitio; aquí, una copia para revisar.</p></div>` : ""}
           ${blog ? `<div class="faq"><span class="lbl">Preguntas frecuentes (van con FAQPage)</span><div id="faq">${(i.faq || []).map((f, k) => faqRow(f, k)).join("")}</div><button class="btn" id="faq-add" type="button">Agregar pregunta</button></div>` : ""}
         </div>
@@ -551,7 +568,8 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
         </div>
         ${(i.comentarios || []).length ? `<div class="card stack"><span class="lbl">Historial</span><div class="hist">${i.comentarios.map((c) => `<div><b>${esc(who(c.quien))}</b> · ${fmtFecha(c.cuando)}<br>${esc(c.texto)}</div>`).join("")}</div></div>` : ""}
       </div>`;
-    v.innerHTML = `<button class="back" id="back">← Volver a la lista</button><div class="editor">${tec ? leftTec : leftContent}${right}</div>`;
+    v.innerHTML = `<button class="back" id="back">← Volver a la lista</button>${i.fases ? stepper(4) : ""}<div class="editor">${tec ? leftTec : leftContent}${right}</div>`;
+    if (i.fases?.seo?.mejoras?.length) $("#checks")?.insertAdjacentHTML("afterend", `<div class="sources"><b>Afinación SEO hecha por la IA:</b> ${esc(i.fases.seo.mejoras.join(" · "))}</div>`);
     $("#back").addEventListener("click", () => { S.sel = null; render(); });
     $("#e-resp")?.addEventListener("change", (e) => save(i.id, { responsable: e.target.value }, "Responsable: " + e.target.value));
 
@@ -576,6 +594,17 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       return cur;
     };
     if ($("#e-body")) previewImgs($("#e-body"), i);
+    const setIA = (k, patch) => { const L = (i.fases?.guion?.imagenes_ia || []).map((m, j) => j === k ? { ...m, ...patch } : m); return save(i.id, { fases: { ...i.fases, guion: { ...i.fases.guion, imagenes_ia: L } } }); };
+    v.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => { const t = i.fases.guion.imagenes_ia[+b.dataset.copy].prompt || ""; try { await navigator.clipboard.writeText(t); toast("Prompt copiado"); } catch (e) { toast("No se pudo copiar: selecciónalo a mano"); } }));
+    v.querySelectorAll("[data-up]").forEach((inp) => inp.addEventListener("change", async () => {
+      const f = inp.files[0]; if (!f) return; const assets = await window.claude?.use?.("assets").catch?.(() => null);
+      if (!assets) { toast("Subir imágenes requiere permiso de edición del panel."); return; }
+      try { const r = await assets.upload(f); await setIA(+inp.dataset.up, { preview: r.url, asset_id: r.id }); toast("Imagen subida al panel"); } catch (e) { toast("No se pudo subir: " + (e?.message || e?.code || "error")); }
+    }));
+    v.querySelectorAll("[data-mg]").forEach((inp) => inp.addEventListener("change", () => { const u = inp.value.trim(); if (u && !/^https:\/\/(www\.)?skullcandy\.com\.pe\//i.test(u)) { toast("Debe ser una dirección de skullcandy.com.pe"); return; } setIA(+inp.dataset.mg, { src: u }); }));
+    v.querySelectorAll("[data-ins]").forEach((b) => b.addEventListener("click", () => { const m = i.fases.guion.imagenes_ia[+b.dataset.ins]; if (!m.src) return;
+      if (!(i.imagenes || []).some((x) => x.src === m.src)) save(i.id, { imagenes: [...(i.imagenes || []), { src: m.src, preview: m.preview || null, alt: m.descripcion || "", pie: m.descripcion || "" }] });
+      $("#e-body").insertAdjacentHTML("beforeend", sanitize(`<figure><img src="${esc(m.src)}" alt="${esc(m.descripcion || "")}"><figcaption>${esc(m.descripcion || "")}</figcaption></figure>`)); previewImgs($("#e-body"), { ...i, imagenes: [...(i.imagenes || []), { src: m.src, preview: m.preview }] }); refresh(); toast("Imagen insertada al final"); }));
     v.querySelectorAll("input,textarea,[contenteditable]").forEach((el) => el.addEventListener("input", refresh));
     refresh();
     v.querySelectorAll("[data-img]").forEach((b) => b.addEventListener("click", () => {
@@ -652,6 +681,165 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       catch (e) { inline("Copia este HTML (Ctrl+C)", "", "Listo", () => {}, "area"); const ta = $("#in-x"); ta.value = html; ta.rows = 10; ta.select(); }
     });
   }
+  // ---------- blog por fases: 1 datos · 2 guion · 3 redacción y SEO · 4 revisión humana ----------
+  const STOP = new Set(["para", "con", "los", "las", "del", "que", "una", "uno", "por", "como", "mas", "precio", "mejor", "mejores"]);
+  const REGLAS = `REGLAS OBLIGATORIAS
+1. Cero invención: no uses cifras, especificaciones, precios, fechas, garantías, testimonios ni afirmaciones que no estén en DATOS o CATÁLOGO. Si algo falta, no lo inventes: escribe <span class="pend">PENDIENTE: qué falta</span>.
+2. Escribe para la búsqueda objetivo y su intención; nada de relleno. Español peruano, claro.
+3. Si el CATÁLOGO tiene datos que se contradicen, no elijas uno: márcalo PENDIENTE.
+4. Enlaces solo a URLs de skullcandy.com.pe que aparezcan en CATÁLOGO o DATOS.`;
+  const STEPS = ["Datos", "Guion", "Redacción y SEO", "Revisión humana"];
+  const stepper = (n) => `<ol class="steps">${STEPS.map((s, k) => `<li class="${k + 1 < n ? "done" : k + 1 === n ? "cur" : ""}"><b>${k + 1}</b> ${s}</li>`).join("")}</ol>`;
+  const catalogoDe = (i) => (i.fases?.datos?.catalogo || []).map((id) => S.catalogo.find((c) => c.id === id)).filter(Boolean);
+  const catalogoTxt = (cs) => cs.map((c) => `### ${c.nombre} (${c.url})\nFuente: ${c.fuente}${c.disponibilidad ? " · " + c.disponibilidad : ""}${c.nota ? "\nNota: " + c.nota : ""}\nAtributos: ${(c.atributos || []).join("; ") || "—"}\nDescripción: ${c.descripcion || "—"}${c.imagen ? `\nFoto disponible: ${c.imagen.src} (alt sugerido: ${c.imagen.alt})` : ""}`).join("\n\n") || "(sin productos del catálogo para esta búsqueda)";
+  const datosTxt = (d) => `Búsqueda objetivo: ${d.busqueda}\nPeriodo: ${d.periodo}\nImpresiones: ${d.impresiones ?? "—"} · Clics: ${d.clics ?? "—"} · Puesto: ${d.posicion != null ? fmtN(d.posicion) : "—"}${d.impresiones_anio_pasado != null ? " · Impresiones mismo periodo del año pasado: " + d.impresiones_anio_pasado : ""}\nPágina que Google muestra hoy: ${d.pagina_actual || "—"}\nBúsquedas relacionadas: ${(d.relacionadas || []).map((r) => `${r.q} (${r.impr} impr, puesto ${fmtN(r.pos)})`).join("; ") || "—"}`;
+
+  async function crearBlog(q, origen) {
+    watchDatos();
+    if (!S.db) { toast("Abre el panel con tu sesión de claude.ai."); return; }
+    if (!D.gsc28) { toast("Primero sube los datos en la pestaña Datos."); return; }
+    q = String(q || "").trim(); if (!q) return;
+    const A = D.gsc28.actual || [], P = new Map((D.gsc28.anio_pasado || []).map((r) => [r[0], r]));
+    const row = A.find((r) => norm(r[0]) === norm(q));
+    if (!row) { toast("Esa búsqueda no está en los datos de Search Console: el agente solo crea blogs con datos."); return; }
+    const toks = norm(q).split(/\s+/).filter((t) => t.length > 2 && !MARCA_RE.test(t) && !STOP.has(t));
+    const need = Math.max(1, Math.ceil(toks.length / 2));
+    const rel = A.filter((r) => r[0] !== row[0] && toks.filter((t) => norm(r[0]).includes(t)).length >= need).slice(0, 8);
+    const quiereTienda = /peru|oficial|original|tienda|envio|garantia|devol|pago/.test(norm(q));
+    const cat = S.catalogo.filter((c) => (c.tipo !== "politica" && ((c.palabras || []).some((p) => norm(q).includes(norm(p))) || toks.some((t) => norm(c.nombre).includes(t)))) || (c.tipo === "politica" && quiereTienda));
+    const [qq, clics, impr, pos, pag] = row; const prev = P.get(row[0]);
+    const marca = MARCA_RE.test(qq), ctr = impr ? (clics / impr) * 100 : 0;
+    const estrategia = marca && pos != null && pos <= 3 ? (ctr < 10 ? "Defender la marca · ganar clics" : "Defender la marca") : pos == null || pos > 20 ? "Atacar" : pos > 3 ? "Atacar · cerca de la cima" : "Ganar clics";
+    const meta = pos != null && pos > 3 ? `Subir «${qq}» del puesto ${fmtN(pos)} al top 3` : `Subir el CTR de «${qq}» de ${fmtN(ctr)}% a más de 10%`;
+    const periodo = `${D.gsc28.desde} a ${D.gsc28.hasta}`;
+    const brief = { busqueda: qq, impresiones: impr, clics, posicion: pos, ctr, impresiones_anio_pasado: prev ? prev[2] : null, pagina_actual: pag || null,
+      relacionadas: rel.map((r) => ({ q: r[0], impr: r[2], pos: r[3] })), catalogo: cat.map((c) => c.id), periodo, origen: origen || "" };
+    const doc = { tipo: "blog-nuevo", nivel: "aprobacion", estado: "borrador", prioridad: "2", fase: "guion", fases: { datos: brief },
+      titulo: "", meta: "", h1: "", cuerpo_html: "", faq: [], resumen: `Blog nuevo para «${qq}»`, busqueda_objetivo: qq, busquedas_relacionadas: rel.slice(0, 5).map((r) => r[0]),
+      datos: { impresiones: impr, clics, posicion: pos, fuente: `Search Console, ${periodo}`, periodo: "28 días" },
+      objetivo: { estrategia, territorio: origen || "", meta, indicador: `posición, impresiones y clics de «${qq}» y sus relacionadas (Search Console)` },
+      por_que: `«${qq}» tuvo ${fmtN(impr)} impresiones en 28 días, puesto ${fmtN(pos)} y ${fmtN(clics)} clics${prev ? `; en las mismas fechas del año pasado, ${fmtN(prev[2])} impresiones` : ""}.${rel.length ? ` Búsquedas relacionadas: ${rel.slice(0, 4).map((r) => r[0]).join(", ")}.` : ""}`,
+      fuentes: [{ dato: "Búsquedas, impresiones, clics y puestos", fuente: `Search Console, ${periodo}` }, ...cat.map((c) => ({ dato: c.nombre, fuente: c.fuente, url: c.url }))],
+      imagenes: cat.filter((c) => c.imagen && c.imagen.src).map((c) => ({ src: c.imagen.src, preview: c.imagen.preview || null, alt: c.imagen.alt || c.nombre, pie: `${c.nombre} · foto del catálogo de skullcandy.com.pe` })),
+      pendientes: cat.length ? [] : ["El catálogo del panel no tiene productos para esta búsqueda: la IA no podrá citar características. Pedir al agente que lea las fichas."],
+      comentarios: [], semana: isoWeek(new Date()), creado: nowISO(), actualizado: nowISO(), responsable: "Por asignar", origen: "panel" };
+    try { const ref = await S.db.collection("borradores").add(doc); S.sel = ref.id; S.tab = "tareas"; history.replaceState(null, "", "#tareas"); window.scrollTo(0, 0); render(); toast("Fase 1 lista: datos reunidos"); }
+    catch (e) { toast("No se pudo crear: " + (e?.message || e?.code || "error")); }
+  }
+
+  function renderFases(v, i) {
+    const d = i.fases?.datos || {}, g = i.fases?.guion || null, cs = catalogoDe(i);
+    const n = i.fase === "redaccion" ? 3 : 2;
+    const secs = (g?.secciones || []).map((s, k) => `<div class="g-sec"><input type="text" class="g-h2" aria-label="Sección ${k + 1}" value="${esc(s.h2 || "")}"><textarea class="g-pts" rows="3" aria-label="Puntos de la sección ${k + 1}">${esc((s.puntos || []).join("\n"))}</textarea>${(s.datos || []).length ? `<span class="sources">Usa: ${esc(s.datos.join(" · "))}</span>` : ""}</div>`).join("");
+    const iaImgs = (g?.imagenes_ia || []).map((m) => `<li><b>${esc(m.descripcion || "")}</b><pre class="urls">${esc(m.prompt || "")}</pre></li>`).join("");
+    v.innerHTML = `<button class="back" id="back">← Volver a la lista</button>${stepper(n)}
+      <div class="editor"><div class="stack">
+        <div class="card stack"><span class="lbl">Fase 1 · Datos (listo)</span>
+          <div class="datos"><div><span class="lbl">Impresiones</span><b>${fmtN(d.impresiones) ?? "—"}</b></div><div><span class="lbl">Clics</span><b>${fmtN(d.clics) ?? "—"}</b></div><div><span class="lbl">Puesto</span><b>${fmtN(d.posicion) ?? "—"}</b></div><div><span class="lbl">Año pasado</span><b>${fmtN(d.impresiones_anio_pasado) ?? "—"}</b></div></div>
+          <div><span class="lbl">Búsqueda objetivo</span><div style="font-weight:600;font-size:17px">${esc(d.busqueda || "")}</div><div class="sources">Página que Google muestra hoy: ${esc(String(d.pagina_actual || "—").replace(/^https?:\/\/[^/]+/, "") || "/")} · ${esc(d.periodo || "")}</div></div>
+          ${(d.relacionadas || []).length ? `<div><span class="lbl">Búsquedas relacionadas (también se atacan)</span><ul class="src">${d.relacionadas.map((r) => `<li>${esc(r.q)} · ${fmtN(r.impr)} impr · puesto ${fmtN(r.pos)}</li>`).join("")}</ul></div>` : ""}
+          <div><span class="lbl">Datos del catálogo que puede usar</span>${cs.length ? `<ul class="src">${cs.map((c) => `<li>${esc(c.nombre)} · ${esc(c.fuente)}</li>`).join("")}</ul>` : `<p class="sources" style="margin:0">Ninguno: lo que dependa de características quedará PENDIENTE.</p>`}</div>
+        </div>
+        <div class="card stack"><span class="lbl">Fase 2 · Guion</span>
+          ${!g ? `<p class="muted" style="margin:0">La IA propone la estructura: título, para quién es, las secciones como preguntas reales, qué dato usa cada una, preguntas frecuentes e imágenes. Tú lo revisas antes de que escriba.</p><div class="actions"><button class="btn primary" id="g-gen">Generar guion con IA</button></div>` : `
+          <div class="field"><label class="lbl" for="g-tit">Título propuesto</label><input type="text" id="g-tit" value="${esc(g.titulo || "")}"></div>
+          <div class="field"><label class="lbl" for="g-ang">Para quién y qué decide</label><textarea id="g-ang" rows="2">${esc(g.angulo || "")}</textarea></div>
+          <div class="field"><span class="lbl">Secciones (cada una es una pregunta real; debajo, sus puntos)</span><div id="g-secs" class="stack">${secs}</div><button class="btn" type="button" id="g-add">Agregar sección</button></div>
+          <div class="field"><label class="lbl" for="g-faq">Preguntas frecuentes (una por línea)</label><textarea id="g-faq" rows="4">${esc((g.faq || []).join("\n"))}</textarea></div>
+          ${iaImgs ? `<div class="field"><span class="lbl">Imágenes para generar con IA (sin logos ni texto)</span><ul class="src">${iaImgs}</ul></div>` : ""}
+          ${(g.pendientes || []).length ? `<div class="field"><span class="lbl">Lo que falta</span><ul class="src">${g.pendientes.map((p) => `<li><span class="pend">PENDIENTE</span> ${esc(p)}</li>`).join("")}</ul></div>` : ""}
+          <div class="actions"><button class="btn" id="g-gen">Regenerar guion</button><button class="btn" id="g-save">Guardar guion</button><button class="btn primary" id="g-ok">Aprobar guion y redactar</button></div>`}
+          <p id="f-prog" class="sources" style="margin:0"></p>
+        </div>
+        <div class="card stack ${n >= 3 ? "" : "faded"}"><span class="lbl">Fase 3 · Redacción y SEO</span><p class="muted" style="margin:0">La IA escribe el blog siguiendo el guion y después hace una pasada de afinación SEO: búsqueda en título, meta y primer párrafo; subtítulos como preguntas; relacionadas de forma natural; enlaces a fichas; preguntas frecuentes cortas.</p></div>
+        <div class="card stack faded"><span class="lbl">Fase 4 · Revisión humana</span><p class="muted" style="margin:0">Se abre el editor: lo lees, lo editas a mano o con el chat de la IA, insertas imágenes y lo apruebas.</p></div>
+      </div>
+      <div class="stack">
+        ${i.objetivo ? `<div class="card obj"><span class="lbl">Objetivo</span><b>${esc(i.objetivo.estrategia || "")}${i.objetivo.territorio ? " · " + esc(i.objetivo.territorio) : ""}</b><span>${esc(i.objetivo.meta || "")}</span><span class="sources">Se mide con: ${esc(i.objetivo.indicador || "")}. Lectura 28 días después de subir.</span></div>` : ""}
+        <div class="card stack"><span class="lbl">Por qué este blog</span><div class="why">${esc(i.por_que || "")}</div><span class="sources">Cada paso con IA usa tu cuenta de Claude (pide permiso la primera vez) y puede tardar hasta un minuto.</span></div>
+        <div class="card stack"><span class="lbl">Responsable</span><select id="e-resp">${RESPONSABLES.map((r) => `<option ${r === (i.responsable || "Por asignar") ? "selected" : ""}>${esc(r)}</option>`).join("")}</select><button class="btn danger" id="f-del">Descartar este blog</button></div>
+      </div></div>`;
+    $("#back").addEventListener("click", () => { S.sel = null; render(); });
+    $("#e-resp").addEventListener("change", (e) => save(i.id, { responsable: e.target.value }, "Responsable: " + e.target.value));
+    $("#f-del").addEventListener("click", () => save(i.id, { estado: "rechazado", comentarios: [...(i.comentarios || []), { quien: S.me || null, cuando: nowISO(), texto: "Descartado en la fase de guion" }] }, "Descartado"));
+    const prog = (t) => { const el = $("#f-prog"); if (el) el.textContent = t; };
+    const leerGuion = () => ({ ...(g || {}), titulo: $("#g-tit")?.value.trim() || "", angulo: $("#g-ang")?.value.trim() || "",
+      secciones: [...document.querySelectorAll("#g-secs .g-sec")].map((el, k) => ({ h2: el.querySelector(".g-h2").value.trim(), puntos: el.querySelector(".g-pts").value.split("\n").map((x) => x.trim()).filter(Boolean), datos: (g?.secciones || [])[k]?.datos || [] })).filter((s) => s.h2),
+      faq: ($("#g-faq")?.value || "").split("\n").map((x) => x.trim()).filter(Boolean) });
+    const ia = async (prompt) => { const sample = await getSample(); if (!sample) throw { code: "unavailable" }; return sample.json(prompt, { cache: false, modelTier: "default" }); };
+    const errTxt = (e) => ({ not_granted: "Hay que permitir que el panel use Claude (lo pide la primera vez).", rate_limited: "Muchos pedidos seguidos; espera un momento.", unavailable: "La IA no está disponible en esta vista." }[e?.code] || "No se pudo completar; intenta de nuevo.");
+    $("#g-add")?.addEventListener("click", () => $("#g-secs").insertAdjacentHTML("beforeend", `<div class="g-sec"><input type="text" class="g-h2" placeholder="¿Pregunta que responde esta sección?"><textarea class="g-pts" rows="3" placeholder="Puntos, uno por línea"></textarea></div>`));
+    $("#g-save")?.addEventListener("click", () => save(i.id, { fases: { ...i.fases, guion: leerGuion() } }, "Guion guardado"));
+    $("#g-gen")?.addEventListener("click", async (ev) => {
+      ev.target.disabled = true; prog("Fase 2: la IA está armando el guion…");
+      try {
+        const r = await ia(`Eres el estratega de contenidos SEO del blog de Skullcandy Perú (skullcandy.com.pe). Diseña el GUION de un blog nuevo a partir de los datos. No escribas el blog todavía.
+${REGLAS}
+5. Las secciones son preguntas reales que haría quien busca (usa las búsquedas relacionadas). Cada sección dice qué dato del CATÁLOGO o de DATOS usa; si no hay dato para algo importante, ponlo en "pendientes".
+6. Imágenes: las de productos son fotos del catálogo (no las propongas como IA). Para ambientación (temporada, uso, regalo) propone hasta 2 imágenes generadas con IA, con un prompt en inglés que pida: sin logotipos, sin texto, sin marcas, sin productos de marca reconocibles, sin personas reconocibles.
+7. Responde SOLO JSON: {"titulo":"60 caracteres o menos con la búsqueda objetivo","angulo":"para quién es y qué decide","secciones":[{"h2":"pregunta","puntos":["..."],"datos":["dato que usa"]}],"faq":["pregunta"],"imagenes_ia":[{"descripcion":"escena en español","prompt":"prompt en inglés"}],"pendientes":["dato que falta"]}. Entre 4 y 6 secciones y entre 3 y 5 preguntas frecuentes.
+
+OBJETIVO: ${objetivoTxt(i.objetivo)}
+DATOS (Search Console):
+${datosTxt(d)}
+
+CATÁLOGO:
+${catalogoTxt(cs)}`);
+        if (!r || !Array.isArray(r.secciones)) throw { code: "formato" };
+        await save(i.id, { fases: { ...i.fases, guion: { titulo: String(r.titulo || ""), angulo: String(r.angulo || ""), secciones: r.secciones.map((s) => ({ h2: String(s.h2 || ""), puntos: (s.puntos || []).map(String), datos: (s.datos || []).map(String) })), faq: (r.faq || []).map(String), imagenes_ia: (r.imagenes_ia || []).slice(0, 2).map((m) => ({ descripcion: String(m.descripcion || ""), prompt: String(m.prompt || "") })), pendientes: (r.pendientes || []).map(String), generado: nowISO() } } }, "Guion listo: revísalo");
+      } catch (e) { prog(errTxt(e)); ev.target.disabled = false; }
+    });
+    $("#g-ok")?.addEventListener("click", async (ev) => {
+      const guion = leerGuion(); if (!guion.secciones.length) { toast("El guion necesita al menos una sección."); return; }
+      ev.target.disabled = true;
+      await save(i.id, { fase: "redaccion", fases: { ...i.fases, guion: { ...guion, aprobado_por: S.me || null, aprobado_en: nowISO() } } });
+      const fotos = (i.imagenes || []).map((m) => `${m.src} (alt: ${m.alt})`).join("\n") || "(ninguna)";
+      try {
+        prog("Fase 3: la IA está escribiendo el blog…");
+        const r = await ia(`Eres el redactor SEO del blog de Skullcandy Perú (skullcandy.com.pe). Escribe el blog siguiendo el GUION aprobado.
+${REGLAS}
+5. Primer párrafo: responde directo la búsqueda objetivo en 25 a 70 palabras. Cada sección del guion es un <h2> con su pregunta. Incluye una tabla si compara productos. Enlaza a las fichas del catálogo.
+6. Inserta como máximo 3 fotos del catálogo con <figure><img src="URL" alt="..."><figcaption>...</figcaption></figure>, usando SOLO estas URLs:
+${fotos}
+7. HTML permitido: h2, h3, p, ul, ol, li, strong, em, a, table, thead, tbody, tr, th, td, figure, img, figcaption, span class="pend". Sin h1, sin estilos.
+8. Responde SOLO JSON: {"titulo":"60 caracteres o menos","meta":"entre 70 y 155 caracteres","h1":"...","cuerpo_html":"...","faq":[{"q":"...","a":"50 palabras o menos"}],"pendientes":["..."]}
+
+OBJETIVO: ${objetivoTxt(i.objetivo)}
+DATOS:
+${datosTxt(d)}
+GUION APROBADO: ${JSON.stringify(guion)}
+CATÁLOGO:
+${catalogoTxt(cs)}`);
+        if (!r || typeof r.cuerpo_html !== "string") throw { code: "formato" };
+        prog("Fase 3: afinación SEO…");
+        let fin = r, mejoras = [];
+        try {
+          const a = await ia(`Eres el editor SEO. Afina este borrador sin cambiar los hechos ni agregar datos nuevos.
+${REGLAS}
+Revisa y corrige: la búsqueda objetivo «${d.busqueda}» al inicio del título, en la meta, en el primer párrafo y en al menos un H2; las relacionadas (${(d.relacionadas || []).map((x) => x.q).join(", ")}) de forma natural, sin repetir de más; subtítulos como preguntas; título de 60 caracteres o menos; meta entre 70 y 155; respuestas de FAQ de 50 palabras o menos; enlaces a fichas presentes.
+Responde SOLO JSON: {"cambios":{"titulo":"...","meta":"...","h1":"...","cuerpo_html":"...","faq":[{"q":"...","a":"..."}]},"mejoras":["qué ajustaste, en una frase cada una"]}. En "cambios" solo lo que cambias.
+BORRADOR: ${JSON.stringify({ titulo: r.titulo, meta: r.meta, h1: r.h1, cuerpo_html: r.cuerpo_html, faq: r.faq })}`);
+          if (a && a.cambios && typeof a.cambios === "object") fin = { ...r, ...a.cambios }; mejoras = (a?.mejoras || []).map(String);
+        } catch (e) { mejoras = ["La afinación SEO no se pudo completar; revisar a mano."]; }
+        await save(i.id, { fase: "revision", titulo: String(fin.titulo || ""), meta: String(fin.meta || ""), h1: String(fin.h1 || fin.titulo || ""), cuerpo_html: sanitize(String(fin.cuerpo_html || "")),
+          faq: (Array.isArray(fin.faq) ? fin.faq : []).filter((f) => f && f.q).map((f) => ({ q: String(f.q), a: String(f.a || "") })),
+          pendientes: [...new Set([...(i.pendientes || []), ...(guion.pendientes || []), ...((r.pendientes || []).map(String))])],
+          fases: { ...i.fases, guion: { ...guion, aprobado_por: S.me || null, aprobado_en: nowISO() }, seo: { mejoras, fecha: nowISO() } }, estado: "en_revision" }, "Fase 4: blog listo para tu revisión");
+      } catch (e) { await save(i.id, { fase: "guion" }); prog(errTxt(e)); ev.target.disabled = false; }
+    });
+  }
+
+  function iaImgsCard(i) {
+    const L = i.fases?.guion?.imagenes_ia || []; if (!L.length) return "";
+    return `<div class="card stack"><span class="lbl">Imágenes para generar con IA (sin logos ni texto)</span>
+      ${L.map((m, k) => `<div class="iaimg"><b>${esc(m.descripcion || "")}</b><pre class="urls">${esc(m.prompt || "")}</pre>
+        <div class="actions"><button class="btn" type="button" data-copy="${k}">Copiar prompt</button><label class="btn" for="up-${k}">Subir imagen generada</label><input type="file" id="up-${k}" data-up="${k}" accept="image/*" hidden></div>
+        ${m.preview ? `<img src="${esc(m.preview)}" alt="${esc(m.descripcion || "")}" style="max-width:100%;max-height:220px;border-radius:6px">` : ""}
+        <div class="field"><label class="lbl" for="mg-${k}">Dirección de la imagen en Magento (cuando la subas a la biblioteca de medios)</label><input type="url" id="mg-${k}" data-mg="${k}" value="${esc(m.src || "")}" placeholder="https://skullcandy.com.pe/media/..."></div>
+        <button class="btn" type="button" data-ins="${k}" ${m.src ? "" : "disabled"}>Insertar en el blog</button></div>`).join("")}
+      <p class="sources" style="margin:0">Hoy la imagen se genera fuera (el generador que elija Marketing) con este prompt. En Cloudflare se genera sola en este paso (ver docs/11).</p></div>`;
+  }
+
   function chatBubble(m, k) {
     if (m.rol === "yo") return `<div class="msg yo">${esc(m.texto)}</div>`;
     const campos = m.cambios ? Object.keys(m.cambios).map((c) => ({ titulo: "título", meta: "meta", h1: "H1", cuerpo_html: "texto", faq: "preguntas frecuentes" }[c] || c)).join(", ") : "";
@@ -814,6 +1002,7 @@ PEDIDO: ${pedido}`;
       <div class="terrs">${tiles || `<div class="empty"><h3>Sin territorios</h3><p>El agente los arma agrupando las búsquedas reales.</p></div>`}</div></div></div>`;
   }
   function renderRadar(v) {
+    watchDatos();
     const rows = S.radar.filter((r) => !r.archivado);
     let h = `<div class="toolbar"><h2>Oportunidades</h2><span class="muted" style="font-size:14px">${S.config?.radar_actualizado ? "Actualizado " + fmtFecha(S.config.radar_actualizado) : "Se actualiza en cada ciclo del agente"}</span></div>`;
     if (!S.loaded && !S.error) { v.innerHTML = h + `<p class="muted">Cargando…</p>`; return; }
@@ -835,11 +1024,12 @@ PEDIDO: ${pedido}`;
       h += `<div class="metgroup"><h3>${esc(t)}</h3><p class="sources" style="margin:-4px 0 8px">${esc(sub)}</p><div class="list">${g.map((r) => {
         const it = r.item_id ? S.items.find((i) => i.id === r.item_id) : null;
         return `<div class="item" style="cursor:default"><span class="t">${esc(r.titulo)}</span>${r.valor != null && fmtN(r.valor) !== null ? `<span class="mono" style="font-weight:600">${fmtN(r.valor)}${r.unidad ? " " + esc(r.unidad) : ""}</span>` : "<span></span>"}
-          <span class="meta">${r.detalle ? `<span>${esc(r.detalle)}</span>` : ""}${yoy(r.valor, r.valor_prev)}<span>Fuente: ${esc(r.fuente || "sin fuente")}${r.fecha ? " · " + fmtFecha(r.fecha) : ""}</span>${r.accion ? `<span>Acción: <b>${esc(r.accion)}</b></span>` : ""}${it ? `<a href="#" data-open="${esc(it.id)}">Ver propuesta</a>` : ""}</span></div>`;
+          <span class="meta">${r.detalle ? `<span>${esc(r.detalle)}</span>` : ""}${yoy(r.valor, r.valor_prev)}<span>Fuente: ${esc(r.fuente || "sin fuente")}${r.fecha ? " · " + fmtFecha(r.fecha) : ""}</span>${r.accion ? `<span>Acción: <b>${esc(r.accion)}</b></span>` : ""}${it ? `<a href="#" data-open="${esc(it.id)}">Ver propuesta</a>` : `<button class="btn" data-crear="${esc(r.titulo)}">Crear blog con esta oportunidad</button>`}</span></div>`;
       }).join("")}</div></div>`;
     }
     v.innerHTML = h;
     v.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); S.sel = el.dataset.open; window.scrollTo(0, 0); render(); }));
+    v.querySelectorAll("[data-crear]").forEach((el) => el.addEventListener("click", () => { const r = S.radar.find((x) => x.titulo === el.dataset.crear); crearBlog(el.dataset.crear, ({ cerca: "Cerca de la cima", marca: "Marca", subiendo: "Creciendo", generico: "Sin marca", preguntas: "Preguntas" })[r?.horizonte] || ""); }));
   }
 
   // ---------- calendario ----------
@@ -951,7 +1141,7 @@ PEDIDO: ${pedido}`;
   function watchDatos() {
     if (!S.db || watchDatos.on) return; watchDatos.on = true;
     const map = { resumen: "resumen", gsc_dia: "gscDia", gsc_28d: "gsc28", ga4_dia: "ga4Dia", ga4_canal_mes: "ga4CanalMes", ga4_ia: "ga4Ia", indexacion: "idx" };
-    for (const [doc, key] of Object.entries(map)) S.db.doc("datos/" + doc).onSnapshot((s) => { D[key] = s.exists ? s.data() : null; D.cargado = true; if (S.tab === "datos" && !S.sel) render(); }, () => {});
+    for (const [doc, key] of Object.entries(map)) S.db.doc("datos/" + doc).onSnapshot((s) => { D[key] = s.exists ? s.data() : null; D.cargado = true; if (!S.sel && ["datos", "tareas", "oportunidades", "inicio"].includes(S.tab) && !(document.activeElement && document.activeElement.id === "nb-q")) render(); }, () => {});
   }
 
   async function loadXLSX() {
