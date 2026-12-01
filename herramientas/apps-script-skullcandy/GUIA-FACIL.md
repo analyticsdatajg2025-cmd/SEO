@@ -54,7 +54,8 @@ Atajo: en vez de los pasos 28-31, puedes adjuntar el Excel en el chat con Claude
 |---|---|
 | No aparece el menú *SEO Skullcandy* | Recarga la hoja (F5) y espera 10 segundos. Revisa que guardaste el código (paso 9). |
 | `Falta GSC_SITE` o `Falta GA4_PROP` | Repite los pasos 15-17. |
-| `Search Console respondió 403` | La cuenta no ve esa propiedad, o `GSC_SITE` no es idéntico (con/sin `www`, barra final). Repite el paso 14. |
+| `Search Console respondió 403` … *API has not been used in project … or it is disabled* | En Apps Script: barra izquierda → **Servicios +** → **Google Search Console API** → **Agregar**. Espera 2 minutos y vuelve a **Probar accesos**. (Con el `appsscript.json` actualizado ya viene incluido.) |
+| `Search Console respondió 403` (otro mensaje) | La cuenta no ve esa propiedad, o `GSC_SITE` no es idéntico (con/sin `www`, barra final). Repite el paso 14. |
 | `Search Console respondió 400` | Revisa `GSC_SITE`: debe empezar con `https://`. |
 | Error de GA4 `PERMISSION_DENIED` | La cuenta no ve esa propiedad de GA4, o el número está mal. |
 | *Search Console OK (0 días…)* | La propiedad existe pero no coincide: revisa `www` en el paso 14. |
