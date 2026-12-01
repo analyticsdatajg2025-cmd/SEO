@@ -21,7 +21,7 @@
  *   MARCA_REGEX  opcional, por defecto: skull|skul|scull
  *   CARPETA_ID   opcional: carpeta de Drive para el JSON (si falta, crea «Skullcandy SEO (agente)»)
  *
- * Instalación paso a paso: README.md de esta carpeta.
+ * Instalación paso a paso: README.md de esta carpeta (versión simple: GUIA-FACIL.md).
  */
 
 const TZ = 'America/Lima';

@@ -14,6 +14,8 @@ Baja todos los días los datos reales de **Search Console** y **GA4** de skullca
 | `indexacion` | Estado en Google de cada URL del sitemap (lunes) |
 | `log` | Qué corrió y si hubo errores |
 
+> Versión paso a paso para cualquiera: `GUIA-FACIL.md`.
+
 ## Instalar (una vez, ~15 minutos)
 
 Hacerlo con la **cuenta de Google de La Curacao / EFE**, la que ve Search Console y GA4 de Skullcandy.
