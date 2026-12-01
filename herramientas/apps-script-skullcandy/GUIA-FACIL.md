@@ -48,7 +48,7 @@ B. **Crear el proyecto**
 1. Entra a **console.cloud.google.com** con la cuenta de LC/EFE. Si es la primera vez, acepta los términos.
 2. Arriba, junto al logo, clic en el selector de proyectos → **Proyecto nuevo** → nombre **skullcandy-seo** → **Crear**. Espera y selecciónalo.
 3. Menú (☰) → **APIs y servicios → Biblioteca**. Busca **Google Search Console API** → **Habilitar**.
-4. Vuelve a la Biblioteca, busca **Google Analytics Data API** → **Habilitar**.
+4. Vuelve a la Biblioteca y habilita también **Google Analytics Data API** y **Google Drive API** (esta última la usa el script para guardar el resumen en Drive).
 5. Menú → **APIs y servicios → Pantalla de consentimiento de OAuth** (puede llamarse *Google Auth Platform*) → **Comenzar**:
    - Nombre de la app: **Skullcandy Datos SEO**. Correo de asistencia: la cuenta de LC/EFE.
    - Público: **Interno** si la cuenta es de un dominio de la empresa; **Externo** si es @gmail.com.
@@ -82,5 +82,6 @@ Atajo: en vez de los pasos 28-31, puedes adjuntar el Excel en el chat con Claude
 | `Search Console respondió 400` | Revisa `GSC_SITE`: debe empezar con `https://`. |
 | Error de GA4 `PERMISSION_DENIED` | La cuenta no ve esa propiedad de GA4, o el número está mal. |
 | *Search Console OK (0 días…)* | La propiedad existe pero no coincide: revisa `www` en el paso 14. |
+| `Permiso denegado al habilitar APIs: drive` | En el proyecto de Google Cloud: **APIs y servicios → Biblioteca → Google Drive API → Habilitar**. Esperar 2 minutos y volver a correr. |
 | `Exceeded maximum execution time` en *log* | Vuelve a correr **1 · Carga inicial**: retoma sin duplicar. |
 | El panel dice *El archivo no tiene las pestañas del Apps Script* | Subiste otro archivo, o la carga inicial no terminó. Revisa la pestaña *log* y vuelve a descargar. |
