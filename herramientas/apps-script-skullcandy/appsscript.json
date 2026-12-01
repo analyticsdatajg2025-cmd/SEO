@@ -6,11 +6,6 @@
         "userSymbol": "AnalyticsData",
         "serviceId": "analyticsdata",
         "version": "v1beta"
-      },
-      {
-        "userSymbol": "SearchConsole",
-        "serviceId": "searchconsole",
-        "version": "v1"
       }
     ]
   },

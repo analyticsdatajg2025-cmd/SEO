@@ -39,6 +39,28 @@ Necesitas: Chrome, la **cuenta de Google de La Curacao / EFE** (la que entra a S
 25. **SEO Skullcandy → 3 · Revisar indexación** (unos minutos más).
 26. **SEO Skullcandy → 4 · Instalar activadores**. Desde ahora la hoja se actualiza sola cada día a las 6 am y la indexación cada lunes.
 
+## Parte 4b · Solo si sale *API has not been used in project … or it is disabled*
+El script usa un proyecto interno de Google que no tiene activada la API de Search Console. Se le asigna un proyecto propio (gratis, sin tarjeta):
+
+A. Primero prueba lo rápido: abre el enlace que trae el mensaje de error (con la cuenta de LC/EFE) y clic en **Habilitar**. Si funciona, espera 2 minutos y vuelve a *Probar accesos*. Si dice que no tienes permiso, sigue con B.
+
+B. **Crear el proyecto**
+1. Entra a **console.cloud.google.com** con la cuenta de LC/EFE. Si es la primera vez, acepta los términos.
+2. Arriba, junto al logo, clic en el selector de proyectos → **Proyecto nuevo** → nombre **skullcandy-seo** → **Crear**. Espera y selecciónalo.
+3. Menú (☰) → **APIs y servicios → Biblioteca**. Busca **Google Search Console API** → **Habilitar**.
+4. Vuelve a la Biblioteca, busca **Google Analytics Data API** → **Habilitar**.
+5. Menú → **APIs y servicios → Pantalla de consentimiento de OAuth** (puede llamarse *Google Auth Platform*) → **Comenzar**:
+   - Nombre de la app: **Skullcandy Datos SEO**. Correo de asistencia: la cuenta de LC/EFE.
+   - Público: **Interno** si la cuenta es de un dominio de la empresa; **Externo** si es @gmail.com.
+   - Correo de contacto: el mismo. Acepta y **Crear**.
+   - Si elegiste **Externo**: en **Público**, clic en **Publicar app** → Confirmar (si se deja "en prueba", Google pide volver a autorizar cada 7 días y el activador diario se cae).
+6. Menú → **Descripción general** (o *Panel* / *Inicio*): copia el **Número del proyecto** (solo números).
+
+C. **Conectar el script a ese proyecto**
+7. En Apps Script → **engranaje** → sección **Proyecto de Google Cloud Platform (GCP)** → **Cambiar proyecto** → pega el número → **Establecer proyecto**.
+8. Vuelve a la hoja → **SEO Skullcandy → Probar accesos** → acepta los permisos otra vez (sale el mismo aviso de "app no verificada": **Configuración avanzada → Ir a… → Permitir**).
+9. Si sale *Search Console OK… GA4 OK…*, sigue con el paso 23.
+
 ## Parte 5 · Descargar y subir al panel (cada semana)
 27. En la hoja: **Archivo → Descargar → Microsoft Excel (.xlsx)**. Se guarda en tu carpeta **Descargas** como *Skullcandy · Datos SEO.xlsx*.
 28. Abre el panel: https://claude.ai/artifact/Aq9rmVL6sMC4iNPuRScyTw
@@ -54,7 +76,7 @@ Atajo: en vez de los pasos 28-31, puedes adjuntar el Excel en el chat con Claude
 |---|---|
 | No aparece el menú *SEO Skullcandy* | Recarga la hoja (F5) y espera 10 segundos. Revisa que guardaste el código (paso 9). |
 | `Falta GSC_SITE` o `Falta GA4_PROP` | Repite los pasos 15-17. |
-| `Search Console respondió 403` … *API has not been used in project … or it is disabled* | En Apps Script: barra izquierda → **Servicios +** → **Google Search Console API** → **Agregar**. Espera 2 minutos y vuelve a **Probar accesos**. (Con el `appsscript.json` actualizado ya viene incluido.) |
+| `Search Console respondió 403` … *API has not been used in project … or it is disabled* | El proyecto interno del script no tiene activada la API. Sigue la **Parte 4b** (proyecto propio de Google Cloud). |
 | `Search Console respondió 403` (otro mensaje) | La cuenta no ve esa propiedad, o `GSC_SITE` no es idéntico (con/sin `www`, barra final). Repite el paso 14. |
 | `Search Console respondió 400` | Revisa `GSC_SITE`: debe empezar con `https://`. |
 | Error de GA4 `PERMISSION_DENIED` | La cuenta no ve esa propiedad de GA4, o el número está mal. |

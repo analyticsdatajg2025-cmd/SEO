@@ -49,7 +49,7 @@ Con eso el agente lee el JSON y la Sheet cada vez que corre. No hay claves que g
 | Mensaje en `log` | Qué hacer |
 |---|---|
 | `Falta GSC_SITE` / `Falta GA4_PROP` | Paso 5 |
-| `403 … API has not been used in project … or it is disabled` | Apps Script → **Servicios +** → **Google Search Console API** → **Agregar**; esperar 2 minutos y reintentar. El `appsscript.json` actual ya lo incluye |
+| `403 … API has not been used in project … or it is disabled` | Asignar al script un proyecto propio de Google Cloud con la API de Search Console y la de Analytics Data habilitadas: `GUIA-FACIL.md`, Parte 4b |
 | `Search Console respondió 403` (otro mensaje) | La cuenta no tiene acceso a esa propiedad, o `GSC_SITE` no coincide exacto (con/sin `www`, barra final) |
 | `Search Console respondió 400` | Revisar `GSC_SITE` |
 | Error de GA4 `PERMISSION_DENIED` | La cuenta no ve esa propiedad de GA4, o el número está mal |
