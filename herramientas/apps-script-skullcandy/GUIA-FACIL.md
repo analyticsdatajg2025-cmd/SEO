@@ -53,7 +53,8 @@ B. **Crear el proyecto**
    - Nombre de la app: **Skullcandy Datos SEO**. Correo de asistencia: la cuenta de LC/EFE.
    - Público: **Interno** si la cuenta es de un dominio de la empresa; **Externo** si es @gmail.com.
    - Correo de contacto: el mismo. Acepta y **Crear**.
-   - Si elegiste **Externo**: en **Público**, clic en **Publicar app** → Confirmar (si se deja "en prueba", Google pide volver a autorizar cada 7 días y el activador diario se cae).
+   - Si elegiste **Externo**: en **Público → Usuarios de prueba → Add users**, agrega la cuenta de LC/EFE y guarda. Con eso ya funciona (en modo prueba Google pide volver a autorizar cada 7 días).
+   - Para dejarlo permanente: **Información de la marca** → Página principal `https://skullcandy.com.pe/`, Política de Privacidad `https://skullcandy.com.pe/politica-privacidad`, Condiciones `https://skullcandy.com.pe/terminos-y-condiciones`, Dominios autorizados `skullcandy.com.pe` → **Guardar**. Luego **Público → Publicar app → Confirmar**. Sin logotipo (si se sube uno, Google exige verificación). Si Google rechaza el dominio, quedarse en prueba y hacer *Probar accesos* cada semana antes de descargar.
 6. Menú → **Descripción general** (o *Panel* / *Inicio*): copia el **Número del proyecto** (solo números).
 
 C. **Conectar el script a ese proyecto**
