@@ -11,6 +11,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 - 2026-10-16 (v2): incorporadas las consideraciones de Elias: Efectibank como prioridad 360 (`docs/08`, con cifras públicas de la Memoria 2025 y PCR jun-26), plata neta por negocio con los márgenes dados y margen de mercado para Efectibank (`docs/03 §1b`), roadmap por mes con horas, dependencias, bloqueos y resultados observables (`docs/04`), capacidad real del equipo (Josh Kevin, Carol, Rolando y Ronald, Claude Pro), herramientas sin licencias y su impacto operativo, ventanas de riesgo Cyber y plazos de indexación (`docs/09`), restricciones de los malls (`docs/02 §2`). Sin porcentajes definitivos de dedicación ni promesas de ingresos.
 
 - 2026-10-16 (v3): corregidas las bases de la tabla de plata neta (solo web vs empresa completa; Motocorp por debajo de LC y EFE en total), Efectibank marcado como negocio que sí vende en digital (cuentas y créditos vía pauta), y nuevos pedidos B13 (venta de piso por marca) y B14 (pauta digital de Efectibank por objetivo).
+- 2026-12-02: PLP Gamer de La Curacao (`/estilo-de-vida/gamer.html`, categoría 528, store `lacuracao_b2c_store`, tema `Grupoefe/lco`): redactados texto lateral y acordeón de preguntas frecuentes en `contenidos/lacuracao/gamer/`. Enlaces validados (200) y formato probado inyectando los bloques en la PLP real con navegador (14 px, debajo de filtros, acordeón abre). **No publicado**: falta token de API de Magento y la ubicación (widget) solo se configura desde el admin.
 
 ## Pendiente (orden)
 1. **Elias**: responder las preguntas de `docs/06`, dar los accesos A1-A8 y pedir a Efectibank los datos EF1-EF9 (`docs/08 §5`). Sin GSC y Ads por término no se confirma ni se mide nada.
@@ -20,6 +21,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 4. Kevin: línea base GSC/GA4 por grupo de URL; rastreo acotado; cruce sitemap ↔ feed.
 5. Carolina: inventario de landings Cyber y cupones; exporte GBP + maestro de tiendas; reseñas de apps.
 6. Decidir qué hacer con los repos vacíos (SEO-LOCAL, SEO-Landing, BI-REPO, Contenido-Repo) y con el PR #38 "panel SEO" de MKT-SISTEMA.
+- Publicar los bloques de la PLP Gamer de La Curacao: crear 2 bloques CMS (store view La Curacao) y 2 widgets de bloque estático en la categoría Gamer (contenedores `Sidebar Additional` y el de `plp-bottom-before-footer`), luego verificar en la página pública. Requiere token de integración o que alguien con admin lo pegue.
 
 ## Decisiones / cuidado con
 - Este repo usa **nombres reales** (privado). `MKT-SISTEMA` no los permite: no copiar texto de aquí hacia allá sin convertir a fichas.
