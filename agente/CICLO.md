@@ -2,6 +2,13 @@
 
 Instrucciones que sigue el agente cada lunes (tarea programada). Panel: https://claude.ai/artifact/Aq9rmVL6sMC4iNPuRScyTw. Reglas de fondo: `docs/10` (§5b cero invención, §5c plantilla de blog, §17 fases, §18 automático) y `CLAUDE.md`.
 
+## Encargos desde el panel (cola)
+- En la pestaña Tareas, el panel muestra «Blogs que proponen los datos» con las mismas reglas que `agente_ciclo.py` (temas + intenciones cruzadas). Nadie escribe palabras clave: el botón «Encargar a ChatGPT» crea un borrador con `fase: "en_cola"`, `estado: "en_cola"`, la búsqueda objetivo, las relacionadas, el objetivo y el porqué, y despierta la tarea programada del agente (su identificador está en `config/agente.tarea_encargos` del panel, no en el repo) con el texto **«ENCARGO DEL PANEL»**.
+- Si la ejecución trae «ENCARGO DEL PANEL»: **no** correr el ciclo semanal; solo preparar los borradores en cola (§3 a §4b, usando su `busqueda_objetivo`, `busquedas_relacionadas`, `tema`/`intencion` y `fases.datos`) y guardarlos **sobre el mismo documento** con `fase: "revision"`, `estado: "en_revision"`. Luego ESTADO.md y commit.
+- En el ciclo de los lunes, la cola va primero; después el selector elige los nuevos (`blogs_por_ciclo`).
+- Blogs de la intención «precios»: el brief lleva `"permite_precios": true` y `"fecha_precios"`, y cada producto su `precio_publicado` (del banco). Solo esos precios, con fecha; nunca descuentos. `verificar_blog.py` compara cada monto.
+- Si Codex no tiene sesión: el encargo queda en cola con `nota_agente: "Codex sin sesión: Elias debe hacer codex login --device-auth"`.
+
 ## 0. Antes de empezar
 - Leer `config/agente` (modo, `autoaprobar_guion`, `blogs_por_ciclo`, `ajustes_por_ciclo`) y `datos/resumen` (fecha de los datos).
 - Si los datos tienen **más de 8 días**, seguir igual, pero dejarlo dicho en la bitácora («datos del …; subir el Excel nuevo»).

@@ -19,6 +19,9 @@ Reglas (docs/10 §18):
   marca general → ajuste de página.
 - Se descartan temas ya cubiertos por una tarea activa (misma búsqueda objetivo o relacionada).
 - Mínimo 300 impresiones en 28 días para entrar.
+- Además, intenciones que cruzan todos los modelos (precios, comparativas, dónde comprar, guías de uso, regalos,
+  origen de la marca): cada una es un blog propio; búsqueda objetivo = la de más impresiones sin nombre de modelo.
+  Cubierta si un blog apunta a esa búsqueda objetivo o a 2+ de sus 5 búsquedas principales.
 """
 import sys, os, json, re, glob, unicodedata, argparse
 
@@ -31,6 +34,16 @@ INTENCIONES = [
     ("cancelacion de ruido", r"cancelacion|anc\b|noise"),
 ]
 GENERICOS = {k for k, _ in INTENCIONES}
+# Intenciones que cruzan todos los modelos (una búsqueda puede estar en un tema Y en una intención).
+# Cada una es un ángulo de blog propio si suma >= 300 impresiones y nadie la cubre.
+INTENCIONES_CRUZADAS = [
+    ("precios", r"\bprecio|cuanto cuesta|\bcosto\b|barato", "Precios de los audífonos Skullcandy en Perú"),
+    ("comparativas", r"\bvs\b|diferencia|\bmejor(es)?\b|compara", "Comparativa de modelos Skullcandy"),
+    ("donde comprar", r"tienda|donde comprar|fisica|original|\bperu\b|\blima\b", "Dónde comprar Skullcandy original en Perú"),
+    ("guias de uso", r"\bcomo\b|conectar|emparejar|resetear|reiniciar|\bcargar\b|\bapp\b|aplicacion|manual", "Guía de uso de audífonos Skullcandy"),
+    ("regalos", r"regalo|navidad|cyber|black friday|dia del padre|dia de la madre", "Qué Skullcandy regalar"),
+    ("origen de la marca", r"de donde es|quien fabrica|historia|\borigen\b", "Skullcandy: de dónde es la marca"),
+]
 
 
 def norm(t):
@@ -58,15 +71,21 @@ def factor(pos, ctr):
     return 0.4
 
 
+def objetivo_de(busquedas):
+    """Búsqueda objetivo de un grupo: la de más impresiones sin nombre de modelo; si todas nombran modelo, la mayor."""
+    sin_modelo = [b for b in busquedas if not any(re.search(r"\b" + m, norm(b["q"])) for m in MODELOS)]
+    return max(sin_modelo or busquedas, key=lambda b: b["impr"])
+
+
 def cargar_borradores(carpeta):
     activos = []
     for f in glob.glob(os.path.join(carpeta, "*.json")):
         d = json.load(open(f))
         d = d.get("data", d)
-        if d.get("estado") in ("publicado", "rechazado"):
+        if d.get("estado") == "rechazado":  # un blog publicado sigue cubriendo su tema
             continue
         qs = [d.get("busqueda_objetivo")] + list(d.get("busquedas_relacionadas") or [])
-        activos.append({"id": os.path.basename(f)[:-5], "busquedas": {norm(q) for q in qs if q}})
+        activos.append({"id": os.path.basename(f)[:-5], "busquedas": {norm(q) for q in qs if q}, "intencion": d.get("intencion")})
     return activos
 
 
@@ -111,6 +130,28 @@ def main():
                        "posicion": round(pos, 1) if pos else None, "ctr": round(ctr, 1), "impresiones_anio_pasado": o["prev"],
                        "crecimiento": round(crec * 100) if o["prev"] else None, "pagina_principal": pagina,
                        "busqueda_objetivo": bus[0]["q"], "relacionadas": [b["q"] for b in bus[1:6]], "cubierto_por": cubierto})
+    # intenciones cruzadas
+    for key, rx, angulo in INTENCIONES_CRUZADAS:
+        bus = []
+        for q, clics, impr, pos, pag in g.get("actual", []):
+            if re.search(rx, norm(q)):
+                bus.append({"q": q, "impr": impr, "clics": clics, "pos": pos, "pagina": pag, "prev": prev.get(q, [None, 0, 0])[2]})
+        imp = sum(b["impr"] for b in bus)
+        if imp < 300:
+            continue
+        cl = sum(b["clics"] for b in bus); pv = sum(b["prev"] for b in bus)
+        pos = sum((b["pos"] or 0) * b["impr"] for b in bus) / imp
+        ctr = cl / imp * 100
+        crec = (imp - pv) / pv if pv else 0
+        score = imp * factor(pos, ctr) * (1 + max(-0.5, min(crec, 2)) / 2)
+        bus.sort(key=lambda x: -x["impr"])
+        obj = objetivo_de(bus)
+        cubierto = [x["id"] for x in activos if x.get("intencion") == key or norm(obj["q"]) in x["busquedas"]
+                    or sum(norm(b["q"]) in x["busquedas"] for b in bus[:5]) >= 2]
+        salida.append({"tema": key, "tipo": "intencion", "angulo": angulo, "accion": "blog", "puntaje": round(score), "impresiones": imp, "clics": cl,
+                       "posicion": round(pos, 1), "ctr": round(ctr, 1), "impresiones_anio_pasado": pv, "crecimiento": round(crec * 100) if pv else None,
+                       "pagina_principal": max(bus, key=lambda b: b["impr"])["pagina"], "busqueda_objetivo": obj["q"],
+                       "relacionadas": [b["q"] for b in bus if b["q"] != obj["q"]][:8], "cubierto_por": cubierto})
     salida.sort(key=lambda x: -x["puntaje"])
     libres = [x for x in salida if not x["cubierto_por"]]
     elegidos = [x for x in libres if x["accion"] == "blog"][: a.blogs] + [x for x in libres if x["accion"] == "ajuste"][: a.ajustes]

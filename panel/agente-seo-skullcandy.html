@@ -51,6 +51,14 @@ nav.tabs a .n{font-family:var(--f-mono);font-size:12px;margin-left:6px;color:var
 /* Pills de estado */
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.en_cola{background:var(--warn-soft);color:var(--warn)}
+.props{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.props h3{margin:0}
+.prop{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.prop .datos{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.prop .datos b{color:var(--ink)}
+.props details summary{cursor:pointer;color:var(--muted);font-size:14px}
+.props details li{font-size:14px;margin:4px 0}
 .pill.borrador{background:var(--sunk);color:var(--muted)}
 .pill.en_revision{background:var(--accent-soft);color:var(--accent)}
 .pill.cambios{background:var(--warn-soft);color:var(--warn)}
@@ -338,8 +346,8 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   async function getSample() { if (sampleFn === undefined) { try { sampleFn = (await window.claude?.use?.("sample")) || null; } catch (e) { sampleFn = null; } } return sampleFn; }
   const objetivoTxt = (o) => o ? `${o.estrategia ? o.estrategia + " · " : ""}${o.territorio ? o.territorio + " — " : ""}${o.meta || ""}` : "";
 
-  const ESTADOS = { borrador: "Borrador", en_revision: "En revisión", cambios: "Cambios pedidos", aprobado: "Aprobado", publicado: "Publicado", rechazado: "Rechazado" };
-  const ESTADOS_TEC = { borrador: "Por revisar", en_revision: "En revisión", cambios: "Cambios pedidos", aprobado: "Listo para ticket", publicado: "Aplicado por TI", rechazado: "Descartado" };
+  const ESTADOS = { en_cola: "En preparación (IA)", borrador: "Borrador", en_revision: "En revisión", cambios: "Cambios pedidos", aprobado: "Aprobado", publicado: "Publicado", rechazado: "Rechazado" };
+  const ESTADOS_TEC = { en_cola: "En preparación", borrador: "Por revisar", en_revision: "En revisión", cambios: "Cambios pedidos", aprobado: "Listo para ticket", publicado: "Aplicado por TI", rechazado: "Descartado" };
   const TIPOS = { "blog-nuevo": "Blog nuevo", "ajuste-blog": "Ajuste de blog", pagina: "Página", categoria: "Categoría", ficha: "Ficha", tecnico: "Técnico" };
   const GRUPOS = { todas: "Todas", blogs: "Blogs", ajustes: "Títulos y textos", tecnico: "Técnico (para TI)" };
   const grupoTipo = (i) => S.filtroTipo === "todas" || (S.filtroTipo === "blogs" && i.tipo === "blog-nuevo") || (S.filtroTipo === "tecnico" && i.tipo === "tecnico") || (S.filtroTipo === "ajustes" && !["blog-nuevo", "tecnico"].includes(i.tipo));
@@ -428,10 +436,10 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     if (S.semana !== "todas") rows = rows.filter((i) => i.semana === S.semana);
     if (S.filtroEstado === "activos") rows = rows.filter((i) => !["publicado", "rechazado"].includes(i.estado));
     else if (S.filtroEstado !== "todos") rows = rows.filter((i) => i.estado === S.filtroEstado);
-    const orden = { cambios: 0, en_revision: 1, borrador: 2, aprobado: 3, publicado: 4, rechazado: 5 };
+    const orden = { en_cola: 0, cambios: 0, en_revision: 1, borrador: 2, aprobado: 3, publicado: 4, rechazado: 5 };
     rows.sort((a, b) => (orden[a.estado] ?? 9) - (orden[b.estado] ?? 9) || String(a.prioridad || "z").localeCompare(String(b.prioridad || "z")) || String(b.creado || "").localeCompare(String(a.creado || "")));
     const title = kind === "tareas" ? "Tareas que preparó el agente" : kind === "blog" ? "Blogs nuevos" : "Ajustes, categorías, fichas y técnico";
-    let h = kind === "tareas" ? `<div class="newblog"><label class="lbl" for="nb-q">Crear un blog desde una búsqueda real (tiene que estar en los datos de Search Console)</label><div class="actions"><input type="text" id="nb-q" list="nb-list" placeholder="Ej.: skullcandy crusher evo"><datalist id="nb-list">${(D.gsc28?.actual || []).slice(0, 200).map((r) => `<option value="${esc(r[0])}"></option>`).join("")}</datalist><button class="btn primary" id="nb-go">Crear blog</button></div></div><div class="chips" role="group" aria-label="Tipo">${Object.entries(GRUPOS).map(([k, l]) => `<button class="chip" data-g="${k}" aria-pressed="${S.filtroTipo === k}">${l}</button>`).join("")}</div>` : "";
+    let h = kind === "tareas" ? `${propuestasHtml()}<div class="chips" role="group" aria-label="Tipo">${Object.entries(GRUPOS).map(([k, l]) => `<button class="chip" data-g="${k}" aria-pressed="${S.filtroTipo === k}">${l}</button>`).join("")}</div>` : "";
     h += `<div class="toolbar"><h2>${title}</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
       <select id="f-sem" aria-label="Semana"><option value="todas">Todas las semanas</option>${semanas.map((s) => `<option ${s === S.semana ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
       <select id="f-est" aria-label="Estado"><option value="activos">Pendientes</option><option value="todos">Todos</option>${Object.keys(ESTADOS).map((e) => `<option value="${e}" ${e === S.filtroEstado ? "selected" : ""}>${ESTADOS[e]}</option>`).join("")}</select>
@@ -444,7 +452,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     const fs = $("#f-sem"), fe = $("#f-est");
     if (fe) fe.value = S.filtroEstado;
     fs && fs.addEventListener("change", () => { S.semana = fs.value; render(); });
-    $("#nb-go")?.addEventListener("click", () => crearBlog($("#nb-q").value, ""));
+    wirePropuestas(v);
     v.querySelectorAll(".chip[data-g]").forEach((b) => b.addEventListener("click", () => { S.filtroTipo = b.dataset.g; render(); }));
     fe && fe.addEventListener("change", () => { S.filtroEstado = fe.value; render(); });
     v.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { S.sel = el.dataset.open; window.scrollTo(0, 0); render(); }));
@@ -507,6 +515,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
 
   // ---------- editor ----------
   function renderEditor(v, i) {
+    if (i.tipo === "blog-nuevo" && i.fase === "en_cola") { renderCola(v, i); return; }
     if (i.tipo === "blog-nuevo" && (i.fase === "guion" || i.fase === "redaccion")) { renderFases(v, i); return; }
     const tec = i.tipo === "tecnico", blog = i.tipo === "blog-nuevo" || i.tipo === "ajuste-blog";
     const body = sanitize(i.cuerpo_html || "");
@@ -713,39 +722,135 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
   const catalogoTxt = (cs) => cs.map((c) => `### ${c.nombre} (${c.url})\nFuente: ${c.fuente}${c.disponibilidad ? " · " + c.disponibilidad : ""}${c.nota ? "\nNota: " + c.nota : ""}\nAtributos: ${(c.atributos || []).join("; ") || "—"}\nDescripción: ${c.descripcion || "—"}${c.imagen ? `\nFoto disponible: ${c.imagen.src} (alt sugerido: ${c.imagen.alt})` : ""}`).join("\n\n") || "(sin productos del catálogo para esta búsqueda)";
   const datosTxt = (d) => `Búsqueda objetivo: ${d.busqueda}\nPeriodo: ${d.periodo}\nImpresiones: ${d.impresiones ?? "—"} · Clics: ${d.clics ?? "—"} · Puesto: ${d.posicion != null ? fmtN(d.posicion) : "—"}${d.impresiones_anio_pasado != null ? " · Impresiones mismo periodo del año pasado: " + d.impresiones_anio_pasado : ""}\nPágina que Google muestra hoy: ${d.pagina_actual || "—"}\nBúsquedas relacionadas: ${(d.relacionadas || []).map((r) => `${r.q} (${r.impr} impr, puesto ${fmtN(r.pos)})`).join("; ") || "—"}`;
 
-  async function crearBlog(q, origen) {
-    watchDatos();
-    if (!S.db) { toast("Abre el panel con tu sesión de claude.ai."); return; }
-    if (!D.gsc28) { toast("Primero sube los datos en la pestaña Datos."); return; }
-    q = String(q || "").trim(); if (!q) return;
-    const A = D.gsc28.actual || [], P = new Map((D.gsc28.anio_pasado || []).map((r) => [r[0], r]));
-    const row = A.find((r) => norm(r[0]) === norm(q));
-    if (!row) { toast("Esa búsqueda no está en los datos de Search Console: el agente solo crea blogs con datos."); return; }
-    const toks = norm(q).split(/\s+/).filter((t) => t.length > 2 && !MARCA_RE.test(t) && !STOP.has(t));
-    const need = Math.max(1, Math.ceil(toks.length / 2));
-    const rel = A.filter((r) => r[0] !== row[0] && toks.filter((t) => norm(r[0]).includes(t)).length >= need).slice(0, 8);
-    const quiereTienda = /peru|oficial|original|tienda|envio|garantia|devol|pago/.test(norm(q));
-    const cat = S.catalogo.filter((c) => (c.tipo !== "politica" && ((c.palabras || []).some((p) => norm(q).includes(norm(p))) || toks.some((t) => norm(c.nombre).includes(t)))) || (c.tipo === "politica" && quiereTienda));
-    const [qq, clics, impr, pos, pag] = row; const prev = P.get(row[0]);
-    const marca = MARCA_RE.test(qq), ctr = impr ? (clics / impr) * 100 : 0;
-    const estrategia = marca && pos != null && pos <= 3 ? (ctr < 10 ? "Defender la marca · ganar clics" : "Defender la marca") : pos == null || pos > 20 ? "Atacar" : pos > 3 ? "Atacar · cerca de la cima" : "Ganar clics";
-    const meta = pos != null && pos > 3 ? `Subir «${qq}» del puesto ${fmtN(pos)} al top 3` : `Subir el CTR de «${qq}» de ${fmtN(ctr)}% a más de 10%`;
-    const periodo = `${D.gsc28.desde} a ${D.gsc28.hasta}`;
-    const brief = { busqueda: qq, impresiones: impr, clics, posicion: pos, ctr, impresiones_anio_pasado: prev ? prev[2] : null, pagina_actual: pag || null,
-      relacionadas: rel.map((r) => ({ q: r[0], impr: r[2], pos: r[3] })), catalogo: cat.map((c) => c.id), periodo, origen: origen || "" };
-    const doc = { tipo: "blog-nuevo", nivel: "aprobacion", estado: "borrador", prioridad: "2", fase: "guion", fases: { datos: brief },
-      titulo: "", meta: "", h1: "", cuerpo_html: "", faq: [], resumen: `Blog nuevo para «${qq}»`, busqueda_objetivo: qq, busquedas_relacionadas: rel.slice(0, 5).map((r) => r[0]),
-      datos: { impresiones: impr, clics, posicion: pos, fuente: `Search Console, ${periodo}`, periodo: "28 días" },
-      objetivo: { estrategia, territorio: origen || "", meta, indicador: `posición, impresiones y clics de «${qq}» y sus relacionadas (Search Console)` },
-      por_que: `«${qq}» tuvo ${fmtN(impr)} impresiones en 28 días, puesto ${fmtN(pos)} y ${fmtN(clics)} clics${prev ? `; en las mismas fechas del año pasado, ${fmtN(prev[2])} impresiones` : ""}.${rel.length ? ` Búsquedas relacionadas: ${rel.slice(0, 4).map((r) => r[0]).join(", ")}.` : ""}`,
-      fuentes: [{ dato: "Búsquedas, impresiones, clics y puestos", fuente: `Search Console, ${periodo}` }, ...cat.map((c) => ({ dato: c.nombre, fuente: c.fuente, url: c.url }))],
-      imagenes: cat.filter((c) => c.imagen && c.imagen.src).map((c) => ({ src: c.imagen.src, preview: c.imagen.preview || null, alt: c.imagen.alt || c.nombre, pie: `${c.nombre} · foto del catálogo de skullcandy.com.pe` })),
-      pendientes: cat.length ? [] : ["El catálogo del panel no tiene productos para esta búsqueda: la IA no podrá citar características. Pedir al agente que lea las fichas."],
-      comentarios: [], semana: isoWeek(new Date()), creado: nowISO(), actualizado: nowISO(), responsable: "Por asignar", origen: "panel" };
-    try { const ref = await S.db.collection("borradores").add(doc); S.sel = ref.id; S.tab = "tareas"; history.replaceState(null, "", "#tareas"); window.scrollTo(0, 0); render(); toast("Fase 1 lista: datos reunidos"); }
-    catch (e) { toast("No se pudo crear: " + (e?.message || e?.code || "error")); }
+  // ---------- propuestas de blog desde los datos (mismas reglas que herramientas/agente_ciclo.py) ----------
+  // La tarea del agente que el panel despierta con «ENCARGO DEL PANEL» se lee de config/agente.tarea_encargos (no va en el código).
+  const MODELOS_T = ["crusher", "dime", "smokin", "method", "hesh", "push", "sesh", "ecobuds", "rail", "icon", "riff", "jib", "aviator", "plyr", "indy", "venue", "lentes", "mochila"];
+  const TEMAS_INT = [["inalambricos", /inalambric|bluetooth|wireless|true wireless|tws/], ["gamer", /gamer|gaming|jugar|ps5|xbox/], ["deporte", /deport|correr|gym|running|sport/], ["cancelacion de ruido", /cancelacion|anc\b|noise/]];
+  const INT_CRUZ = [
+    ["precios", /\bprecio|cuanto cuesta|\bcosto\b|barato/, "Precios de los audífonos Skullcandy en Perú"],
+    ["comparativas", /\bvs\b|diferencia|\bmejor(es)?\b|compara/, "Comparativa de modelos Skullcandy"],
+    ["donde comprar", /tienda|donde comprar|fisica|original|\bperu\b|\blima\b/, "Dónde comprar Skullcandy original en Perú"],
+    ["guias de uso", /\bcomo\b|conectar|emparejar|resetear|reiniciar|\bcargar\b|\bapp\b|aplicacion|manual/, "Guía de uso de audífonos Skullcandy"],
+    ["regalos", /regalo|navidad|cyber|black friday|dia del padre|dia de la madre/, "Qué Skullcandy regalar"],
+    ["origen de la marca", /de donde es|quien fabrica|historia|\borigen\b/, "Skullcandy: de dónde es la marca"]];
+  const ANGULO_TEMA = { inalambricos: "Audífonos inalámbricos Skullcandy: cuál elegir", gamer: "Audífonos gamer Skullcandy", deporte: "Audífonos Skullcandy para hacer deporte", "cancelacion de ruido": "Skullcandy con cancelación de ruido: cuál elegir", lentes: "Lentes Skullcandy: modelos y cuál elegir" };
+  const temaDe = (q) => { const n = norm(q); for (const m of MODELOS_T) if (new RegExp("\\b" + m).test(n)) return m; for (const [k, rx] of TEMAS_INT) if (rx.test(n)) return k; return MARCA_RE.test(q) ? "marca general" : "otros"; };
+  const factorPos = (pos, ctr) => pos == null ? 0.3 : pos <= 3 ? (ctr < 10 ? 0.5 : 0.2) : pos <= 20 ? Math.min(1, 0.6 + (pos - 3) / 17 * 0.4) : 0.4;
+  function propuestasBlog() {
+    const g = D.gsc28; if (!g || !(g.actual || []).length) return null;
+    const prev = new Map((g.anio_pasado || []).map((r) => [r[0], r]));
+    const activos = S.items.filter((i) => i.estado !== "rechazado").map((i) => ({ id: i.id, nombre: i.titulo || i.resumen || i.busqueda_objetivo || i.id, intencion: i.intencion || null,
+      bus: new Set([i.busqueda_objetivo, ...(i.busquedas_relacionadas || [])].filter(Boolean).map(norm)) }));
+    const fila = (r) => ({ q: r[0], clics: r[1], impr: r[2], pos: r[3], pag: r[4], prev: prev.get(r[0])?.[2] || 0 });
+    const resumir = (bus) => { const impr = bus.reduce((a, b) => a + b.impr, 0), clics = bus.reduce((a, b) => a + b.clics, 0), pv = bus.reduce((a, b) => a + b.prev, 0);
+      const pos = impr ? bus.reduce((a, b) => a + (b.pos || 0) * b.impr, 0) / impr : null, ctr = impr ? clics / impr * 100 : 0, crec = pv ? (impr - pv) / pv : 0;
+      return { impr, clics, prev: pv, pos, ctr, crec: pv ? Math.round(crec * 100) : null, puntaje: Math.round(impr * factorPos(pos, ctr) * (1 + Math.max(-0.5, Math.min(crec, 2)) / 2)) }; };
+    const out = [];
+    const porTema = {};
+    for (const r of g.actual) { const t = temaDe(r[0]); (porTema[t] = porTema[t] || []).push(fila(r)); }
+    for (const [t, bus] of Object.entries(porTema)) {
+      if (t === "otros" || t === "marca general") continue;
+      const R = resumir(bus); if (R.impr < 300) continue;
+      bus.sort((a, b) => b.impr - a.impr);
+      const pags = {}; for (const b of bus) pags[b.pag] = (pags[b.pag] || 0) + b.impr; const pagina = Object.keys(pags).sort((a, b) => pags[b] - pags[a])[0];
+      const esFicha = /\.html$/.test(pagina || "") && !/\/(auriculares|headphones|lentes-y-mochilas|accesorios)/.test(pagina || "");
+      let accion;
+      if (TEMAS_INT.some(([k]) => k === t) || t === "lentes") accion = R.pos && R.pos > 3 ? "blog" : "ajuste";
+      else accion = bus.slice(0, 10).some((x) => /\bvs\b|\bo\b|mejor|compar/.test(norm(x.q)) || MODELOS_T.filter((m) => norm(x.q).includes(m)).length > 1) || !esFicha ? "blog" : "ajuste";
+      if (accion !== "blog") continue;
+      const cub = activos.filter((x) => bus.slice(0, 5).some((b) => x.bus.has(norm(b.q))));
+      out.push({ tema: t, tipo: "tema", angulo: ANGULO_TEMA[t] || `Skullcandy ${t.charAt(0).toUpperCase() + t.slice(1)}: cuál elegir`, ...R, objetivo: bus[0], relacionadas: bus.slice(1, 9), pagina, todas: new Set(bus.map((b) => norm(b.q))), cubierto: cub });
+    }
+    for (const [key, rx, angulo] of INT_CRUZ) {
+      const bus = g.actual.filter((r) => rx.test(norm(r[0]))).map(fila);
+      const R = resumir(bus); if (R.impr < 300) continue;
+      bus.sort((a, b) => b.impr - a.impr);
+      const sinModelo = bus.filter((b) => !MODELOS_T.some((m) => new RegExp("\\b" + m).test(norm(b.q))));
+      const obj = (sinModelo.length ? sinModelo : bus).reduce((a, b) => (b.impr > a.impr ? b : a));
+      const cub = activos.filter((x) => x.intencion === key || x.bus.has(norm(obj.q)) || bus.slice(0, 5).filter((b) => x.bus.has(norm(b.q))).length >= 2);
+      out.push({ tema: key, tipo: "intencion", angulo, ...R, objetivo: obj, relacionadas: bus.filter((b) => b.q !== obj.q).slice(0, 8), pagina: bus[0].pag, todas: new Set(bus.map((b) => norm(b.q))), cubierto: cub });
+    }
+    return out.sort((a, b) => b.puntaje - a.puntaje);
   }
-
+  function porQueDe(c) {
+    const o = c.objetivo;
+    return `${c.tipo === "intencion" ? `La intención «${c.tema}»` : `El tema «${c.tema}»`} suma ${fmtN(c.impr)} impresiones en 28 días en ${c.relacionadas.length + 1} búsquedas, puesto medio ${fmtN(c.pos)} y CTR ${fmtN(c.ctr)}%${c.crec != null ? ` (${c.crec >= 0 ? "+" : ""}${c.crec}% contra el año pasado)` : ""}. La búsqueda principal es «${o.q}» (${fmtN(o.impr)} impresiones, puesto ${fmtN(o.pos)}) y ningún blog la responde todavía.`;
+  }
+  function propuestasHtml() {
+    if (!D.cargado) return `<div class="props"><h3>Blogs que proponen los datos</h3><p class="muted" style="margin:0">Leyendo los datos de Search Console…</p></div>`;
+    const P = propuestasBlog();
+    if (!P) return `<div class="props"><h3>Blogs que proponen los datos</h3><p class="muted" style="margin:0">Sube los datos de Search Console en la pestaña Datos: con eso el agente decide qué blogs hacer.</p></div>`;
+    const libres = P.filter((c) => !c.cubierto.length), cubiertos = P.filter((c) => c.cubierto.length);
+    const g = D.gsc28;
+    return `<div class="props"><div class="toolbar" style="margin:0"><h3>Blogs que proponen los datos</h3><span class="muted" style="font-size:13px">Search Console · ${esc(g.desde || "")} a ${esc(g.hasta || "")}</span></div>
+      <p class="sources" style="margin:0">El agente agrupa las búsquedas por tema e intención, calcula cuánto se puede ganar (impresiones × distancia al top 3 × crecimiento) y elige la búsqueda objetivo y las relacionadas. No hace falta escribir palabras clave. Cada lunes encarga solo los mejores; aquí puedes adelantarlos.</p>
+      ${libres.length ? libres.map((c, k) => `<div class="prop"><b>${esc(c.angulo)}</b>
+        <div class="datos"><span>Búsqueda objetivo: <b>${esc(c.objetivo.q)}</b></span><span><b>${fmtN(c.impr)}</b> impr. en 28 días</span><span>puesto <b>${fmtN(c.pos)}</b></span>${c.crec != null ? `<span class="${c.crec >= 0 ? "up" : "down"}">${c.crec >= 0 ? "+" : ""}${c.crec}% vs año pasado</span>` : ""}<span>puntaje ${fmtN(c.puntaje)}</span></div>
+        <p style="margin:0">${esc(porQueDe(c))}</p>
+        <p class="sources" style="margin:0">También usa: ${c.relacionadas.slice(0, 6).map((r) => esc(r.q)).join(" · ") || "—"}</p>
+        <div class="actions"><button class="btn primary" type="button" data-encargar="${k}">Encargar a ChatGPT</button></div></div>`).join("")
+        : `<p style="margin:0">Por ahora no hay temas nuevos con datos suficientes para un blog (mínimo 300 impresiones en 28 días). Cuando subas datos nuevos, aparecen aquí solos.</p>`}
+      ${cubiertos.length ? `<details><summary>Ya tienen blog o ajuste (${cubiertos.length})</summary><ul>${cubiertos.map((c) => `<li><b>${esc(c.angulo)}</b> · ${fmtN(c.impr)} impr. → ${c.cubierto.map((x) => `<a href="#" data-open="${esc(x.id)}">${esc(x.nombre)}</a>`).join(", ")}</li>`).join("")}</ul></details>` : ""}
+    </div>`;
+  }
+  function wirePropuestas(v) {
+    const libres = (propuestasBlog() || []).filter((c) => !c.cubierto.length);
+    v.querySelectorAll("[data-encargar]").forEach((b) => b.addEventListener("click", () => { b.disabled = true; encargar(libres[+b.dataset.encargar]).finally(() => { b.disabled = false; }); }));
+  }
+  async function encargarPorBusqueda(q, r) {
+    watchDatos();
+    const P = propuestasBlog(); if (!P) { toast("Primero sube los datos en la pestaña Datos."); return; }
+    const c = P.find((x) => x.todas.has(norm(q)));
+    if (!c) { toast("Esa búsqueda no tiene datos suficientes para un blog propio (su tema o intención suma menos de 300 impresiones)."); return; }
+    if (c.cubierto.length) { S.sel = c.cubierto[0].id; S.tab = "tareas"; history.replaceState(null, "", "#tareas"); render(); toast("Ya hay un blog para ese tema"); return; }
+    await encargar(c);
+  }
+  async function despertarAgente(id) {
+    const tarea = S.config?.tarea_encargos;
+    if (!tarea) return "sin_tarea_configurada";
+    const mcp = await window.claude?.use?.("mcp").catch?.(() => null);
+    if (!mcp) return "sin_conector";
+    try {
+      await mcp.callTool("Claude Code Remote", "fire_trigger", { trigger_id: tarea, text: `ENCARGO DEL PANEL: preparar solo los blogs en cola (borradores con fase en_cola), empezando por ${id}. No correr el ciclo semanal completo.` });
+      return "enviado";
+    } catch (e) { return e?.code || "error"; }
+  }
+  async function encargar(c) {
+    if (!S.db) { toast("Abre el panel con tu sesión de claude.ai."); return; }
+    const g = D.gsc28, periodo = `${g.desde} a ${g.hasta}`, o = c.objetivo;
+    const doc = { tipo: "blog-nuevo", nivel: "aprobacion", estado: "en_cola", fase: "en_cola", prioridad: "1", origen: "panel (datos)",
+      tema: c.tema, intencion: c.tipo === "intencion" ? c.tema : null, titulo: c.angulo, resumen: `Blog encargado: ${c.angulo}`,
+      busqueda_objetivo: o.q, busquedas_relacionadas: c.relacionadas.map((r) => r.q),
+      datos: { impresiones: c.impr, clics: c.clics, posicion: c.pos, fuente: `Search Console, ${periodo}`, periodo: "28 días (tema completo)" },
+      objetivo: { estrategia: c.pos > 3 ? "Atacar · cerca de la cima" : "Ganar clics", territorio: c.angulo, meta: c.pos > 3 ? `Llevar las búsquedas de «${c.tema}» del puesto ${fmtN(c.pos)} al top 3` : `Subir el CTR de «${c.tema}» de ${fmtN(c.ctr)}% a más de 10%`, indicador: `posición, impresiones y clics de «${o.q}» y sus relacionadas (Search Console)` },
+      por_que: porQueDe(c), impacto: `ESTIMACIÓN: si el tema sube al top 3, con un CTR de referencia de 5-8% serían ${fmtN(Math.round(c.impr * 0.05 - c.clics))}-${fmtN(Math.round(c.impr * 0.08 - c.clics))} clics más cada 28 días (supuesto: CTR típico del top 3).`,
+      fases: { datos: { busqueda: o.q, impresiones: c.impr, clics: c.clics, posicion: c.pos, ctr: c.ctr, impresiones_anio_pasado: c.prev, pagina_actual: c.pagina || null, periodo, puntaje: c.puntaje,
+        relacionadas: c.relacionadas.map((r) => ({ q: r.q, impr: r.impr, pos: r.pos })), origen: `panel · ${c.tipo} ${c.tema}` } },
+      fuentes: [{ dato: "Búsquedas, impresiones, clics y puestos", fuente: `Search Console, ${periodo}` }],
+      cuerpo_html: "", meta: "", h1: "", faq: [], pendientes: [], comentarios: [], semana: isoWeek(new Date()), responsable: "Agente",
+      encargado_por: S.me || null, encargado_en: nowISO(), creado: nowISO(), actualizado: nowISO() };
+    let ref; try { ref = await S.db.collection("borradores").add(doc); } catch (e) { toast("No se pudo encargar: " + (e?.message || e?.code || "error")); return; }
+    const aviso = await despertarAgente(ref.id);
+    try { await S.db.collection("borradores").doc(ref.id).update({ aviso_agente: { estado: aviso, en: nowISO() } }); } catch (e) {}
+    S.sel = ref.id; S.tab = "tareas"; history.replaceState(null, "", "#tareas"); window.scrollTo(0, 0); render();
+    toast(aviso === "enviado" ? "Encargado: el agente ya lo está preparando" : "Encargado: el agente lo prepara en su próximo ciclo");
+  }
+  function renderCola(v, i) {
+    const a = i.aviso_agente || {};
+    const avisoTxt = a.estado === "enviado" ? `Se avisó al agente ${fmtFecha(a.en)}. Si está activo, el blog estará listo en unos 15 minutos.`
+      : `No se pudo avisar al agente desde aquí${a.estado ? ` (${esc(a.estado)})` : ""}: lo prepara en su próximo ciclo (lunes 7:43) o cuando se lo pidas en el chat («procesa la cola de blogs»).`;
+    v.innerHTML = `<button class="back" id="back">← Volver a la lista</button>${stepper(2)}
+      <div class="card stack"><span class="lbl">En preparación</span><h2 style="margin:0">${esc(i.titulo || i.busqueda_objetivo)}</h2>
+        <p style="margin:0">${esc(i.por_que || "")}</p>
+        <div class="datos"><div><span class="lbl">Búsqueda objetivo</span><b>${esc(i.busqueda_objetivo || "")}</b></div><div><span class="lbl">Impresiones</span><b>${fmtN(i.datos?.impresiones) ?? "—"}</b></div><div><span class="lbl">Puesto</span><b>${fmtN(i.datos?.posicion) ?? "—"}</b></div></div>
+        <p class="sources" style="margin:0">También usa: ${(i.busquedas_relacionadas || []).map(esc).join(" · ") || "—"}</p>
+        <p style="margin:0">Lo que sigue, sin que hagas nada: 2) Claude arma el guion con las fichas reales; 3) ChatGPT escribe el texto y genera las imágenes con los productos reales; 4) Claude lo optimiza y verifica. Después te aparece aquí para revisar.</p>
+        <p class="sources" style="margin:0">${avisoTxt}</p>
+        <div class="actions"><button class="btn" id="c-avisar">Volver a avisar al agente</button><button class="btn danger" id="c-cancel">Cancelar encargo</button></div></div>`;
+    $("#back").addEventListener("click", () => { S.sel = null; render(); });
+    $("#c-avisar").addEventListener("click", async (ev) => { ev.target.disabled = true; const r = await despertarAgente(i.id); await save(i.id, { aviso_agente: { estado: r, en: nowISO() } }, r === "enviado" ? "Aviso enviado al agente" : "No se pudo avisar: queda para el próximo ciclo"); });
+    $("#c-cancel").addEventListener("click", async () => { try { await S.db.collection("borradores").doc(i.id).delete(); S.sel = null; render(); toast("Encargo cancelado"); } catch (e) { toast("No se pudo cancelar"); } });
+  }
   function renderFases(v, i) {
     const d = i.fases?.datos || {}, g = i.fases?.guion || null, cs = catalogoDe(i);
     const n = i.fase === "redaccion" ? 3 : 2;
@@ -1073,7 +1178,7 @@ PEDIDO: ${pedido}`;
     }
     v.innerHTML = h;
     v.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); S.sel = el.dataset.open; window.scrollTo(0, 0); render(); }));
-    v.querySelectorAll("[data-crear]").forEach((el) => el.addEventListener("click", () => { const r = S.radar.find((x) => x.titulo === el.dataset.crear); crearBlog(el.dataset.crear, ({ cerca: "Cerca de la cima", marca: "Marca", subiendo: "Creciendo", generico: "Sin marca", preguntas: "Preguntas" })[r?.horizonte] || ""); }));
+    v.querySelectorAll("[data-crear]").forEach((el) => el.addEventListener("click", () => { const r = S.radar.find((x) => x.titulo === el.dataset.crear); encargarPorBusqueda(el.dataset.crear, r); }));
   }
 
   // ---------- calendario ----------

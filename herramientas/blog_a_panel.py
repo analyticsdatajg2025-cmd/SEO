@@ -49,7 +49,7 @@ def main():
         "cuerpo_html": b["cuerpo_html"], "faq": b.get("faq", []), "pendientes": b.get("pendientes", []),
         "busqueda_objetivo": br["busqueda_objetivo"], "busquedas_relacionadas": [r["q"] for r in br.get("relacionadas", [])],
         "objetivo": br.get("objetivo"), "datos": datos, "por_que": br.get("por_que"), "impacto": br.get("impacto"),
-        "resumen": f"Blog nuevo: {g.get('angulo', '')[:140]}", "prioridad": br.get("prioridad", "2"), "responsable": "Por asignar",
+        "resumen": f"Blog nuevo: {b['titulo']}", "prioridad": br.get("prioridad", "2"), "responsable": "Por asignar",
         "semana": br.get("semana", "2026-W49"), "fuentes": fuentes, "imagenes": imagenes,
         "verificacion": {"alertas": [d["msg"] for d in v.get("detalle", []) if d["nivel"] != "ok"]},
         "generado_por": {"texto": "ChatGPT (Codex, suscripción)", "imagenes": "Codex · $imagegen con foto oficial", "seo": "Claude", "fecha": hoy},
@@ -59,6 +59,7 @@ def main():
                   "seo": {"mejoras": mj.get("mejoras", []), "fecha": ahora,
                           "verificacion": {"fallas_iniciales": mj.get("fallas_iniciales"), "fallas": v.get("fallas", 0), "avisos": v.get("avisos", 0),
                                            "avisos_detalle": [d["msg"] for d in v.get("detalle", []) if d["nivel"] == "aviso"]}}},
+        "intencion": br.get("intencion"), "tema": br.get("tema"),
         "comentarios": [], "creado": ahora, "actualizado": ahora}
     json.dump(doc, sys.stdout, ensure_ascii=False, indent=1)
 

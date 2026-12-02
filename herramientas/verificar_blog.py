@@ -95,7 +95,16 @@ def main():
                            + [p.get("texto", "") for p in br.get("paginas", [])] + [json.dumps(br.get("datos", {}), ensure_ascii=False)]))
     corpus = re.sub(r"(\d),(\d)", r"\1.\2", corpus)
     todo = texto(cuerpo) + " " + " ".join(texto(f.get("a")) + " " + f.get("q", "") for f in faq) + " " + tit + " " + meta
-    if re.search(r"S/\s?\d|\bsoles\b|descuento|% dto|oferta", todo, re.I):
+    if br.get("permite_precios"):
+        precios = {str(p.get("precio_publicado")) for p in br.get("productos", []) if p.get("precio_publicado")}
+        for m in re.findall(r"S/\s?(\d+(?:[.,]\d+)?)", todo):
+            v = m.replace(",", ".").rstrip("0").rstrip(".") if "." in m.replace(",", ".") else m
+            add("ok" if v in precios else "falla", f"Precio S/ {m} {'coincide' if v in precios else 'NO coincide'} con un precio publicado del brief")
+        if re.search(r"descuento|% dto|precio anterior|tachado", todo, re.I):
+            add("falla", "Menciona descuentos o precios tachados")
+        if br.get("fecha_precios") and br["fecha_precios"] not in todo and "publicado" not in norm(todo):
+            add("aviso", "Los precios no dicen la fecha en que se leyeron")
+    elif re.search(r"S/\s?\d|\bsoles\b|descuento|% dto|oferta", todo, re.I):
         add("falla", "Menciona precios, descuentos u ofertas")
     todo = re.sub(r"(\d),(\d)", r"\1.\2", todo)
     cifras = set(re.findall(r"\b(\d+(?:[.,]\d+)?)\s*(horas|h\b|años|año|meses|mm|mah|metros|m\b|%|hz|khz|db)", norm(todo)))

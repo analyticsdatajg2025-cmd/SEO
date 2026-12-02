@@ -44,7 +44,10 @@ REGLAS OBLIGATORIAS
    debe estar LITERALMENTE en brief.json. Si el guion pide un dato que no está, escribe
    <span class="pend">PENDIENTE: qué falta</span> y agrégalo a "pendientes". No uses tu conocimiento externo de los productos.
 2. Si una ficha se contradice (p. ej., dos duraciones de batería distintas), no elijas: márcalo PENDIENTE.
-3. No pongas precios ni descuentos (cambian con las campañas). No prometas stock.
+3. Precios: solo si brief.json trae "permite_precios": true (blogs de la intención «precios»). Entonces usa ÚNICAMENTE el
+   campo precio_publicado de cada producto, siempre como «S/ X (precio publicado en skullcandy.com.pe el <fecha_precios>)»,
+   en una tabla, y aclara que puede cambiar por campañas. Nunca descuentos ni precios tachados. Si no hay "permite_precios",
+   no pongas precios ni descuentos. No prometas stock.
 4. Enlaces: solo a URLs de skullcandy.com.pe que estén en brief.json. Enlaza cada producto que nombres a su ficha.
 5. Estructura: primer párrafo responde directo en 25-70 palabras e incluye la búsqueda objetivo; cada sección del guion es un <h2>
    formulado como pregunta; usa <h3>, listas y una <table> si comparas modelos; cierre corto que lleve a la categoría o ficha.

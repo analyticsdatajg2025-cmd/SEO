@@ -522,6 +522,8 @@ Descartados por ya estar cubiertos: marca general, lentes, Method 360, Crusher. 
 
 **Por qué así:** ChatGPT escribe y genera las imágenes en el mismo paso, así que texto e imagen cuentan lo mismo. Claude no escribe: verifica, porque el riesgo principal es que el texto diga algo que la ficha no dice.
 
+**Crear blogs sin escribir palabras clave (2-dic-2026, pedido de Elias):** el cuadro «Crear un blog desde una búsqueda» fallaba si la búsqueda no calzaba letra por letra, y dejaba el blog en el flujo viejo. Ahora la pestaña Tareas muestra **«Blogs que proponen los datos»**. El agente agrupa las búsquedas por tema y por intención (precios, comparativas, dónde comprar, guías de uso, regalos, origen de la marca), calcula el puntaje y elige la búsqueda objetivo y las relacionadas. Un botón **Encargar a ChatGPT** deja el blog en cola y despierta al agente (tarea semanal con «ENCARGO DEL PANEL»). Si el aviso no llega, se prepara el lunes. Con los datos de noviembre, la única propuesta nueva es **precios** (1.287 impresiones en 9 búsquedas, puesto 4.9); el resto ya tiene blog.
+
 **Hallazgos al armar los briefs (para el ticket `tec-fichas`):**
 - Crusher ANC 2: la tabla dice «hasta 60 horas» y la descripción «hasta 50 horas».
 - Peso y medidas mal cargados (p. ej., Crusher ANC 2 «0.993 kg», «265 x 216 x 68 cm»). Los blogs no los citan.
