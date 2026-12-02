@@ -16,12 +16,15 @@ Instrucciones que sigue el agente cada lunes (tarea programada). Panel: https://
 - Para cada tema elegido, leer las fichas de los modelos involucrados en skullcandy.com.pe (descripción, características, disponibilidad, foto) y actualizar la colección `catalogo` con la fecha de lectura.
 - Comparar descripción vs características: toda contradicción va al ticket `tec-fichas` y como PENDIENTE en el texto.
 - Subir al panel (assets) las fotos de producto que se usen, para la vista previa.
+- Refrescar el **banco de imágenes** (`python3 herramientas/banco_imagenes.py --descargar <scratchpad>/refs`) y actualizar `banco_imagenes` si cambió algo (fichas nuevas, agotados, fotos). Estándar: `agente/ESTANDAR-IMAGENES.md`.
 
 ## 3. Fase 2 · Guion
 - Por cada blog: título (≤ 60, con la búsqueda), para quién, 4-6 secciones como preguntas reales (de las búsquedas relacionadas), qué dato usa cada sección, FAQ, hasta 2 imágenes de ambientación con prompt (sin logos, sin texto, sin marcas, sin productos ni personas reconocibles) y pendientes.
-- **Imágenes con Codex** (suscripción ChatGPT del dueño, no API): por cada imagen del guion correr
-  `python3 herramientas/codex_imagen.py "<escena>" <scratchpad>/imgs/<slug>-<n>`. Ver la imagen (Read) y descartarla si tiene logo, texto, letras o un producto reconocible.
-  Subir el `.webp` al panel (`Artifact` con `asset: true`) y guardar en `fases.guion.imagenes_ia[n]`: `preview` (/_blob/…), `asset_id`, `generado_por`, `fecha`, `revision`.
+- **Imágenes con Codex** (suscripción ChatGPT del dueño, no API), según `agente/ESTANDAR-IMAGENES.md`:
+  - Con producto (lo normal): `python3 herramientas/codex_imagen.py "<escena>" <scratchpad>/imgs/<slug>-<n> --producto <slug-de-la-ficha>`. El producto debe estar enlazado en el blog y con stock.
+  - Ambientación (sin audífonos): el mismo comando sin `--producto`.
+  - Mirar la hoja `-comparacion.jpg` (Read) y aplicar el control del §4 del estándar. Si falla, regenerar hasta 2 veces; luego, foto oficial.
+  - Subir el `.webp` al panel (`Artifact` con `asset: true`) y guardar en `fases.guion.imagenes_ia[n]` los campos del §5 del estándar (tipo, producto, alt, archivo_sugerido, preview, asset_id, qa…).
   Si Codex no tiene sesión (`codex login status`), seguir sin imágenes y anotarlo en la bitácora: «Codex sin sesión; Elias debe hacer `codex login --device-auth`».
 - Si `autoaprobar_guion` es `true`: marcar el guion como aprobado por «agente (automático)» y seguir. Si es `false`: guardar con `fase: "guion"` y parar ese blog (el humano lo aprueba en el panel).
 

@@ -1,32 +1,60 @@
-"""Imágenes de ambientación para los blogs con Codex (suscripción de ChatGPT, no API).
+"""Imágenes IA para los blogs con Codex (suscripción de ChatGPT, no API), siguiendo agente/ESTANDAR-IMAGENES.md.
 
-El agente (Claude) arma el guion con su prompt de imagen; este script se lo pasa a
-Codex con la skill $imagegen y deja la imagen en PNG y en WebP liviano para web.
-Claude revisa después la imagen (sin logos, sin texto, sin marcas) antes de subirla al panel.
+Dos tipos:
+- CON PRODUCTO (--producto): Codex recibe la foto oficial del producto (banco de imágenes, ficha de
+  skullcandy.com.pe) como referencia y debe reproducirlo idéntico (forma, color, logo, estuche).
+  Además se arma una hoja de comparación (referencia | generada) para que el agente apruebe o rechace.
+- AMBIENTACIÓN (sin --producto): escena sin audífonos ni productos. Nunca audífonos genéricos.
 
 Requisitos (una vez por contenedor; el login vive en ~/.codex y se pierde si el contenedor se reinicia):
     npm i -g @openai/codex
     codex login --device-auth        # el dueño de la cuenta ChatGPT pone el código en el navegador
-    codex login status               # debe decir «Logged in using ChatGPT»
 
 Uso:
-    python3 herramientas/codex_imagen.py "escena en español o inglés" salida/nombre [--formato 16:9]
+    python3 herramientas/codex_imagen.py "escena" salida/nombre --producto dime-3-bone-orange-glow-s2dcw-r951
+    python3 herramientas/codex_imagen.py "escena" salida/nombre --producto slug1 slug2      # hasta 3 productos
+    python3 herramientas/codex_imagen.py "escena sin productos" salida/nombre               # ambientación
 
-Salida: salida/nombre.png, salida/nombre.webp y un JSON en stdout con rutas, tamaño y el prompt usado.
+--producto acepta el slug de la ficha (como en la colección banco_imagenes) o su URL. La foto se baja al momento.
+Salida: nombre.png, nombre.webp, nombre-comparacion.jpg (si hay producto) y un JSON en stdout.
 """
-import sys, os, json, subprocess, argparse, shutil
+import sys, os, json, subprocess, argparse, shutil, urllib.request
 
-REGLAS = ("Reglas estrictas: fotografía editorial realista, sin logotipos, sin texto, sin letras, sin marcas de agua, "
-          "sin marcas, sin productos de marca reconocibles, sin personas reconocibles. Si aparecen audífonos, que sean genéricos.")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from banco_imagenes import ficha, leer, SITIO  # noqa: E402
+
+REGLAS = ("Reglas estrictas: fotografía editorial realista, luz natural coherente con la escena. Sin texto, sin letras, "
+          "sin números, sin marcas de agua, sin precios, sin logotipos inventados, sin otras marcas, sin personas reconocibles "
+          "(manos sin rostro se permiten).")
+FIDELIDAD = ("Las imágenes adjuntas son las fotos OFICIALES de los productos: {nombres}. Cada producto debe verse IDÉNTICO a su "
+             "foto: misma forma, mismas proporciones, mismo color exacto, mismos detalles (botones, luces, correas, estuche) y el "
+             "mismo logo de calavera Skullcandy en el mismo lugar y tamaño. No cambies el color, no inventes otro modelo, no "
+             "agregues ni quites piezas, no agregues texto sobre el producto. El producto es el protagonista, bien iluminado y nítido.")
+AMBIENTACION = "La escena NO debe tener audífonos, parlantes ni ningún producto electrónico: es solo ambientación."
+
+
+def comparar(refs, generada, destino):
+    from PIL import Image
+    H = 520
+    ims = [Image.open(r).convert("RGB") for r in refs] + [Image.open(generada).convert("RGB")]
+    ims = [im.resize((int(im.width * H / im.height), H)) for im in ims]
+    hoja = Image.new("RGB", (sum(im.width for im in ims) + 20 * (len(ims) - 1), H), "white")
+    x = 0
+    for im in ims:
+        hoja.paste(im, (x, 0)); x += im.width + 20
+    hoja.save(destino, quality=85)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("escena")
-    ap.add_argument("salida", help="ruta sin extensión, p. ej. imgs/navidad-inalambricos")
+    ap.add_argument("salida", help="ruta sin extensión, p. ej. imgs/navidad-dime-3")
+    ap.add_argument("--producto", nargs="*", default=[], help="slug(s) o URL(s) de ficha; máximo 3")
     ap.add_argument("--formato", default="16:9")
     ap.add_argument("--timeout", type=int, default=580)
     a = ap.parse_args()
+    if len(a.producto) > 3:
+        raise SystemExit("Máximo 3 productos por imagen (estándar).")
     if not shutil.which("codex"):
         raise SystemExit("Falta Codex CLI: npm i -g @openai/codex && codex login --device-auth")
     st = subprocess.run(["codex", "login", "status"], capture_output=True, text=True)
@@ -34,15 +62,36 @@ def main():
         raise SystemExit("Codex no tiene sesión de ChatGPT: correr codex login --device-auth")
     carpeta, nombre = os.path.split(os.path.abspath(a.salida))
     os.makedirs(carpeta, exist_ok=True)
+    productos, refs = [], []
+    for p in a.producto:
+        url = p if p.startswith("http") else f"{SITIO}/{p}.html"
+        f = ficha(url)
+        if not f:
+            raise SystemExit(f"No es una ficha de producto: {url}")
+        if f.get("pack"):
+            raise SystemExit(f"{f['nombre']} es un pack: pedir cada producto por separado.")
+        ruta = os.path.join(carpeta, f"ref-{f['slug']}.jpg")
+        open(ruta, "wb").write(leer(f["referencia"], binario=True))
+        refs.append(ruta)
+        productos.append({k: f[k] for k in ("slug", "nombre", "sku", "url", "referencia", "disponibilidad")})
     png = nombre + ".png"
-    prompt = (f"$imagegen Genera UNA imagen horizontal ({a.formato}) para el encabezado de un blog. Escena: {a.escena}. "
-              f"{REGLAS} Guarda el archivo final como ./{png} en este directorio. No hagas nada más.")
-    r = subprocess.run(["codex", "exec", "--skip-git-repo-check", "--sandbox", "workspace-write", "-C", carpeta, prompt],
-                       capture_output=True, text=True, timeout=a.timeout)
+    if productos:
+        nombres = "; ".join(f"{os.path.basename(r)} = {p['nombre']} (SKU {p['sku']})" for r, p in zip(refs, productos))
+        reglas = FIDELIDAD.format(nombres=nombres) + " " + REGLAS
+    else:
+        reglas = AMBIENTACION + " " + REGLAS
+    prompt = (f"$imagegen Genera UNA imagen horizontal ({a.formato}) para el encabezado de un blog de Skullcandy Perú. "
+              f"Escena: {a.escena}. {reglas} Guarda el archivo final como ./{png} en este directorio. No hagas nada más.")
+    cmd = ["codex", "exec", "--skip-git-repo-check", "--sandbox", "workspace-write", "-C", carpeta, prompt]
+    for r in refs:  # -i va al final: si va antes, se come el prompt como si fuera otra imagen
+        cmd += ["-i", r]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=a.timeout, stdin=subprocess.DEVNULL)
     ruta_png = os.path.join(carpeta, png)
     if r.returncode != 0 or not os.path.exists(ruta_png):
         raise SystemExit(f"Codex no dejó la imagen (código {r.returncode}):\n{(r.stderr or r.stdout)[-1500:]}")
-    salida = {"png": ruta_png, "prompt": prompt, "generado_por": "Codex (suscripción ChatGPT) · $imagegen"}
+    salida = {"png": ruta_png, "tipo": "producto" if productos else "ambientacion", "productos": productos,
+              "prompt": prompt, "generado_por": "Codex (suscripción ChatGPT) · $imagegen",
+              "pendiente": "El agente debe mirar la hoja de comparación y aprobar o rechazar (agente/ESTANDAR-IMAGENES.md §4)."}
     try:
         from PIL import Image
         im = Image.open(ruta_png)
@@ -50,8 +99,11 @@ def main():
         ruta_webp = os.path.join(carpeta, nombre + ".webp")
         im.convert("RGB").save(ruta_webp, "WEBP", quality=82)
         salida["webp"] = ruta_webp
+        if refs:
+            salida["comparacion"] = os.path.join(carpeta, nombre + "-comparacion.jpg")
+            comparar(refs, ruta_png, salida["comparacion"])
     except ImportError:
-        salida["aviso"] = "Sin Pillow: no se generó WebP"
+        salida["aviso"] = "Sin Pillow: no se generó WebP ni hoja de comparación"
     print(json.dumps(salida, ensure_ascii=False, indent=1))
 
 

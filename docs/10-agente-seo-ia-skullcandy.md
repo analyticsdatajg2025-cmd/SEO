@@ -501,4 +501,9 @@ Descartados por ya estar cubiertos: marca general, lentes, Method 360, Crusher. 
 
 **Primera prueba (2-dic-2026):** blog «audífonos inalámbricos para regalar en Navidad». Codex hizo una caja de regalo con audífonos genéricos y luces navideñas, de 1664×936 px, sin logos ni texto. Usó unos 21 mil tokens de la suscripción. Ya está en el panel, en el blog `blog-inalambricos`.
 
+**Estándar con productos reales (2-dic-2026, pedido de Elias):** la primera imagen tenía audífonos genéricos y no servía para Skullcandy. Ahora toda imagen con producto usa la **foto oficial** de la ficha como referencia (Codex `-i`), y el agente compara foto oficial contra imagen generada antes de aprobar. Hay un **banco de imágenes** de las 46 fichas de skullcandy.com.pe (colección `banco_imagenes`, pestaña Datos), que se refresca en cada ciclo (`herramientas/banco_imagenes.py`). Reglas completas en `agente/ESTANDAR-IMAGENES.md`.
+- Prueba: se compararon dos métodos con el Dime 3 Bone. (A) Codex con la foto oficial como referencia: producto fiel y escena natural. (B) Fondo IA + foto oficial recortada encima: producto exacto, pero se ve pegado. Queda **A como estándar** y B como respaldo.
+- Imágenes aprobadas para el blog de inalámbricos: Dime 3 Bone en caja de regalo (encabezado) y Rail ANC en escritorio con café. La primera imagen genérica se descartó.
+- Corrección: el catálogo del panel tenía la foto del Dime 3 Bone en la ficha del Dime 3 Black; fue un error del agente al leer la ficha, no de la web. Corregido.
+
 **Límites:** el cupo de la suscripción ChatGPT tiene topes por ventana de tiempo (`SIN DATO` del tope exacto del plan de Elias); con 2-5 blogs por semana y hasta 2 imágenes cada uno no debería acercarse. Si Codex genera texto, ese texto pasa por la misma verificación que el de Claude.

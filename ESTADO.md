@@ -37,6 +37,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 - 2026-12-01 (4): **agente automático**: elige solo qué atacar (`herramientas/agente_ciclo.py`), pasa por las fases y deja bitácora; tarea programada cada lunes 7:43 Lima (`agente/CICLO.md`). Primer ciclo: blogs de inalámbricos y ANC, ajustes de Smokin Buds, Dime y Hesh; catálogo con 20 fichas (`docs/10 §18`).
 
 - 2026-12-02: **Codex como practicante de imágenes** con la suscripción ChatGPT de Elias (no API): Codex CLI + plugin `openai/codex-plugin-cc`, ayudante `herramientas/codex_imagen.py`, paso en `agente/CICLO.md`. Primera imagen (Navidad, sin logos) en el blog de inalámbricos del panel (`docs/10 §19`). Se descartó `gpt_blog.py` (API).
+- 2026-12-02 (2): **estándar de imágenes con productos reales** (`agente/ESTANDAR-IMAGENES.md`): banco de fotos oficiales de las 46 fichas (`herramientas/banco_imagenes.py`, colección `banco_imagenes`, pestaña Datos); Codex usa la foto oficial como referencia y el agente compara antes de aprobar; el panel muestra cada imagen junto a su foto oficial. Blog de inalámbricos con 2 imágenes fieles (Dime 3 Bone, Rail ANC); se descartó la genérica.
 
 ## Pendiente (orden)
 00. **Codex**: la sesión de ChatGPT vive en el contenedor; si se reinicia, Elias repite `codex login --device-auth` (el ciclo del lunes lo avisa en la bitácora).

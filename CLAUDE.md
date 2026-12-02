@@ -36,7 +36,9 @@ Equipo SEO: **Josh Kevin Seminario** (SEO Senior: estrategia multimarca, auditor
 | `herramientas/auditar_sitio.py` | Auditoría SEO pública de un sitio Magento desde su sitemap (solo lectura). `python3 herramientas/auditar_sitio.py https://skullcandy.com.pe` |
 | `herramientas/apps-script-skullcandy/` | Apps Script que baja Search Console y GA4 de Skullcandy a una Sheet y a un JSON en Drive (solo lectura). Se pega a mano en el editor; IDs solo en Propiedades del script. |
 | `agente/CICLO.md` | Manual del ciclo semanal automático del agente (tarea programada los lunes 7:43 Lima). |
-| `herramientas/codex_imagen.py` | Imágenes de ambientación para blogs con Codex (`$imagegen`) usando la suscripción ChatGPT de Elias. Requiere `codex login --device-auth` en el contenedor (`docs/10 §19`). |
+| `herramientas/codex_imagen.py` | Imágenes IA para blogs con Codex (`$imagegen`) usando la suscripción ChatGPT de Elias; con `--producto` usa la foto oficial como referencia y arma hoja de comparación. Requiere `codex login --device-auth` en el contenedor (`docs/10 §19`). |
+| `herramientas/banco_imagenes.py` | Banco de fotos oficiales de las fichas de skullcandy.com.pe (desde el sitemap; solo lectura). Índice al panel (`banco_imagenes`); fotos fuera del repo. |
+| `agente/ESTANDAR-IMAGENES.md` | Estándar de imágenes IA: producto real e idéntico a su foto oficial, control antes de aprobar, formato, alt y escenas por temporada. |
 | `herramientas/agente_ciclo.py` | Fase 1 del agente: elige qué atacar con reglas fijas desde Search Console y las tareas existentes. |
 | `grafo/ecosistema-seo.html` | Grafo visual del ecosistema: negocios, activos, datos, sistemas, acciones. Abrir en el navegador. |
 
