@@ -7,6 +7,7 @@ Instrucciones que sigue el agente cada lunes (tarea programada). Panel: https://
 - Si la ejecución trae «ENCARGO DEL PANEL»: **no** correr el ciclo semanal; solo preparar los borradores en cola (§3 a §4b, usando su `busqueda_objetivo`, `busquedas_relacionadas`, `tema`/`intencion` y `fases.datos`) y guardarlos **sobre el mismo documento** con `fase: "revision"`, `estado: "en_revision"`. Luego ESTADO.md y commit.
 - En el ciclo de los lunes, la cola va primero; después el selector elige los nuevos (`blogs_por_ciclo`).
 - Blogs de la intención «precios»: el brief lleva `"permite_precios": true` y `"fecha_precios"`, y cada producto su `precio_publicado` (del banco). Solo esos precios, con fecha; nunca descuentos. `verificar_blog.py` compara cada monto.
+- El aviso desde el panel puede no llegar (2-dic-2026: el disparo quedó registrado pero no despertó la sesión). Al tomar un encargo, escribir `progreso` {paso, texto, en} en el documento para que el panel muestre el avance; el panel avisa si pasan 30 min sin avance.
 - Si Codex no tiene sesión: el encargo queda en cola con `nota_agente: "Codex sin sesión: Elias debe hacer codex login --device-auth"`.
 
 ## 0. Antes de empezar

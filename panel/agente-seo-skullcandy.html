@@ -836,10 +836,13 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
     toast(aviso === "enviado" ? "Encargado: el agente ya lo está preparando" : "Encargado: el agente lo prepara en su próximo ciclo");
   }
   function renderCola(v, i) {
-    const a = i.aviso_agente || {};
-    const avisoTxt = a.estado === "enviado" ? `Se avisó al agente ${fmtFecha(a.en)}. Si está activo, el blog estará listo en unos 15 minutos.`
-      : `No se pudo avisar al agente desde aquí${a.estado ? ` (${esc(a.estado)})` : ""}: lo prepara en su próximo ciclo (lunes 7:43) o cuando se lo pidas en el chat («procesa la cola de blogs»).`;
-    v.innerHTML = `<button class="back" id="back">← Volver a la lista</button>${stepper(2)}
+    const a = i.aviso_agente || {}, pr = i.progreso;
+    const min = a.en ? (Date.now() - new Date(a.en).getTime()) / 60000 : 0;
+    const avisoTxt = pr ? `<b>Avance:</b> ${esc(pr.texto || "")} <span class="muted">(${fmtFecha(pr.en)})</span>`
+      : a.estado === "enviado" && min < 30 ? `Se avisó al agente ${fmtFecha(a.en)}. Si lo toma, en unos 15 minutos verás aquí el avance.`
+      : a.estado === "enviado" ? `Se avisó al agente ${fmtFecha(a.en)} y todavía no lo toma: el aviso puede no haber llegado. Escríbele en el chat «procesa la cola de blogs» o espera al ciclo del lunes 7:43.`
+      : `No se pudo avisar al agente desde aquí${a.estado ? ` (${esc(a.estado)})` : ""}${a.nota ? ": " + esc(a.nota) : ""}. Lo prepara en su próximo ciclo (lunes 7:43) o cuando se lo pidas en el chat («procesa la cola de blogs»).`;
+    v.innerHTML = `<button class="back" id="back">← Volver a la lista</button>${stepper(i.progreso?.paso || 2)}
       <div class="card stack"><span class="lbl">En preparación</span><h2 style="margin:0">${esc(i.titulo || i.busqueda_objetivo)}</h2>
         <p style="margin:0">${esc(i.por_que || "")}</p>
         <div class="datos"><div><span class="lbl">Búsqueda objetivo</span><b>${esc(i.busqueda_objetivo || "")}</b></div><div><span class="lbl">Impresiones</span><b>${fmtN(i.datos?.impresiones) ?? "—"}</b></div><div><span class="lbl">Puesto</span><b>${fmtN(i.datos?.posicion) ?? "—"}</b></div></div>
