@@ -840,9 +840,10 @@ BORRADOR: ${JSON.stringify({ titulo: r.titulo, meta: r.meta, h1: r.h1, cuerpo_ht
       ${L.map((m, k) => `<div class="iaimg"><b>${esc(m.descripcion || "")}</b><pre class="urls">${esc(m.prompt || "")}</pre>
         <div class="actions"><button class="btn" type="button" data-copy="${k}">Copiar prompt</button><label class="btn" for="up-${k}">Subir imagen generada</label><input type="file" id="up-${k}" data-up="${k}" accept="image/*" hidden></div>
         ${m.preview ? `<img src="${esc(m.preview)}" alt="${esc(m.descripcion || "")}" style="max-width:100%;max-height:220px;border-radius:6px">` : ""}
+        ${m.generado_por ? `<p class="sources" style="margin:0">Generada por ${esc(m.generado_por)}${m.fecha ? " · " + esc(m.fecha) : ""}${m.revision ? " · " + esc(m.revision) : ""}</p>` : ""}
         <div class="field"><label class="lbl" for="mg-${k}">Dirección de la imagen en Magento (cuando la subas a la biblioteca de medios)</label><input type="url" id="mg-${k}" data-mg="${k}" value="${esc(m.src || "")}" placeholder="https://skullcandy.com.pe/media/..."></div>
         <button class="btn" type="button" data-ins="${k}" ${m.src ? "" : "disabled"}>Insertar en el blog</button></div>`).join("")}
-      <p class="sources" style="margin:0">Hoy la imagen se genera fuera (el generador que elija Marketing) con este prompt. En Cloudflare se genera sola en este paso (ver docs/11).</p></div>`;
+      <p class="sources" style="margin:0">El agente genera estas imágenes con Codex (suscripción de ChatGPT) en el ciclo semanal y las revisa: sin logos, sin texto, sin marcas. Para publicarla, súbela a la biblioteca de medios de Magento y pega aquí su dirección. Si falta alguna, copia el prompt y genérala en ChatGPT.</p></div>`;
   }
 
   function chatBubble(m, k) {

@@ -489,3 +489,16 @@ Descartados por ya estar cubiertos: marca general, lentes, Method 360, Crusher. 
 
 **Dependencia**: los datos de Search Console y GA4 siguen entrando cuando alguien sube el Excel. Para que el ciclo sea 100% automático: conectar Google Drive en claude.ai (el agente lee el JSON del Apps Script) o pasar a Cloudflare (`docs/11`).
 
+
+## 19. Codex como «practicante» para imágenes (2-dic-2026)
+**Decisión de Elias:** las imágenes IA de los blogs las hace ChatGPT/Codex consumiendo **su suscripción de ChatGPT**, no créditos de API. Nada de Cloudflare por ahora; todo queda en el panel (artifact).
+
+**Cómo está armado**
+- En el entorno del agente están instalados **Codex CLI** (`npm i -g @openai/codex`) y el plugin oficial **`openai/codex-plugin-cc`** para Claude Code (agente `codex:codex-rescue`, skills `codex:*`). Codex trae la skill `$imagegen`.
+- Sesión: `codex login --device-auth` con la cuenta ChatGPT de Elias (él pone el código en el navegador). La sesión vive en `~/.codex` del contenedor: **si el contenedor se reinicia, hay que volver a entrar**. El agente lo revisa al empezar cada ciclo y, si no hay sesión, sigue sin imágenes y lo anota en la bitácora.
+- Reparto: **Claude** decide qué atacar, arma el guion, redacta y verifica cero invención. **Codex** genera la imagen de ambientación desde el prompt del guion (`herramientas/codex_imagen.py`). Claude mira la imagen y la descarta si tiene logo, texto, letras o un producto reconocible; si pasa, la sube al panel (asset, WebP liviano) y la deja en `fases.guion.imagenes_ia` con quién la generó y la revisión.
+- A Magento llega cuando un humano la sube a la biblioteca de medios y pega su dirección en el panel (botón «Insertar en el blog»). Sin acceso a Magento, el agente no publica.
+
+**Primera prueba (2-dic-2026):** blog «audífonos inalámbricos para regalar en Navidad». Codex hizo una caja de regalo con audífonos genéricos y luces navideñas, de 1664×936 px, sin logos ni texto. Usó unos 21 mil tokens de la suscripción. Ya está en el panel, en el blog `blog-inalambricos`.
+
+**Límites:** el cupo de la suscripción ChatGPT tiene topes por ventana de tiempo (`SIN DATO` del tope exacto del plan de Elias); con 2-5 blogs por semana y hasta 2 imágenes cada uno no debería acercarse. Si Codex genera texto, ese texto pasa por la misma verificación que el de Claude.

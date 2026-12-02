@@ -36,7 +36,10 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 
 - 2026-12-01 (4): **agente automático**: elige solo qué atacar (`herramientas/agente_ciclo.py`), pasa por las fases y deja bitácora; tarea programada cada lunes 7:43 Lima (`agente/CICLO.md`). Primer ciclo: blogs de inalámbricos y ANC, ajustes de Smokin Buds, Dime y Hesh; catálogo con 20 fichas (`docs/10 §18`).
 
+- 2026-12-02: **Codex como practicante de imágenes** con la suscripción ChatGPT de Elias (no API): Codex CLI + plugin `openai/codex-plugin-cc`, ayudante `herramientas/codex_imagen.py`, paso en `agente/CICLO.md`. Primera imagen (Navidad, sin logos) en el blog de inalámbricos del panel (`docs/10 §19`). Se descartó `gpt_blog.py` (API).
+
 ## Pendiente (orden)
+00. **Codex**: la sesión de ChatGPT vive en el contenedor; si se reinicia, Elias repite `codex login --device-auth` (el ciclo del lunes lo avisa en la bitácora).
 0. **Datos del agente**: Elias instala el Apps Script (`herramientas/apps-script-skullcandy/README.md`) con la cuenta de LC/EFE, corre la carga inicial y sube el Excel o el JSON a la pestaña Datos del panel (o lo adjunta en el chat). Conectar Google Drive es opcional para automatizar.
 0b. **Piloto agente Skullcandy** (`docs/10 §7-8`): Elias sube los exportes de GSC y GA4 (paso a paso en `docs/10 §8b`); armar el panel y la tarea programada semanal (`docs/10 §6`); Kevin valida ritmo; ticket TI S1-S4/S8; lote 1 de títulos y metas. Preguntas AG1-AG6 en `docs/06 §D`.
 1. **Elias**: responder las preguntas de `docs/06`, dar los accesos A1-A8 y pedir a Efectibank los datos EF1-EF9 (`docs/08 §5`). Sin GSC y Ads por término no se confirma ni se mide nada.

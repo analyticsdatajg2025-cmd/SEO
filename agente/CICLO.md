@@ -19,6 +19,10 @@ Instrucciones que sigue el agente cada lunes (tarea programada). Panel: https://
 
 ## 3. Fase 2 · Guion
 - Por cada blog: título (≤ 60, con la búsqueda), para quién, 4-6 secciones como preguntas reales (de las búsquedas relacionadas), qué dato usa cada sección, FAQ, hasta 2 imágenes de ambientación con prompt (sin logos, sin texto, sin marcas, sin productos ni personas reconocibles) y pendientes.
+- **Imágenes con Codex** (suscripción ChatGPT del dueño, no API): por cada imagen del guion correr
+  `python3 herramientas/codex_imagen.py "<escena>" <scratchpad>/imgs/<slug>-<n>`. Ver la imagen (Read) y descartarla si tiene logo, texto, letras o un producto reconocible.
+  Subir el `.webp` al panel (`Artifact` con `asset: true`) y guardar en `fases.guion.imagenes_ia[n]`: `preview` (/_blob/…), `asset_id`, `generado_por`, `fecha`, `revision`.
+  Si Codex no tiene sesión (`codex login status`), seguir sin imágenes y anotarlo en la bitácora: «Codex sin sesión; Elias debe hacer `codex login --device-auth`».
 - Si `autoaprobar_guion` es `true`: marcar el guion como aprobado por «agente (automático)» y seguir. Si es `false`: guardar con `fase: "guion"` y parar ese blog (el humano lo aprueba en el panel).
 
 ## 4. Fase 3 · Redacción y afinación SEO
@@ -37,6 +41,7 @@ Instrucciones que sigue el agente cada lunes (tarea programada). Panel: https://
 - Avisar en una línea qué se creó.
 
 ## Límites
-- No publicar nada en Magento (no hay acceso); solo dejar listo en el panel.
+- No publicar nada en Magento (no hay acceso); solo dejar listo en el panel. La imagen IA va a Magento cuando un humano la sube a la biblioteca de medios y pega su dirección en el panel.
+- Codex solo genera imágenes (y, si se pide, borradores de texto). El texto final lo verifica Claude contra catálogo y Search Console: cero invención.
 - No tocar tareas que un humano ya aprobó, rechazó o editó, salvo para agregar pendientes.
 - Ritmo: `blogs_por_ciclo` (hoy 2, arranque gradual) y `ajustes_por_ciclo` (hoy 3). Antes de un Cyber con fecha en `config.fechas`, subir a 4-5 blogs (docs/10 §5).

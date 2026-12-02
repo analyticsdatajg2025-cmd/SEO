@@ -36,6 +36,7 @@ Equipo SEO: **Josh Kevin Seminario** (SEO Senior: estrategia multimarca, auditor
 | `herramientas/auditar_sitio.py` | Auditoría SEO pública de un sitio Magento desde su sitemap (solo lectura). `python3 herramientas/auditar_sitio.py https://skullcandy.com.pe` |
 | `herramientas/apps-script-skullcandy/` | Apps Script que baja Search Console y GA4 de Skullcandy a una Sheet y a un JSON en Drive (solo lectura). Se pega a mano en el editor; IDs solo en Propiedades del script. |
 | `agente/CICLO.md` | Manual del ciclo semanal automático del agente (tarea programada los lunes 7:43 Lima). |
+| `herramientas/codex_imagen.py` | Imágenes de ambientación para blogs con Codex (`$imagegen`) usando la suscripción ChatGPT de Elias. Requiere `codex login --device-auth` en el contenedor (`docs/10 §19`). |
 | `herramientas/agente_ciclo.py` | Fase 1 del agente: elige qué atacar con reglas fijas desde Search Console y las tareas existentes. |
 | `grafo/ecosistema-seo.html` | Grafo visual del ecosistema: negocios, activos, datos, sistemas, acciones. Abrir en el navegador. |
 
