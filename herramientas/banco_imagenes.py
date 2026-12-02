@@ -33,6 +33,10 @@ def texto(t):
     return re.sub(r"\s+", " ", html.unescape(t)).replace("\\", "\"").strip()
 
 
+def limpio(t):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+
+
 def ficha(url):
     h = leer(url)
     fulls = [u.replace("\\/", "/").split("?")[0] for u in re.findall(r'"full":"([^"]+)"', h)]
@@ -51,7 +55,17 @@ def ficha(url):
     sku = re.search(r'"sku":"([^"]*)"', h)
     precio = re.search(r'product:price:amount" content="([^"]*)"', h)
     disp = re.search(r'"availability":"[^"]*?(InStock|OutOfStock)"', h)
+    specs = []
+    t = re.search(r'id="product-attribute-specs-table".*?</table>', h, re.S)
+    if t:
+        for th, td in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>', t.group(0), re.S):
+            specs.append(f"{limpio(th)}: {limpio(td)}")
+    desc = ""
+    dm = re.search(r'product attribute description[^>]*>(.*?)(?:<div class="product info detailed|id="additional-attributes-wrapper"|</section>)', h, re.S)
+    if dm:
+        desc = limpio(re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", dm.group(1), flags=re.S))[:2500]
     return {"slug": url.rstrip("/").split("/")[-1].removesuffix(".html"), "url": url,
+            "atributos": specs, "descripcion": desc,
             "nombre": texto(nombre.group(1)) if nombre else None,
             "pack": bool(re.search(r"_b$|\+", url.rstrip("/").split("/")[-1].removesuffix(".html") + (nombre.group(1) if nombre else ""), re.I)),
             "sku": sku.group(1) if sku else None, "precio_publicado": precio.group(1) if precio else None,

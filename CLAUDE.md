@@ -39,6 +39,9 @@ Equipo SEO: **Josh Kevin Seminario** (SEO Senior: estrategia multimarca, auditor
 | `herramientas/codex_imagen.py` | Imágenes IA para blogs con Codex (`$imagegen`) usando la suscripción ChatGPT de Elias; con `--producto` usa la foto oficial como referencia y arma hoja de comparación. Requiere `codex login --device-auth` en el contenedor (`docs/10 §19`). |
 | `herramientas/banco_imagenes.py` | Banco de fotos oficiales de las fichas de skullcandy.com.pe (desde el sitemap; solo lectura). Índice al panel (`banco_imagenes`); fotos fuera del repo. |
 | `agente/ESTANDAR-IMAGENES.md` | Estándar de imágenes IA: producto real e idéntico a su foto oficial, control antes de aprobar, formato, alt y escenas por temporada. |
+| `herramientas/codex_blog.py` | Fase 3 de blogs: Codex (suscripción ChatGPT) escribe el texto desde el brief y genera las imágenes coherentes con el texto, con la foto oficial de cada producto (`docs/10 §20`). |
+| `herramientas/verificar_blog.py` | Fase 4: verificación SEO y de cero invención de un blog generado (cifras contra fichas, enlaces, título, meta, alt, FAQ). |
+| `herramientas/blog_a_panel.py` | Arma el documento del panel con un blog verificado (imágenes, fuentes, cómo se hizo). |
 | `herramientas/agente_ciclo.py` | Fase 1 del agente: elige qué atacar con reglas fijas desde Search Console y las tareas existentes. |
 | `grafo/ecosistema-seo.html` | Grafo visual del ecosistema: negocios, activos, datos, sistemas, acciones. Abrir en el navegador. |
 

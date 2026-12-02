@@ -559,6 +559,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
           <div class="field"><label class="lbl" for="e-resp">Responsable</label><select id="e-resp">${RESPONSABLES.map((r) => `<option ${r === (i.responsable || "Por asignar") ? "selected" : ""}>${esc(r)}</option>`).join("")}</select></div>
         </div>
         <div class="card stack"><span class="lbl">Chequeo automático</span><ul class="checks" id="checks"></ul></div>
+        ${comoSeHizo(i)}
         ${(i.pendientes || []).length ? `<div class="card stack"><span class="lbl">Datos pendientes</span><ul class="src">${i.pendientes.map((p) => `<li><span class="pend">PENDIENTE</span> ${esc(p)}</li>`).join("")}</ul></div>` : ""}
         <div class="card stack"><span class="lbl">Fuentes de cada dato</span>${(i.fuentes || []).length ? `<ul class="src">${i.fuentes.map((f) => `<li><b>${esc(f.dato || "")}</b><br>${esc(f.fuente || "")}${f.url && /^https:\/\//.test(f.url) ? ` · <a href="${esc(f.url)}" target="_blank" rel="noopener">ver</a>` : ""}</li>`).join("")}</ul>` : `<p class="muted" style="margin:0">Sin fuentes declaradas.</p>`}</div>
         <div class="card stack">
@@ -579,7 +580,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
         </div>
         ${(i.comentarios || []).length ? `<div class="card stack"><span class="lbl">Historial</span><div class="hist">${i.comentarios.map((c) => `<div><b>${esc(who(c.quien))}</b> · ${fmtFecha(c.cuando)}<br>${esc(c.texto)}</div>`).join("")}</div></div>` : ""}
       </div>`;
-    v.innerHTML = `<button class="back" id="back">← Volver a la lista</button>${i.fases ? stepper(4) : ""}<div class="editor">${tec ? leftTec : leftContent}${right}</div>`;
+    v.innerHTML = `<button class="back" id="back">← Volver a la lista</button>${i.fases ? stepper(i.estado === "publicado" ? 7 : 5) : ""}<div class="editor">${tec ? leftTec : leftContent}${right}</div>`;
     if (i.fases?.seo?.mejoras?.length) $("#checks")?.insertAdjacentHTML("afterend", `<div class="sources"><b>Afinación SEO hecha por la IA:</b> ${esc(i.fases.seo.mejoras.join(" · "))}</div>`);
     $("#back").addEventListener("click", () => { S.sel = null; render(); });
     $("#e-resp")?.addEventListener("change", (e) => save(i.id, { responsable: e.target.value }, "Responsable: " + e.target.value));
@@ -611,6 +612,13 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
       const f = inp.files[0]; if (!f) return; const assets = await window.claude?.use?.("assets").catch?.(() => null);
       if (!assets) { toast("Subir imágenes requiere permiso de edición del panel."); return; }
       try { const r = await assets.upload(f); await setIA(+inp.dataset.up, { preview: r.url, asset_id: r.id }); toast("Imagen subida al panel"); } catch (e) { toast("No se pudo subir: " + (e?.message || e?.code || "error")); }
+    }));
+    v.querySelectorAll("[data-dl]").forEach((b) => b.addEventListener("click", async () => {
+      const m = i.fases.guion.imagenes_ia[+b.dataset.dl];
+      const dl = await window.claude?.use?.("downloads").catch?.(() => null);
+      if (!dl) { toast("Descargar no está disponible en esta vista: abre el panel en claude.ai."); return; }
+      try { const blob = await (await fetch(m.preview)).blob(); await dl.save({ filename: m.archivo, data: blob }); toast("Imagen descargada"); }
+      catch (e) { if (e?.code !== "declined") toast("No se pudo descargar: " + (e?.message || e?.code || "error")); }
     }));
     v.querySelectorAll("[data-mg]").forEach((inp) => inp.addEventListener("change", () => { const u = inp.value.trim(); if (u && !/^https:\/\/(www\.)?skullcandy\.com\.pe\//i.test(u)) { toast("Debe ser una dirección de skullcandy.com.pe"); return; } setIA(+inp.dataset.mg, { src: u }); }));
     v.querySelectorAll("[data-ins]").forEach((b) => b.addEventListener("click", () => { const m = i.fases.guion.imagenes_ia[+b.dataset.ins]; if (!m.src) return;
@@ -699,7 +707,7 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
 2. Escribe para la búsqueda objetivo y su intención; nada de relleno. Español peruano, claro.
 3. Si el CATÁLOGO tiene datos que se contradicen, no elijas uno: márcalo PENDIENTE.
 4. Enlaces solo a URLs de skullcandy.com.pe que aparezcan en CATÁLOGO o DATOS.`;
-  const STEPS = ["Datos", "Guion", "Redacción y SEO", "Revisión humana"];
+  const STEPS = ["Datos", "Guion", "Texto e imágenes (ChatGPT)", "SEO y verificación (Claude)", "Revisión humana", "Publicado"];
   const stepper = (n) => `<ol class="steps">${STEPS.map((s, k) => `<li class="${k + 1 < n ? "done" : k + 1 === n ? "cur" : ""}"><b>${k + 1}</b> ${s}</li>`).join("")}</ol>`;
   const catalogoDe = (i) => (i.fases?.datos?.catalogo || []).map((id) => S.catalogo.find((c) => c.id === id)).filter(Boolean);
   const catalogoTxt = (cs) => cs.map((c) => `### ${c.nombre} (${c.url})\nFuente: ${c.fuente}${c.disponibilidad ? " · " + c.disponibilidad : ""}${c.nota ? "\nNota: " + c.nota : ""}\nAtributos: ${(c.atributos || []).join("; ") || "—"}\nDescripción: ${c.descripcion || "—"}${c.imagen ? `\nFoto disponible: ${c.imagen.src} (alt sugerido: ${c.imagen.alt})` : ""}`).join("\n\n") || "(sin productos del catálogo para esta búsqueda)";
@@ -762,8 +770,8 @@ table.met .na{color:var(--muted);font-family:var(--f-body);font-size:13px}
           <div class="actions"><button class="btn" id="g-gen">Regenerar guion</button><button class="btn" id="g-save">Guardar guion</button><button class="btn primary" id="g-ok">Aprobar guion y redactar</button></div>`}
           <p id="f-prog" class="sources" style="margin:0"></p>
         </div>
-        <div class="card stack ${n >= 3 ? "" : "faded"}"><span class="lbl">Fase 3 · Redacción y SEO</span><p class="muted" style="margin:0">La IA escribe el blog siguiendo el guion y después hace una pasada de afinación SEO: búsqueda en título, meta y primer párrafo; subtítulos como preguntas; relacionadas de forma natural; enlaces a fichas; preguntas frecuentes cortas.</p></div>
-        <div class="card stack faded"><span class="lbl">Fase 4 · Revisión humana</span><p class="muted" style="margin:0">Se abre el editor: lo lees, lo editas a mano o con el chat de la IA, insertas imágenes y lo apruebas.</p></div>
+        <div class="card stack ${n >= 3 ? "" : "faded"}"><span class="lbl">Fases 3 y 4 · Texto, imágenes y SEO</span><p class="muted" style="margin:0">En el ciclo automático, ChatGPT (Codex) escribe el texto y genera las imágenes con los productos reales, y Claude lo optimiza y verifica. Desde aquí, la IA del panel escribe el blog siguiendo el guion y después hace una pasada de afinación SEO: búsqueda en título, meta y primer párrafo; subtítulos como preguntas; relacionadas de forma natural; enlaces a fichas; preguntas frecuentes cortas.</p></div>
+        <div class="card stack faded"><span class="lbl">Fase 5 · Revisión humana</span><p class="muted" style="margin:0">Se abre el editor: lo lees, lo editas a mano o con el chat de la IA, insertas imágenes y lo apruebas.</p></div>
       </div>
       <div class="stack">
         ${i.objetivo ? `<div class="card obj"><span class="lbl">Objetivo</span><b>${esc(i.objetivo.estrategia || "")}${i.objetivo.territorio ? " · " + esc(i.objetivo.territorio) : ""}</b><span>${esc(i.objetivo.meta || "")}</span><span class="sources">Se mide con: ${esc(i.objetivo.indicador || "")}. Lectura 28 días después de subir.</span></div>` : ""}
@@ -836,11 +844,20 @@ BORRADOR: ${JSON.stringify({ titulo: r.titulo, meta: r.meta, h1: r.h1, cuerpo_ht
         await save(i.id, { fase: "revision", titulo: String(fin.titulo || ""), meta: String(fin.meta || ""), h1: String(fin.h1 || fin.titulo || ""), cuerpo_html: sanitize(String(fin.cuerpo_html || "")),
           faq: (Array.isArray(fin.faq) ? fin.faq : []).filter((f) => f && f.q).map((f) => ({ q: String(f.q), a: String(f.a || "") })),
           pendientes: [...new Set([...(i.pendientes || []), ...(guion.pendientes || []), ...((r.pendientes || []).map(String))])],
-          fases: { ...i.fases, guion: { ...guion, aprobado_por: S.me || null, aprobado_en: nowISO() }, seo: { mejoras, fecha: nowISO() } }, estado: "en_revision" }, "Fase 4: blog listo para tu revisión");
+          fases: { ...i.fases, guion: { ...guion, aprobado_por: S.me || null, aprobado_en: nowISO() }, seo: { mejoras, fecha: nowISO() } }, estado: "en_revision" }, "Blog listo para tu revisión");
       } catch (e) { await save(i.id, { fase: "guion" }); prog(errTxt(e)); ev.target.disabled = false; }
     });
   }
 
+  function comoSeHizo(i) {
+    const g = i.generado_por, v = i.fases?.seo?.verificacion, mej = i.fases?.seo?.mejoras || [];
+    if (!g && !v) return "";
+    return `<div class="card stack"><span class="lbl">Cómo se hizo</span>
+      <ul class="src">${g ? `<li><b>Texto e imágenes:</b> ${esc(g.texto || "")}${g.imagenes ? " · " + esc(g.imagenes) : ""}${g.fecha ? " · " + esc(g.fecha) : ""}</li>` : ""}
+      ${v ? `<li><b>SEO y verificación (Claude):</b> ${esc(String(v.fallas_iniciales ?? "—"))} fallas encontradas, ${esc(String(v.fallas ?? 0))} pendientes; ${esc(String(v.avisos ?? 0))} avisos</li>` : ""}
+      ${mej.length ? `<li><b>Qué corrigió Claude:</b><ul>${mej.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></li>` : ""}
+      ${v?.avisos_detalle?.length ? `<li><b>Para mirar:</b><ul>${v.avisos_detalle.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></li>` : ""}</ul></div>`;
+  }
   function iaImgsCard(i) {
     const L = i.fases?.guion?.imagenes_ia || []; if (!L.length) return "";
     return `<div class="card stack"><span class="lbl">Imágenes con IA · producto real del banco, sin textos ni otras marcas</span>
@@ -850,8 +867,9 @@ BORRADOR: ${JSON.stringify({ titulo: r.titulo, meta: r.meta, h1: r.h1, cuerpo_ht
         ${m.qa ? `<p class="sources" style="margin:0">Control: <b>${esc(m.qa.resultado || "")}</b> por ${esc(m.qa.por || "")} el ${esc(m.qa.fecha || "")}</p>` : ""}
         ${m.alt || m.archivo_sugerido ? `<p class="sources" style="margin:0">${m.alt ? "Texto alternativo: " + esc(m.alt) : ""}${m.archivo_sugerido ? ` · Nombre de archivo para Magento: <span class="mono">${esc(m.archivo_sugerido)}</span>` : ""}</p>` : ""}
         ${m.generado_por ? `<p class="sources" style="margin:0">Generada por ${esc(m.generado_por)}${m.fecha ? " · " + esc(m.fecha) : ""}${m.revision ? " · " + esc(m.revision) : ""}</p>` : ""}
+        ${m.archivo && m.preview ? `<p class="sources" style="margin:0">Para publicar: descarga la imagen y súbela en Magento a <b>Contenido → Biblioteca de medios → carpeta wysiwyg/blog</b> con el nombre <span class="mono">${esc(m.archivo)}</span>. El HTML ya la usa con esa dirección.</p><div class="actions"><button class="btn" type="button" data-dl="${k}">Descargar imagen</button></div>` : ""}
         <div class="field"><label class="lbl" for="mg-${k}">Dirección de la imagen en Magento (cuando la subas a la biblioteca de medios)</label><input type="url" id="mg-${k}" data-mg="${k}" value="${esc(m.src || "")}" placeholder="https://skullcandy.com.pe/media/..."></div>
-        <button class="btn" type="button" data-ins="${k}" ${m.src ? "" : "disabled"}>Insertar en el blog</button></div>`).join("")}
+        ${m.src && (i.cuerpo_html || "").includes(m.src) ? `<p class="sources" style="margin:0">✓ Ya está colocada en el texto.</p>` : `<button class="btn" type="button" data-ins="${k}" ${m.src ? "" : "disabled"}>Insertar en el blog</button>`}</div>`).join("")}
       <p class="sources" style="margin:0">El agente genera estas imágenes con Codex (suscripción de ChatGPT) en el ciclo semanal. Si sale un producto, Codex usa su foto oficial del banco y el agente compara ambas antes de aprobar: mismo modelo, color y logo. Nunca audífonos genéricos; sin textos ni otras marcas. Para publicarla, súbela a la biblioteca de medios de Magento y pega aquí su dirección. Si falta alguna, copia el prompt y genérala en ChatGPT.</p></div>`;
   }
 

@@ -45,25 +45,19 @@ def comparar(refs, generada, destino):
     hoja.save(destino, quality=85)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("escena")
-    ap.add_argument("salida", help="ruta sin extensión, p. ej. imgs/navidad-dime-3")
-    ap.add_argument("--producto", nargs="*", default=[], help="slug(s) o URL(s) de ficha; máximo 3")
-    ap.add_argument("--formato", default="16:9")
-    ap.add_argument("--timeout", type=int, default=580)
-    a = ap.parse_args()
-    if len(a.producto) > 3:
+def generar(escena, salida, productos_slugs=(), formato="16:9", timeout=580):
+    """Genera una imagen con Codex. productos_slugs: slugs o URLs de ficha (máx. 3). Devuelve un dict con rutas y datos."""
+    if len(productos_slugs) > 3:
         raise SystemExit("Máximo 3 productos por imagen (estándar).")
     if not shutil.which("codex"):
         raise SystemExit("Falta Codex CLI: npm i -g @openai/codex && codex login --device-auth")
     st = subprocess.run(["codex", "login", "status"], capture_output=True, text=True)
     if "ChatGPT" not in (st.stdout + st.stderr):
         raise SystemExit("Codex no tiene sesión de ChatGPT: correr codex login --device-auth")
-    carpeta, nombre = os.path.split(os.path.abspath(a.salida))
+    carpeta, nombre = os.path.split(os.path.abspath(salida))
     os.makedirs(carpeta, exist_ok=True)
     productos, refs = [], []
-    for p in a.producto:
+    for p in productos_slugs:
         url = p if p.startswith("http") else f"{SITIO}/{p}.html"
         f = ficha(url)
         if not f:
@@ -80,31 +74,42 @@ def main():
         reglas = FIDELIDAD.format(nombres=nombres) + " " + REGLAS
     else:
         reglas = AMBIENTACION + " " + REGLAS
-    prompt = (f"$imagegen Genera UNA imagen horizontal ({a.formato}) para el encabezado de un blog de Skullcandy Perú. "
-              f"Escena: {a.escena}. {reglas} Guarda el archivo final como ./{png} en este directorio. No hagas nada más.")
+    prompt = (f"$imagegen Genera UNA imagen horizontal ({formato}) para un blog de Skullcandy Perú. "
+              f"Escena: {escena}. {reglas} Guarda el archivo final como ./{png} en este directorio. No hagas nada más.")
     cmd = ["codex", "exec", "--skip-git-repo-check", "--sandbox", "workspace-write", "-C", carpeta, prompt]
     for r in refs:  # -i va al final: si va antes, se come el prompt como si fuera otra imagen
         cmd += ["-i", r]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=a.timeout, stdin=subprocess.DEVNULL)
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
     ruta_png = os.path.join(carpeta, png)
     if r.returncode != 0 or not os.path.exists(ruta_png):
         raise SystemExit(f"Codex no dejó la imagen (código {r.returncode}):\n{(r.stderr or r.stdout)[-1500:]}")
-    salida = {"png": ruta_png, "tipo": "producto" if productos else "ambientacion", "productos": productos,
-              "prompt": prompt, "generado_por": "Codex (suscripción ChatGPT) · $imagegen",
-              "pendiente": "El agente debe mirar la hoja de comparación y aprobar o rechazar (agente/ESTANDAR-IMAGENES.md §4)."}
+    salida_d = {"png": ruta_png, "tipo": "producto" if productos else "ambientacion", "productos": productos,
+                "prompt": prompt, "generado_por": "Codex (suscripción ChatGPT) · $imagegen",
+                "pendiente": "El agente debe mirar la hoja de comparación y aprobar o rechazar (agente/ESTANDAR-IMAGENES.md §4)."}
     try:
         from PIL import Image
         im = Image.open(ruta_png)
-        salida["tamano"] = list(im.size)
+        salida_d["tamano"] = list(im.size)
         ruta_webp = os.path.join(carpeta, nombre + ".webp")
         im.convert("RGB").save(ruta_webp, "WEBP", quality=82)
-        salida["webp"] = ruta_webp
+        salida_d["webp"] = ruta_webp
         if refs:
-            salida["comparacion"] = os.path.join(carpeta, nombre + "-comparacion.jpg")
-            comparar(refs, ruta_png, salida["comparacion"])
+            salida_d["comparacion"] = os.path.join(carpeta, nombre + "-comparacion.jpg")
+            comparar(refs, ruta_png, salida_d["comparacion"])
     except ImportError:
-        salida["aviso"] = "Sin Pillow: no se generó WebP ni hoja de comparación"
-    print(json.dumps(salida, ensure_ascii=False, indent=1))
+        salida_d["aviso"] = "Sin Pillow: no se generó WebP ni hoja de comparación"
+    return salida_d
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("escena")
+    ap.add_argument("salida", help="ruta sin extensión, p. ej. imgs/navidad-dime-3")
+    ap.add_argument("--producto", nargs="*", default=[], help="slug(s) o URL(s) de ficha; máximo 3")
+    ap.add_argument("--formato", default="16:9")
+    ap.add_argument("--timeout", type=int, default=580)
+    a = ap.parse_args()
+    print(json.dumps(generar(a.escena, a.salida, a.producto, a.formato, a.timeout), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

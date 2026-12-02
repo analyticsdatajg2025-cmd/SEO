@@ -507,3 +507,26 @@ Descartados por ya estar cubiertos: marca general, lentes, Method 360, Crusher. 
 - Corrección: el catálogo del panel tenía la foto del Dime 3 Bone en la ficha del Dime 3 Black; fue un error del agente al leer la ficha, no de la web. Corregido.
 
 **Límites:** el cupo de la suscripción ChatGPT tiene topes por ventana de tiempo (`SIN DATO` del tope exacto del plan de Elias); con 2-5 blogs por semana y hasta 2 imágenes cada uno no debería acercarse. Si Codex genera texto, ese texto pasa por la misma verificación que el de Claude.
+
+## 20. Metodología nueva de blogs: guion → ChatGPT (texto + imágenes) → SEO → revisión → publicación (2-dic-2026)
+**Decisión de Elias:** borrar los 5 blogs anteriores (Crusher, tienda oficial, inalámbricos, ANC y lentes; respaldo fuera del repo) y rehacerlos con este flujo:
+
+| Fase | Quién | Qué | Herramienta |
+|---|---|---|---|
+| 1 Datos | agente (reglas fijas) | qué atacar, con Search Console | `agente_ciclo.py` |
+| 2 Guion | Claude | brief: datos + fichas reales + páginas de la tienda + guion (secciones, FAQ, imágenes con producto del banco) | `banco_imagenes.py` |
+| 3 Texto e imágenes | **ChatGPT (Codex, suscripción)** | escribe el blog siguiendo el guion; con lo que escribió, genera las imágenes usando la foto oficial | `codex_blog.py` |
+| 4 SEO y verificación | Claude | título, meta, estructura, enlaces, alt, FAQ, **cada cifra contra las fichas**; corrige y deja constancia | `verificar_blog.py`, `blog_a_panel.py` |
+| 5 Revisión | Kevin / Elias | lee en el panel, edita, aprueba | panel |
+| 6 Publicación | humano (sin acceso a Magento) | sube imágenes a `wysiwyg/blog` con el nombre indicado y pega el HTML | panel → Magento |
+
+**Por qué así:** ChatGPT escribe y genera las imágenes en el mismo paso, así que texto e imagen cuentan lo mismo. Claude no escribe: verifica, porque el riesgo principal es que el texto diga algo que la ficha no dice.
+
+**Hallazgos al armar los briefs (para el ticket `tec-fichas`):**
+- Crusher ANC 2: la tabla dice «hasta 60 horas» y la descripción «hasta 50 horas».
+- Peso y medidas mal cargados (p. ej., Crusher ANC 2 «0.993 kg», «265 x 216 x 68 cm»). Los blogs no los citan.
+- Fichas de Crusher Wireless y Crusher PLYR 720 sin tabla de características (sin garantía declarada).
+- Fichas de lentes con muy poca información: policarbonato, UV 400 y 1 año de garantía.
+- Las categorías mezclan productos (p. ej., «Headphones Crusher Bass» lista Smokin Buds; «Headphones» lista in-ear).
+- `/como-comprar` da 404.
+- Beneficios dice «7 primeros días» para devolver; la política de cambios dice «hasta 10 días» y habla de LaCuracao.

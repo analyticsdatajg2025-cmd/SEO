@@ -18,21 +18,26 @@ Instrucciones que sigue el agente cada lunes (tarea programada). Panel: https://
 - Subir al panel (assets) las fotos de producto que se usen, para la vista previa.
 - Refrescar el **banco de imágenes** (`python3 herramientas/banco_imagenes.py --descargar <scratchpad>/refs`) y actualizar `banco_imagenes` si cambió algo (fichas nuevas, agotados, fotos). Estándar: `agente/ESTANDAR-IMAGENES.md`.
 
-## 3. Fase 2 · Guion
-- Por cada blog: título (≤ 60, con la búsqueda), para quién, 4-6 secciones como preguntas reales (de las búsquedas relacionadas), qué dato usa cada sección, FAQ, hasta 2 imágenes de ambientación con prompt (sin logos, sin texto, sin marcas, sin productos ni personas reconocibles) y pendientes.
-- **Imágenes con Codex** (suscripción ChatGPT del dueño, no API), según `agente/ESTANDAR-IMAGENES.md`:
-  - Con producto (lo normal): `python3 herramientas/codex_imagen.py "<escena>" <scratchpad>/imgs/<slug>-<n> --producto <slug-de-la-ficha>`. El producto debe estar enlazado en el blog y con stock.
-  - Ambientación (sin audífonos): el mismo comando sin `--producto`.
-  - Mirar la hoja `-comparacion.jpg` (Read) y aplicar el control del §4 del estándar. Si falla, regenerar hasta 2 veces; luego, foto oficial.
-  - Subir el `.webp` al panel (`Artifact` con `asset: true`) y guardar en `fases.guion.imagenes_ia[n]` los campos del §5 del estándar (tipo, producto, alt, archivo_sugerido, preview, asset_id, qa…).
-  Si Codex no tiene sesión (`codex login status`), seguir sin imágenes y anotarlo en la bitácora: «Codex sin sesión; Elias debe hacer `codex login --device-auth`».
-- Si `autoaprobar_guion` es `true`: marcar el guion como aprobado por «agente (automático)» y seguir. Si es `false`: guardar con `fase: "guion"` y parar ese blog (el humano lo aprueba en el panel).
+## 3. Fase 2 · Guion (Claude)
+- Por cada blog, un **brief** con: búsqueda objetivo y relacionadas (con impresiones y puesto), objetivo, datos de Search Console, por qué e impacto; las **fichas reales** de los productos que entran (`banco_imagenes.py` trae características y descripción); las páginas de la tienda que aplican (categorías, políticas); avisos de datos dudosos (peso y medidas mal cargados, cifras que se contradicen).
+- Guion dentro del brief: título tentativo, ángulo (para quién y qué decide), 4-6 secciones como preguntas reales con los datos que usa cada una, FAQ y **hasta 2 imágenes** (id, rol, producto del banco, escena). Productos con stock y enlazados en el texto (`agente/ESTANDAR-IMAGENES.md`).
+- Si `autoaprobar_guion` es `true`, el guion queda aprobado por «agente (automático)». Si es `false`, se guarda con `fase: "guion"` y se para ese blog.
 
-## 4. Fase 3 · Redacción y afinación SEO
-- Redactar siguiendo el guion y la plantilla (§5c): respuesta directa en el primer párrafo, H2 como preguntas, tabla si compara, enlaces a fichas y categorías, fotos del catálogo, FAQ.
-- Afinar: búsqueda en título, meta, primer párrafo y un H2; relacionadas naturales; largos; FAQ ≤ 50 palabras.
-- Verificar: cada cifra y característica está en el catálogo o en Search Console; si no, PENDIENTE. Registrar en `fases.seo.mejoras` lo que se ajustó.
-- Guardar con `fase: "revision"`, `origen: "agente"`, objetivo, por qué, impacto (estimación con supuesto), fuentes, imágenes.
+## 4. Fase 3 · Texto e imágenes (ChatGPT, con Codex)
+- `python3 herramientas/codex_blog.py <brief.json> <scratchpad>/blogs/<id>` (unos 10-15 min por blog; se pueden correr 2-3 en paralelo).
+  1. Codex lee el brief y escribe el texto (`blog.json`): título, meta, H1, cuerpo, FAQ, pendientes y, por cada imagen del guion, la escena final ajustada al párrafo donde va, alt y nombre de archivo.
+  2. Con esa escena genera cada imagen usando la **foto oficial** del producto (`codex_imagen.generar`) y deja la hoja de comparación.
+  3. Las imágenes quedan en el HTML con su dirección final en Magento (`/media/wysiwyg/blog/<archivo>.webp`).
+- Si Codex no tiene sesión (`codex login status`), el blog se para en esta fase y se anota en la bitácora: «Codex sin sesión; Elias debe hacer `codex login --device-auth`».
+
+## 4b. Fase 4 · SEO y verificación (Claude)
+- `python3 herramientas/verificar_blog.py <carpeta>`: título y meta (largo y búsqueda), primer párrafo, H2 como preguntas, relacionadas, enlaces solo a skullcandy.com.pe y al brief, productos nombrados sin enlace, alt de imágenes, FAQ ≤ 50 palabras, precios, y **cada cifra contra las fichas**.
+- Claude corrige las fallas en `blog.json` (sin agregar datos que no estén en el brief) y anota cada corrección. Mira las hojas de comparación de las imágenes (§4 del estándar) y descarta o regenera las que fallen.
+- Subir los `.webp` al panel (`Artifact` con `asset: true`), armar el documento con `python3 herramientas/blog_a_panel.py <carpeta> assets.json mejoras.json` y guardarlo en `borradores` con `fase: "revision"`, `estado: "en_revision"`.
+
+## 4c. Fases 5 y 6 · Revisión humana y publicación
+- Kevin o Elias lo leen en el panel (cada imagen junto a su foto oficial y «Cómo se hizo»), editan si hace falta y aprueban.
+- Publicar (humano, mientras no haya acceso a Magento): subir las imágenes a la carpeta `wysiwyg/blog` con el nombre indicado, pegar el HTML («Copiar HTML para Magento») y «Marcar publicado» con la URL.
 
 ## 5. Ajustes de ficha o página
 - Título (≤ 60) y meta (70-155) con datos de la ficha; `antes` con lo que hay hoy; nivel `auto`. Pendientes si la ficha se contradice.

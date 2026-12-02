@@ -38,6 +38,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 
 - 2026-12-02: **Codex como practicante de imágenes** con la suscripción ChatGPT de Elias (no API): Codex CLI + plugin `openai/codex-plugin-cc`, ayudante `herramientas/codex_imagen.py`, paso en `agente/CICLO.md`. Primera imagen (Navidad, sin logos) en el blog de inalámbricos del panel (`docs/10 §19`). Se descartó `gpt_blog.py` (API).
 - 2026-12-02 (2): **estándar de imágenes con productos reales** (`agente/ESTANDAR-IMAGENES.md`): banco de fotos oficiales de las 46 fichas (`herramientas/banco_imagenes.py`, colección `banco_imagenes`, pestaña Datos); Codex usa la foto oficial como referencia y el agente compara antes de aprobar; el panel muestra cada imagen junto a su foto oficial. Blog de inalámbricos con 2 imágenes fieles (Dime 3 Bone, Rail ANC); se descartó la genérica.
+- 2026-12-02 (3): **metodología nueva de blogs** (`docs/10 §20`): guion (Claude) → texto + imágenes (ChatGPT/Codex) → SEO y verificación (Claude) → revisión → publicación. Se borraron los 5 blogs anteriores (respaldo fuera del repo) y se regeneraron con el flujo nuevo. Herramientas `codex_blog.py`, `verificar_blog.py`, `blog_a_panel.py`; panel con 6 fases y tarjeta «Cómo se hizo».
 
 ## Pendiente (orden)
 00. **Codex**: la sesión de ChatGPT vive en el contenedor; si se reinicia, Elias repite `codex login --device-auth` (el ciclo del lunes lo avisa en la bitácora).
