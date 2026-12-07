@@ -1,0 +1,658 @@
+<style>
+.lc-seo-laptops-gamer {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.lc-seo-laptops-gamer h2,
+.lc-seo-laptops-gamer h3 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.6;
+    color: #222222;
+    margin: 20px 0 12px;
+}
+
+.lc-seo-laptops-gamer p,
+.lc-seo-laptops-gamer li,
+.lc-seo-laptops-gamer td,
+.lc-seo-laptops-gamer th {
+    font-size: 14px !important;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.lc-seo-laptops-gamer p {
+    margin: 0 0 12px;
+}
+
+.lc-seo-laptops-gamer ul {
+    padding-left: 22px;
+    margin: 0 0 15px;
+}
+
+.lc-seo-laptops-gamer li {
+    margin-bottom: 8px;
+}
+
+.lc-seo-laptops-gamer a {
+    color: #0056a6;
+    text-decoration: underline;
+    font-size: inherit;
+}
+
+.lc-seo-laptops-gamer a:hover {
+    color: #003b75;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-title {
+    text-transform: uppercase;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 15px;
+    margin: 0 0 18px;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-content {
+    position: relative;
+    max-height: 190px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.85) 65%,
+        #ffffff 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-toggle:checked ~ .lc-gamer-content {
+    max-height: none;
+    overflow: visible;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-toggle:checked ~ .lc-gamer-content::after,
+.lc-seo-laptops-gamer .lc-gamer-content:focus-within::after {
+    display: none;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-content:focus-within {
+    max-height: none;
+    overflow: visible;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px !important;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-button:hover {
+    color: #0056a6;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-toggle:focus-visible ~ .lc-gamer-button {
+    outline: 2px solid #0056a6;
+    outline-offset: 3px;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -4px;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-less {
+    display: none;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-toggle:checked ~ .lc-gamer-button .lc-gamer-more {
+    display: none;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-toggle:checked ~ .lc-gamer-button .lc-gamer-less {
+    display: inline;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-toggle:checked ~ .lc-gamer-button::after {
+    transform: rotate(225deg);
+    margin-top: 4px;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 24px;
+}
+
+.lc-seo-laptops-gamer table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 14px !important;
+    background: #ffffff;
+}
+
+.lc-seo-laptops-gamer th,
+.lc-seo-laptops-gamer td {
+    border: 1px solid #777777;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.lc-seo-laptops-gamer thead th {
+    background: #eeeeee;
+    font-weight: 700;
+}
+
+.lc-seo-laptops-gamer tbody th {
+    background: #f8f8f8;
+    font-weight: 600;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-faq {
+    width: 100%;
+    margin: 15px 0 20px;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-faq details {
+    border-bottom: 1px solid #cccccc;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-faq details:first-child {
+    border-top: 1px solid #cccccc;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-faq summary {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px !important;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #222222;
+    cursor: pointer;
+    list-style: none !important;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-faq summary::marker {
+    content: "";
+}
+
+.lc-seo-laptops-gamer .lc-gamer-faq summary::after {
+    content: "+" !important;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-faq details[open] summary::after {
+    content: "−" !important;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-faq details p {
+    margin: 14px 0 5px;
+}
+
+.lc-seo-laptops-gamer .lc-gamer-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 15px 0;
+}
+
+@media (max-width: 768px) {
+    .lc-seo-laptops-gamer {
+        padding: 16px;
+        margin: 15px 0;
+        border-radius: 10px;
+    }
+
+    .lc-seo-laptops-gamer .lc-gamer-content {
+        max-height: 200px;
+    }
+
+    .lc-seo-laptops-gamer th,
+    .lc-seo-laptops-gamer td {
+        padding: 10px;
+    }
+
+    .lc-seo-laptops-gamer .lc-gamer-faq summary {
+        gap: 12px;
+    }
+}
+</style>
+
+<section class="lc-seo-laptops-gamer" aria-label="Guía de laptops gamer de La Curacao">
+    <h2 class="lc-gamer-title">LAPTOPS GAMER</h2>
+
+    <input
+        class="lc-gamer-toggle"
+        type="checkbox"
+        id="lc-gamer-toggle"
+        aria-controls="lc-gamer-content"
+        aria-label="Mostrar u ocultar la guía de laptops gamer"
+    >
+
+    <div class="lc-gamer-content" id="lc-gamer-content">
+        <section>
+            <h2>Elige tu laptop gamer en La Curacao</h2>
+            <p>Si buscas una laptop gamer, compara el procesador, la tarjeta gráfica, la memoria RAM, el almacenamiento y la pantalla con los requisitos de los videojuegos que quieres usar. En La Curacao encontrarás equipos de distintas configuraciones para jugar, estudiar, trabajar o crear contenido.</p>
+            <p>Revisa las especificaciones de cada modelo y consulta el <a href="https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html">catálogo de laptops gamer</a> para ver precios y disponibilidad actualizados.</p>
+        </section>
+
+        <section>
+            <h2>¿Qué características comparar en una laptop gamer?</h2>
+            <ul>
+                <li>Procesador: compara la generación y el modelo según los videojuegos y programas que usarás.</li>
+                <li>Tarjeta gráfica: revisa el modelo exacto de GPU y su memoria dedicada; las características cambian entre equipos.</li>
+                <li>Memoria RAM: verifica cuánta memoria incluye la laptop y los requisitos de tus juegos. Para multitarea y juegos exigentes, compara modelos con más RAM.</li>
+                <li>Almacenamiento SSD: revisa la capacidad disponible para el sistema, las aplicaciones y los juegos que quieras instalar.</li>
+                <li>Pantalla: compara tamaño, resolución y tasa de refresco. Una tasa más alta puede dar mayor fluidez si el equipo puede generar suficientes cuadros por segundo.</li>
+                <li>Refrigeración y conexiones: revisa las características de ventilación, los puertos y las conexiones que necesitas para tus accesorios.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Compara laptops gamer disponibles en La Curacao</h2>
+            <p>Estos modelos aparecen en el catálogo de La Curacao. Las características, los precios y la disponibilidad pueden cambiar; confirma la información vigente en cada ficha.</p>
+
+            <div class="lc-gamer-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Modelo</th>
+                            <th scope="col">Procesador y gráficos</th>
+                            <th scope="col">Memoria y almacenamiento</th>
+                            <th scope="col">Pantalla publicada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">
+                                <a href="https://www.lacuracao.pe/lapg-victus-15-6-r7-8gb-512gb-rtx4050-15-fb3049la.html">HP Victus 15-FB3049LA</a>
+                            </th>
+                            <td>AMD Ryzen 7 y GeForce RTX 4050</td>
+                            <td>8 GB RAM y SSD de 512 GB</td>
+                            <td>15.6 pulgadas</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <a href="https://www.lacuracao.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html">HP Victus 15-FB3018LA</a>
+                            </th>
+                            <td>AMD Ryzen 7 y GeForce RTX 3050</td>
+                            <td>8 GB RAM y SSD de 512 GB</td>
+                            <td>15.6 pulgadas FHD, 144 Hz</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <a href="https://www.lacuracao.pe/laptop-asus-gaming-v16-v3607vj-tk185w-16-intel-core-i5-512gb-ssd-8gb-nvidia-geforce-rtx-3050-6gb-31635463ps187305311310202609323792456.html">ASUS Gaming V16 V3607VJ-TK185W</a>
+                            </th>
+                            <td>Intel Core 5 210H y GeForce RTX 3050</td>
+                            <td>8 GB RAM y SSD de 512 GB</td>
+                            <td>16 pulgadas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>¿Qué laptop gamer elegir según el uso?</h2>
+            <ul>
+                <li>Para videojuegos competitivos, compara la tasa de refresco de pantalla, la GPU y los requisitos del juego.</li>
+                <li>Para juegos con gráficos exigentes, revisa el modelo de tarjeta gráfica y su memoria dedicada.</li>
+                <li>Para jugar y hacer streaming o edición, evalúa también la memoria RAM y el almacenamiento.</li>
+                <li>Para llevar el equipo a clases o al trabajo, considera el tamaño, el peso y la autonomía indicada por el fabricante.</li>
+            </ul>
+            <p>Los requisitos varían por videojuego. Verifica las especificaciones recomendadas por sus desarrolladores y compáralas con la ficha técnica del equipo.</p>
+        </section>
+
+        <section>
+            <h2>Completa tu espacio gamer</h2>
+            <p>También puedes explorar accesorios y equipos compatibles para armar tu espacio de juego en La Curacao:</p>
+            <div class="lc-gamer-related">
+                <a href="https://www.lacuracao.pe/tecnologia/gaming/monitores-gamer.html">Monitores gamer</a>
+                <a href="https://www.lacuracao.pe/tecnologia/gaming/audifonos-gamer.html">Audífonos gamer</a>
+                <a href="https://www.lacuracao.pe/tecnologia/gaming/mouse-y-mousepad-gamer.html">Mouse y mousepad gamer</a>
+                <a href="https://www.lacuracao.pe/tecnologia/gaming/teclados-gamer.html">Teclados gamer</a>
+                <a href="https://www.lacuracao.pe/tecnologia/gaming/sillas-gamer.html">Sillas gamer</a>
+                <a href="https://www.lacuracao.pe/tecnologia/computacion/laptops.html">Laptops</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Lee más y descubre campañas de temporada</h2>
+            <ul>
+                <li><a href="https://www.lacuracao.pe/blog/post/laptops-en-oferta-por-navidad">Laptops en oferta por Navidad: guía para elegir</a></li>
+                <li><a href="https://www.lacuracao.pe/curacao/regalos-de-navidad.html">Regalos de Navidad en La Curacao</a></li>
+            </ul>
+            <p>Consulta el precio, el stock y las condiciones vigentes en la ficha de cada laptop antes de comprar.</p>
+        </section>
+
+        <section>
+            <h2>Preguntas frecuentes sobre laptops gamer</h2>
+            <div class="lc-gamer-faq">
+                <details>
+                    <summary>¿Cuál es la mejor laptop gamer?</summary>
+                    <p>Depende de los videojuegos y programas que quieras usar. Compara el procesador, la tarjeta gráfica, la RAM, el almacenamiento y la pantalla con sus requisitos. Revisa los modelos disponibles en la categoría de <a href="https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html">laptops gamer de La Curacao</a>.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué componentes debe tener una laptop gamer?</summary>
+                    <p>Compara el procesador, una tarjeta gráfica dedicada, la memoria RAM, el almacenamiento SSD y la pantalla. La configuración adecuada depende de los juegos que utilizarás y de sus requisitos técnicos.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cuánta memoria RAM necesito para jugar?</summary>
+                    <p>La cantidad depende de cada videojuego y de las tareas que harás al mismo tiempo. Revisa los requisitos mínimos y recomendados del juego y compáralos con la RAM del equipo.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué tarjeta gráfica debo buscar en una laptop gamer?</summary>
+                    <p>Compara el modelo exacto de GPU, la memoria gráfica y los requisitos de los videojuegos que quieres ejecutar. No todas las tarjetas gráficas de una misma familia ofrecen el mismo rendimiento.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué tasa de refresco es recomendable para una laptop gamer?</summary>
+                    <p>Una pantalla con una tasa de refresco mayor puede mostrar movimientos con más fluidez en juegos compatibles. Compara los Hz de la pantalla y considera si el procesador y la GPU pueden alcanzar esa frecuencia en tus juegos.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué debo revisar en el almacenamiento?</summary>
+                    <p>Comprueba que el equipo tenga almacenamiento SSD y suficiente capacidad para el sistema, las aplicaciones y los juegos. Revisa también si el fabricante permite ampliar el almacenamiento.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cuál es el precio de una laptop gamer en La Curacao?</summary>
+                    <p>El precio depende de la marca, el procesador, la tarjeta gráfica, la memoria y la disponibilidad. Consulta los precios vigentes en el <a href="https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html">catálogo de laptops gamer</a> y en la ficha de cada producto.</p>
+                </details>
+
+                <details>
+                    <summary>¿Dónde puedo encontrar accesorios para mi laptop gamer?</summary>
+                    <p>En La Curacao puedes explorar <a href="https://www.lacuracao.pe/tecnologia/gaming/monitores-gamer.html">monitores gamer</a>, <a href="https://www.lacuracao.pe/tecnologia/gaming/audifonos-gamer.html">audífonos gamer</a>, <a href="https://www.lacuracao.pe/tecnologia/gaming/teclados-gamer.html">teclados gamer</a> y otros accesorios para completar tu espacio.</p>
+                </details>
+            </div>
+        </section>
+    </div>
+
+    <label class="lc-gamer-button" for="lc-gamer-toggle">
+        <span class="lc-gamer-more">Ver todo</span>
+        <span class="lc-gamer-less">Ver menos</span>
+    </label>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.lacuracao.pe/#organization",
+      "name": "La Curacao",
+      "url": "https://www.lacuracao.pe/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.lacuracao.pe/#website",
+      "url": "https://www.lacuracao.pe/",
+      "name": "La Curacao",
+      "inLanguage": "es-PE",
+      "publisher": {
+        "@id": "https://www.lacuracao.pe/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.lacuracao.pe/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gaming",
+          "item": "https://www.lacuracao.pe/tecnologia/gaming.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Laptops Gamer",
+          "item": "https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html#webpage",
+      "url": "https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html",
+      "name": "Laptops Gamer | La Curacao",
+      "description": "Compara laptops gamer por procesador, tarjeta gráfica, memoria RAM, almacenamiento y pantalla en La Curacao.",
+      "inLanguage": "es-PE",
+      "isPartOf": {
+        "@id": "https://www.lacuracao.pe/#website"
+      },
+      "publisher": {
+        "@id": "https://www.lacuracao.pe/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html#product-list"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Ficha de laptop HP Victus 15-FB3049LA",
+          "url": "https://www.lacuracao.pe/lapg-victus-15-6-r7-8gb-512gb-rtx4050-15-fb3049la.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ficha de laptop HP Victus 15-FB3018LA",
+          "url": "https://www.lacuracao.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ficha de ASUS Gaming V16 V3607VJ-TK185W",
+          "url": "https://www.lacuracao.pe/laptop-asus-gaming-v16-v3607vj-tk185w-16-intel-core-i5-512gb-ssd-8gb-nvidia-geforce-rtx-3050-6gb-31635463ps187305311310202609323792456.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Guía de laptops en La Curacao",
+          "url": "https://www.lacuracao.pe/blog/post/laptops-en-oferta-por-navidad"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Regalos de Navidad en La Curacao",
+          "url": "https://www.lacuracao.pe/curacao/regalos-de-navidad.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html#product-list",
+      "name": "Laptops gamer disponibles en La Curacao",
+      "numberOfItems": 3,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "Laptop Gamer HP Victus 15.6 pulgadas Ryzen 7 RTX 4050 15-FB3049LA",
+            "url": "https://www.lacuracao.pe/lapg-victus-15-6-r7-8gb-512gb-rtx4050-15-fb3049la.html",
+            "sku": "15-FB3049LA",
+            "brand": {
+              "@type": "Brand",
+              "name": "HP"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "Laptop HP Victus 15-FB3018LA Ryzen 7 RTX 3050",
+            "url": "https://www.lacuracao.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html",
+            "sku": "15-FB3018LA",
+            "brand": {
+              "@type": "Brand",
+              "name": "HP"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "Laptop ASUS Gaming V16 V3607VJ-TK185W RTX 3050",
+            "url": "https://www.lacuracao.pe/laptop-asus-gaming-v16-v3607vj-tk185w-16-intel-core-i5-512gb-ssd-8gb-nvidia-geforce-rtx-3050-6gb-31635463ps187305311310202609323792456.html",
+            "sku": "V3607VJ-TK185W",
+            "brand": {
+              "@type": "Brand",
+              "name": "ASUS"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html#faq",
+      "url": "https://www.lacuracao.pe/tecnologia/gaming/laptops-gamer.html",
+      "name": "Preguntas frecuentes sobre laptops gamer",
+      "inLanguage": "es-PE",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la mejor laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de los videojuegos y programas que quieras usar. Compara el procesador, la tarjeta gráfica, la RAM, el almacenamiento y la pantalla con sus requisitos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué componentes debe tener una laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compara el procesador, una tarjeta gráfica dedicada, la memoria RAM, el almacenamiento SSD y la pantalla. La configuración adecuada depende de los juegos que utilizarás y de sus requisitos técnicos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánta memoria RAM necesito para jugar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La cantidad depende de cada videojuego y de las tareas que harás al mismo tiempo. Revisa los requisitos mínimos y recomendados del juego y compáralos con la RAM del equipo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué tarjeta gráfica debo buscar en una laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compara el modelo exacto de GPU, la memoria gráfica y los requisitos de los videojuegos que quieres ejecutar. No todas las tarjetas gráficas de una misma familia ofrecen el mismo rendimiento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué tasa de refresco es recomendable para una laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una pantalla con una tasa de refresco mayor puede mostrar movimientos con más fluidez en juegos compatibles. Compara los Hz de la pantalla y considera si el procesador y la GPU pueden alcanzar esa frecuencia en tus juegos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué debo revisar en el almacenamiento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Comprueba que el equipo tenga almacenamiento SSD y suficiente capacidad para el sistema, las aplicaciones y los juegos. Revisa también si el fabricante permite ampliar el almacenamiento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es el precio de una laptop gamer en La Curacao?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El precio depende de la marca, el procesador, la tarjeta gráfica, la memoria y la disponibilidad. Consulta los precios vigentes en el catálogo de laptops gamer y en la ficha de cada producto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde puedo encontrar accesorios para mi laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En La Curacao puedes explorar monitores gamer, audífonos gamer, teclados gamer y otros accesorios para completar tu espacio."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

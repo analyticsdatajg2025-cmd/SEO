@@ -16,6 +16,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 - 2026-12-04: blog `/blog/post/laptops-en-oferta-por-navidad` (post 1355): widget principal corregido a 4 productos (había un SKU repetido), CSS de ancho, y un widget de 4 productos debajo de cada tabla comparativa. Verificado en público (escritorio y móvil).
 - 2026-12-04: mismo blog (post 1355): en "¿Qué laptop elegir según tu carrera o uso?" se añadió una lista de productos con enlace bajo cada carrera (8 listas). Verificado en público.
 - 2026-12-04: PLP Ventiladores La Curacao (categoría 276): en el bloque CMS `faqs_ventiladores` (1579) se quitó la sección duplicada "Preguntas frecuentes sobre ventiladores" (6 preguntas) y su marcado FAQPage; el otro texto enriquecido se mantiene. Verificado en público.
+- 2026-12-07: PLP Laptops Gamer La Curacao (`/tecnologia/gaming/laptops-gamer.html`, categoría 1512, vista La Curacao): título, descripción y palabras clave actualizados; bloque CMS `cat_laptopgamer_lc` (3101) reemplazado por el texto SEO con tabla y 8 preguntas frecuentes de `contenidos/lacuracao/laptops-gamer/bloque-seo-faq.html` (contenido entregado por Elias). Enlaces validados (200). Verificado en público, escritorio y móvil.
 
 ## Pendiente (orden)
 1. **Elias**: responder las preguntas de `docs/06`, dar los accesos A1-A8 y pedir a Efectibank los datos EF1-EF9 (`docs/08 §5`). Sin GSC y Ads por término no se confirma ni se mide nada.
