@@ -17,6 +17,8 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 - 2026-12-04: mismo blog (post 1355): en "¿Qué laptop elegir según tu carrera o uso?" se añadió una lista de productos con enlace bajo cada carrera (8 listas). Verificado en público.
 - 2026-12-04: PLP Ventiladores La Curacao (categoría 276): en el bloque CMS `faqs_ventiladores` (1579) se quitó la sección duplicada "Preguntas frecuentes sobre ventiladores" (6 preguntas) y su marcado FAQPage; el otro texto enriquecido se mantiene. Verificado en público.
 - 2026-12-07: PLP Laptops Gamer La Curacao (`/tecnologia/gaming/laptops-gamer.html`, categoría 1512, vista La Curacao): título, descripción y palabras clave actualizados; bloque CMS `cat_laptopgamer_lc` (3101) reemplazado por el texto SEO con tabla y 8 preguntas frecuentes de `contenidos/lacuracao/laptops-gamer/bloque-seo-faq.html` (contenido entregado por Elias). Enlaces validados (200). Verificado en público, escritorio y móvil.
+- 2026-12-14: PLP Ventiladores Tiendas EFE (`efe.com.pe/electrohogar/climatizacion/ventiladores.html`, categoría 276, vista `efe B2C Store View`, tema Grupoefe Theme): creado bloque CMS `seo_pie_ventiladores_efe` (3488) y widget del mismo nombre en `page.bottom.container`, con el texto y 8 preguntas frecuentes de `contenidos/efe/ventiladores/bloque-pie-faq.html` (contenido entregado por Elias). Enlaces validados (200). **Aún no se ve en público: falta que se refresque la caché de Magento.** No aparece en La Curacao.
+- 2026-12-14: la PLP Gamer de La Curacao ya muestra en público los bloques guardados el 2026-12-04 (la caché se refrescó).
 
 ## Pendiente (orden)
 1. **Elias**: responder las preguntas de `docs/06`, dar los accesos A1-A8 y pedir a Efectibank los datos EF1-EF9 (`docs/08 §5`). Sin GSC y Ads por término no se confirma ni se mide nada.
@@ -26,7 +28,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 4. Kevin: línea base GSC/GA4 por grupo de URL; rastreo acotado; cruce sitemap ↔ feed.
 5. Carolina: inventario de landings Cyber y cupones; exporte GBP + maestro de tiendas; reseñas de apps.
 6. Decidir qué hacer con los repos vacíos (SEO-LOCAL, SEO-Landing, BI-REPO, Contenido-Repo) y con el PR #38 "panel SEO" de MKT-SISTEMA.
-- PLP Gamer La Curacao: pedir a TI refrescar caché (Layouts, Blocks HTML output, Page Cache) y verificar en la página pública.
+- PLP Ventiladores Tiendas EFE: verificar en la página pública cuando se refresque la caché de Magento (Layouts, Blocks HTML output, Page Cache); si demora, pedirlo a TI.
 
 ## Decisiones / cuidado con
 - Este repo usa **nombres reales** (privado). `MKT-SISTEMA` no los permite: no copiar texto de aquí hacia allá sin convertir a fichas.
