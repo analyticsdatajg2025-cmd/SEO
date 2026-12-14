@@ -131,3 +131,22 @@ Claves (F2, A2): Juntoz fue una startup comprada con pérdida (feb-2022) y **no 
 - **Navidad / fin de año**: pico de regalos y tecnología.
 - **Verano 2027 + El Niño**: calor récord sep-26 a ene-27 en toda la costa; lluvias sobre lo normal en la costa norte (ver `docs/05`).
 - **Fiestas Patrias (julio)**: mes récord de todas las marcas en 2026.
+
+## Skullcandy · Search Console y GA4 (28 días al 28-nov-2026)
+Fuente: Apps Script `herramientas/apps-script-skullcandy/` (Search Console + GA4), cargado al panel el 1-dic-2026. Comparación: 1-28 nov 2026 contra 1-28 nov 2025.
+
+| Indicador | Nov 2026 | Nov 2025 | Nota |
+|---|---|---|---|
+| Clics desde Google | 7,568 | 12,669 | −40% |
+| Impresiones | 55,173 | 105,461 | −48% |
+| Impresiones sin la marca | 9,224 | 25,566 | −64% |
+| Búsquedas «audífonos…» sin la marca (impresiones) | 747 | 6,750 | −89% |
+| Clics con la marca (top 600 búsquedas) | ~96% | — | Casi todo el tráfico es de gente que ya busca «skullcandy» |
+| Búsqueda «skullcandy» | 45,194 impr · 2,890 clics · puesto 1.6 · CTR 6.4% | — | Fuga en la marca: estamos arriba y entra poca gente |
+| Venta orgánica (ingresos GA4) | S/ 34,622 | SIN DATO (GA4 desde mar-26) | 86% de la venta web GA4 (S/ 40,128) |
+| Sesiones orgánicas (GA4) | 10,046 | SIN DATO | Conversión orgánica 1.85% |
+| Visitas desde asistentes de IA (GA4) | 108 sesiones | SIN DATO | |
+| Páginas ajenas o de prueba indexadas | 27 | — | De las 66 del ticket S1 |
+
+Sin pauta en Google ni Meta para Skullcandy hoy (Elias, 1-dic-2026). Causa de la caída contra 2025: `SIN DATO` (Elias no sabe si hubo relanzamiento o cambio de URLs; GA4 empieza en mar-26). `HIPÓTESIS` a verificar: cambio de web sin redirecciones.
+

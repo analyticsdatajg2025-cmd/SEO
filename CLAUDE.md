@@ -30,6 +30,19 @@ Equipo SEO: **Josh Kevin Seminario** (SEO Senior: estrategia multimarca, auditor
 | `docs/07-inventario-repos-y-sistemas.md` | Huella de los otros repos y sistemas (qué son, dónde viven, qué los rompe). |
 | `docs/08-efectibank-360.md` | Efectibank: cifras públicas, margen de mercado, auditoría de su web, palancas SEO en plata neta, datos que faltan por responsable, tiempos. |
 | `docs/09-capacidad-herramientas-y-riesgos.md` | Capacidad real del equipo (horas), herramientas disponibles y su impacto operativo, ventanas de riesgo Cyber, plazos de rastreo e indexación. |
+| `docs/10-agente-seo-ia-skullcandy.md` | Propuesta de agente SEO con IA (piloto Skullcandy): auditoría, ciclo leer→proponer→aprobar→medir, límites, opciones de infraestructura. |
+| `docs/11-arquitectura-cloudflare-y-costos.md` | Costo estimado de la IA por blog y por mes, arquitectura propuesta en Cloudflare (Pages, Workers, D1, R2, AI Gateway, Cron) y escalado a La Curacao y EFE. |
+| `panel/agente-seo-skullcandy.html` | Fuente del panel del agente (artifact privado, URL en `docs/10 §6`). Publicar siempre sobre el mismo artifact; capacidades `db` + `user` (perfil) + `sample` (chat con IA) + `assets` (fotos). |
+| `herramientas/auditar_sitio.py` | Auditoría SEO pública de un sitio Magento desde su sitemap (solo lectura). `python3 herramientas/auditar_sitio.py https://skullcandy.com.pe` |
+| `herramientas/apps-script-skullcandy/` | Apps Script que baja Search Console y GA4 de Skullcandy a una Sheet y a un JSON en Drive (solo lectura). Se pega a mano en el editor; IDs solo en Propiedades del script. |
+| `agente/CICLO.md` | Manual del ciclo semanal automático del agente (tarea programada los lunes 7:43 Lima). |
+| `herramientas/codex_imagen.py` | Imágenes IA para blogs con Codex (`$imagegen`) usando la suscripción ChatGPT de Elias; con `--producto` usa la foto oficial como referencia y arma hoja de comparación. Requiere `codex login --device-auth` en el contenedor (`docs/10 §19`). |
+| `herramientas/banco_imagenes.py` | Banco de fotos oficiales de las fichas de skullcandy.com.pe (desde el sitemap; solo lectura). Índice al panel (`banco_imagenes`); fotos fuera del repo. |
+| `agente/ESTANDAR-IMAGENES.md` | Estándar de imágenes IA: producto real e idéntico a su foto oficial, control antes de aprobar, formato, alt y escenas por temporada. |
+| `herramientas/codex_blog.py` | Fase 3 de blogs: Codex (suscripción ChatGPT) escribe el texto desde el brief y genera las imágenes coherentes con el texto, con la foto oficial de cada producto (`docs/10 §20`). |
+| `herramientas/verificar_blog.py` | Fase 4: verificación SEO y de cero invención de un blog generado (cifras contra fichas, enlaces, título, meta, alt, FAQ). |
+| `herramientas/blog_a_panel.py` | Arma el documento del panel con un blog verificado (imágenes, fuentes, cómo se hizo). |
+| `herramientas/agente_ciclo.py` | Fase 1 del agente: elige qué atacar con reglas fijas desde Search Console y las tareas existentes. |
 | `grafo/ecosistema-seo.html` | Grafo visual del ecosistema: negocios, activos, datos, sistemas, acciones. Abrir en el navegador. |
 
 ## Reglas de negocio que no se tocan sin preguntar
@@ -39,7 +52,7 @@ Equipo SEO: **Josh Kevin Seminario** (SEO Senior: estrategia multimarca, auditor
 - Días Cyber: ~4x un día normal; pesan ~25% de la venta web del año.
 
 ## Comandos
-No hay build. El grafo es un HTML sin dependencias: `python3 -m http.server` en `grafo/` o abrir el archivo directo.
+No hay build. `herramientas/` son scripts Python sin dependencias (salida JSON a `datos/`, fuera del repo). El grafo es un HTML sin dependencias: `python3 -m http.server` en `grafo/` o abrir el archivo directo.
 
 ## Al terminar una tarea
 1. `ESTADO.md` actualizado (hecho / pendiente / decisiones).
