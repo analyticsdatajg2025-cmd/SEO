@@ -1,0 +1,316 @@
+<style>
+.efe-aire{--tinta:#102c56;--azul:#0049ae;--borde:#c3d3e6;--claro:#eef7ff;--sol:#ffda34;max-width:960px;margin:0 auto;color:#233955;font:16px/1.65 Arial,Helvetica,sans-serif;text-align:left;overflow-wrap:break-word}
+.efe-aire *{box-sizing:border-box}
+.efe-aire :is(h1,h2,h3,p,li,summary,td,th){font-family:inherit;letter-spacing:normal;text-align:left;text-transform:none;color:inherit}
+.efe-aire :is(h1,h2,h3){text-wrap:balance;color:var(--tinta);font-weight:750;line-height:1.2}
+.efe-aire h1{font-size:clamp(30px,4.5vw,48px);margin:10px 0 16px;letter-spacing:-.035em}
+.efe-aire h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.025em;margin:38px 0 14px}
+.efe-aire h3{font-size:19px;margin:22px 0 8px}
+.efe-aire :is(p,li){font-size:16px;line-height:1.65;margin:0 0 14px}
+.efe-aire :is(ul,ol){padding:0 0 0 23px;margin:12px 0 20px}
+.efe-aire li{margin:0 0 8px;padding-left:3px}
+.efe-aire li::marker{font-weight:bold;color:var(--azul)}
+.efe-aire a{color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+.efe-aire a:hover{text-decoration-thickness:2px}
+.efe-aire :focus-visible{outline:3px solid #e17400;outline-offset:3px}
+.efe-aire [id]{scroll-margin-top:110px}
+.efe-aire .ef-kicker{display:flex;align-items:center;gap:10px;text-transform:uppercase;color:var(--azul);font:bold 12px/1.4 Arial;letter-spacing:.13em;margin-bottom:8px}
+.efe-aire .ef-kicker:before{content:"";width:27px;height:5px;background:var(--sol)}
+.efe-aire .ef-intro{font-size:18px;line-height:1.6}
+.efe-aire .ef-nav{border-block:1px solid var(--borde);display:flex;gap:8px 24px;flex-wrap:wrap;padding:13px 0;font:bold 14px/1.5 Arial;margin:20px 0 26px}
+.efe-aire .ef-nav a{text-decoration:none}
+.efe-aire .ef-nav a:hover{text-decoration:underline}
+.efe-aire .ef-medida{border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1.5fr;background:var(--claro);margin:20px 0;align-items:stretch}
+.efe-aire .ef-plano{display:grid;place-items:center;min-height:190px;background-color:#073f9d;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:22px 22px;color:white}
+.efe-aire .ef-cuarto{display:grid;place-items:center;width:156px;height:117px;position:relative;border:3px solid white;margin:22px 0 0 28px;background:#ffffff0c}
+.efe-aire .ef-cuarto b{font-size:30px;letter-spacing:-.03em;color:#fff}
+.efe-aire .ef-cuarto span{position:absolute;color:white;font:bold 14px Arial}
+.efe-aire .ef-cuarto span:first-child{top:-26px}
+.efe-aire .ef-cuarto span:nth-child(2){left:-39px;transform:rotate(-90deg)}
+.efe-aire .ef-cuarto:after{content:"";position:absolute;right:12px;top:-5px;height:7px;width:48px;background:var(--sol)}
+.efe-aire .ef-ejemplo{padding:24px;align-self:center}
+.efe-aire .ef-ejemplo h3{margin:0 0 8px;font-size:21px}
+.efe-aire .ef-ejemplo p,.efe-aire .ef-nota p{margin:0}
+.efe-aire .ef-tabla{overflow:auto;margin:20px 0 10px;border-radius:8px;border:1px solid #778698}
+.efe-aire table{width:100%;min-width:665px;margin:0;border-collapse:collapse;table-layout:auto;background:white;font-variant-numeric:tabular-nums}
+.efe-aire :is(td,th){font-size:14px;line-height:1.48;padding:13px 12px;vertical-align:middle;border:1px solid #8896a6;border-top:0;border-left:0}
+.efe-aire thead th{background:#093d8d;color:white;font-weight:bold}
+.efe-aire th:first-child{width:20%}
+.efe-aire td:nth-child(3){width:17%}
+.efe-aire tr>:last-child{white-space:nowrap;border-right:0}
+.efe-aire tbody tr:last-child>*{border-bottom:0}
+.efe-aire tbody tr:nth-child(even){background:#f1f7ff}
+.efe-aire .ef-pie{font:14px/1.55 Arial;color:#465f77}
+.efe-aire .ef-nota{background:var(--claro);padding:16px 20px;border-left:5px solid #0c64cd;margin:20px 0}
+.efe-aire .ef-nativo{display:none}
+.efe-aire .ef-nativo:has(.product-item){display:block}
+.efe-aire .ef-nativo:has(.product-item) + .ef-grid{display:none}
+.efe-aire .ef-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,44%),1fr));gap:12px;margin-block:15px}
+.efe-aire .ef-producto{display:flex;flex-direction:column;align-items:flex-start;background:white;border:1px solid var(--borde);border-radius:12px;padding:14px;text-decoration:none;min-width:0;color:var(--tinta);line-height:1.35}
+.efe-aire .ef-producto:hover{border-color:#085fc9;box-shadow:0 3px 10px #14498e17}
+.efe-aire .ef-producto img{display:block;align-self:center;width:100%;max-width:175px;height:auto;aspect-ratio:1;object-fit:contain;font-size:12px}
+.efe-aire .ef-producto span{font:bold 12px/1.4 Arial;letter-spacing:.04em;color:var(--azul);margin:12px 0 4px}
+.efe-aire .ef-producto strong{font-size:16px;margin-bottom:16px}
+.efe-aire .ef-producto b{margin-top:auto;font:bold 14px/1.4 Arial;color:var(--azul)}
+.efe-aire .ef-cta{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:26px;background:#063c98;color:white;margin:28px 0 18px;border-radius:14px}
+.efe-aire .ef-cta strong{font:bold 23px/1.24 Arial;flex:1 1 280px;color:white}
+.efe-aire .ef-cta a{display:inline-block;background:var(--sol);color:#102c56;border-radius:30px;padding:13px 20px;text-decoration:none;font:bold 15px/1.35 Arial}
+.efe-aire .ef-cta a:hover{background:#ffeb85}
+.efe-aire details{border-top:1px solid var(--borde);padding:0}
+.efe-aire details:last-of-type{border-bottom:1px solid var(--borde)}
+.efe-aire summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;padding:16px 0;font-size:16px;line-height:1.4;font-weight:700;color:var(--tinta)}
+.efe-aire summary::-webkit-details-marker{display:none}
+.efe-aire summary:after{content:"+";font:24px/1 Arial;color:var(--azul)}
+.efe-aire details[open] summary:after{content:"−"}
+.efe-aire details[open] summary{color:var(--azul)}
+.efe-aire .ef-datos{margin:18px 0;font-size:14px}
+@media(max-width:680px){
+.efe-aire .ef-medida{grid-template-columns:1fr}
+.efe-aire .ef-ejemplo,.efe-aire .ef-cta{padding:18px}
+.efe-aire .ef-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.efe-aire .ef-producto{padding:10px}
+.efe-aire .ef-producto strong{font-size:15px}
+.efe-aire .ef-nav{gap:8px 17px}
+.efe-aire .ef-tabla th:first-child{position:sticky;left:0;background:#f2f7ff;box-shadow:1px 0 0 #8896a6}
+.efe-aire .ef-tabla thead th:first-child{background:#093d8d}
+.efe-aire .ef-tabla :is(th,td){padding:10px 9px}
+}
+</style>
+<article class="efe-aire" lang="es-PE" id="ef-articulo">
+  <header>
+    <p class="ef-kicker">Tiendas EFE · Guía de verano</p>
+    <p class="ef-intro">Para un dormitorio de <strong>12 a 15 m²</strong>, empieza por comparar portátiles de <strong>7,000 y 9,000 BTU</strong>. Para una sala cerrada de <strong>20 a 25 m²</strong>, revisa opciones de <strong>12,000 BTU</strong>. Antes de elegir, mide también la ventana por donde saldrá el aire caliente.</p>
+    <p>Un <strong>aire acondicionado portátil</strong> permite enfriar un ambiente sin montar una unidad en la pared. Si alquilas un departamento o trabajas en la sala y duermes en otro cuarto, puedes moverlo entre ambos. La clave es que puedas conectar y sellar el tubo de escape en cada habitación.</p>
+  </header>
+  <nav class="ef-nav" aria-label="Secciones de la guía">
+    <a href="#ef-btu">Calcular los m²</a><a href="#ef-tabla">Comparar precios</a><a href="#ef-modelos">Ver modelos</a><a href="#ef-consumo">Calcular el consumo</a><a href="#ef-preguntas">Preguntas frecuentes</a>
+  </nav>
+
+  <h2 id="ef-btu">¿De cuántos BTU debe ser mi aire acondicionado portátil?</h2>
+  <p>Multiplica el largo por el ancho del piso y compara el resultado con la cobertura que indica cada modelo. Los <strong>BTU por hora</strong> expresan la capacidad de enfriamiento. En las fichas suelen aparecer abreviados como BTU. Dos equipos de igual capacidad pueden anunciar coberturas distintas.</p>
+  <div class="ef-medida">
+    <div class="ef-plano" aria-hidden="true"><div class="ef-cuarto"><span>4 m</span><span>3 m</span><b>12 m²</b></div></div>
+    <div class="ef-ejemplo">
+      <h3>Un dormitorio de 3 × 4 metros</h3>
+      <p>Con 12 m² y sombra por la tarde, el <a href="https://www.efe.com.pe/aire-acondicionado-portatil-7000-btu-3-en-1-2036400033010500042702202607444179357.html">Kendal KAPP 7000</a> es un buen punto de partida. Si tienes un ventanal orientado al oeste y el sol da de lleno sobre la cama, compara también el <a href="https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html">Imaco de 9,000 BTU</a>.</p>
+    </div>
+  </div>
+  <ul>
+    <li><strong>Cuarto de 15 m² (3 × 5 m).</strong> Compara el bloqueo para niños del Imaco con el kit de ventana del Kendal de 9,000 BTU. Revisa qué accesorios necesitas comprar por separado.</li>
+    <li><strong>Sala de 20 m² (4 × 5 m).</strong> Las fichas del Kendal de 9,000 BTU y del Sole de 12,000 BTU incluyen esta superficie. Si hay un techo alto, varias personas o sol directo, consulta la capacidad necesaria con el instalador.</li>
+    <li><strong>Sala comedor de 25 m² o más.</strong> Si se comunica con una cocina abierta, incluye esa superficie en el cálculo. Antes de comprar un equipo al límite de su cobertura, solicita una evaluación del ambiente.</li>
+  </ul>
+
+  <h2 id="ef-tabla">Comparativa de aires acondicionados portátiles y precios en Perú</h2>
+  <p>Los cuatro modelos enfrían, ventilan y deshumidifican. La tabla reúne las coberturas y funciones que cada vendedor declara en <a href="https://www.efe.com.pe/electrohogar/climatizacion/aires-acondicionados.html">Tiendas EFE</a>. En celular, desliza la tabla para ver los precios.</p>
+  <div class="ef-tabla" tabindex="0" role="region" aria-label="Comparación de cuatro aires acondicionados por BTU, cobertura, funciones y precio">
+    <table aria-labelledby="ef-tabla" aria-describedby="ef-precios">
+      <thead><tr><th scope="col">Marca y modelo</th><th scope="col">BTU/h</th><th scope="col">Cobertura indicada</th><th scope="col">Funciones y accesorios</th><th scope="col">Precio ref.</th></tr></thead>
+      <tbody>
+    <tr><th scope="row"><a href="https://www.efe.com.pe/aire-acondicionado-portatil-7000-btu-3-en-1-2036400033010500042702202607444179357.html">Kendal KAPP 7000</a></th><td>7,000</td><td>Hasta 18 m²</td><td>Kit de ventana, control remoto y temporizador de 24 h.</td><td><strong>S/ 1,419</strong></td></tr>
+    <tr><th scope="row"><a href="https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html">Imaco AC9010G</a></th><td>9,000</td><td>Hasta 15 m²</td><td>Bloqueo para niños, panel digital y temporizador de 24 h.</td><td><strong>S/ 1,489</strong></td></tr>
+    <tr><th scope="row"><a href="https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-3-en-1-2036400033010501042702202607444174660.html">Kendal KAPP 9000</a></th><td>9,000</td><td>22 m²</td><td>Kit de ventana, control remoto y ruedas multidireccionales.</td><td><strong>S/ 1,539</strong></td></tr>
+    <tr><th scope="row"><a href="https://www.efe.com.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html">Sole SOLAIR012</a></th><td>12,000</td><td>20 a 25 m²</td><td>Modo Smart, oscilación Swing y nivel sonoro declarado de 52 dB.</td><td><strong>S/ 2,799</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ef-pie" id="ef-precios">Precios de referencia en soles consultados el 15 de diciembre de 2026. La cobertura depende de las condiciones del espacio. Confirma precio, stock, vendedor, garantía y costo de envío a tu distrito en cada ficha.</p>
+  <aside class="ef-nota"><p><strong>¿Qué cambia por S/ 50 más?</strong> El Imaco AC9010G y el Kendal KAPP 9000 tienen la misma capacidad nominal. El Imaco cuesta S/ 1,489 y destaca por el bloqueo para niños. Por S/ 1,539, el Kendal especifica que trae manguera y adaptador. Si tu ventana requiere un accesorio especial, suma su precio antes de decidir.</p></aside>
+
+  <h2 id="ef-modelos">Cuatro modelos de Kendal, Imaco y Sole en Tiendas EFE</h2>
+  <div class="ef-grid">
+    <a class="ef-producto" href="https://www.efe.com.pe/aire-acondicionado-portatil-7000-btu-3-en-1-2036400033010500042702202607444179357.html"><img loading="lazy" decoding="async" src="https://www.efe.com.pe/media/catalog/product/o/r/orig_3301050004_830831.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" width="400" height="400" alt="Aire acondicionado portátil Kendal KAPP 7000 de 7,000 BTU"><span>7,000 BTU</span><strong>Kendal KAPP 7000</strong><b>Ver producto →</b></a>
+    <a class="ef-producto" href="https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html"><img loading="lazy" decoding="async" src="https://www.efe.com.pe/media/catalog/product/o/r/orig_orige130e40840c2b24685e67f2d99feeaaf375605_624916.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" width="400" height="400" alt="Aire acondicionado portátil Imaco AC9010G de 9,000 BTU"><span>9,000 BTU</span><strong>Imaco AC9010G</strong><b>Ver producto →</b></a>
+    <a class="ef-producto" href="https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-3-en-1-2036400033010501042702202607444174660.html"><img loading="lazy" decoding="async" src="https://www.efe.com.pe/media/catalog/product/o/r/orig_3301050104_106027.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" width="400" height="400" alt="Aire acondicionado portátil Kendal KAPP 9000 de 9,000 BTU"><span>9,000 BTU</span><strong>Kendal KAPP 9000</strong><b>Ver producto →</b></a>
+    <a class="ef-producto" href="https://www.efe.com.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html"><img loading="lazy" decoding="async" src="https://www.efe.com.pe/media/catalog/product/o/r/orig_orig1351b6524f2a4ac28cbfe8ccc65ba069-14042_153008.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" width="400" height="400" alt="Aire acondicionado portátil Sole SOLAIR012 de 12,000 BTU"><span>12,000 BTU</span><strong>Sole SOLAIR012</strong><b>Ver producto →</b></a>
+  </div>
+  <p>Si tienes poco espacio, mide el lugar donde irá el equipo con la manguera conectada. Los dos Kendal de la tabla indican <strong>69 × 33 × 28 cm</strong>. Reserva además el espacio libre que exige el manual para la entrada de aire y para retirar el filtro.</p>
+
+  <h2>¿Por qué elegir un portátil y cuándo conviene un split?</h2>
+  <p><strong>Elige un portátil</strong> si necesitas enfriar un cuarto a la vez y prefieres evitar una instalación fija. Antes de moverlo de la sala al dormitorio, comprueba que el adaptador sirva en ambas ventanas. Un segundo kit compatible puede ahorrarte el trabajo de desmontarlo cada noche.</p>
+  <p><strong>Considera un split</strong> si climatizarás el mismo dormitorio a diario, tienes permiso para instalar la unidad exterior y te preocupa el ruido al dormir. El compresor queda fuera del cuarto. Suma la instalación y el mantenimiento al presupuesto y compara <a href="https://www.efe.com.pe/electrohogar/climatizacion/aires-acondicionados.html">los tipos de aire acondicionado disponibles</a>.</p>
+  <h3>¿Qué significa inverter?</h3>
+  <p>Un compresor inverter puede ajustar su velocidad a la demanda de frío. Si usarás el equipo varias horas seguidas, compara la eficiencia y el consumo declarados. El modo nocturno, el temporizador y la conexión wifi son funciones distintas. Confirma la tecnología del compresor en la ficha del modelo.</p>
+
+  <h2 id="ef-consumo">¿Cuánta electricidad consume un aire acondicionado portátil?</h2>
+  <p>Para estimar el gasto, busca la <strong>potencia eléctrica de entrada en watts (W)</strong> en la etiqueta. Divide ese valor entre 1,000 y multiplícalo por las horas de uso. Obtendrás una estimación de la energía en kilovatios hora (kWh).</p>
+  <aside class="ef-nota"><p><strong>Ejemplo de consumo mensual.</strong> Si un equipo mantiene una potencia media de 1,000 W durante 4 horas diarias por 30 días, consume 1 × 4 × 30 = <strong>120 kWh</strong>. Con una tarifa ilustrativa de S/ 0.75 por kWh, la energía costaría <strong>S/ 90 al mes</strong>. Sustituye esa tarifa por la de tu recibo. El consumo real cambia con los ciclos del compresor y la temperatura exterior.</p></aside>
+
+  <h2>¿A cuántos grados poner el aire en el verano 2026–2027 en Perú?</h2>
+  <p>Para un ambiente bien aislado, Osinergmin recomienda ajustar el aire acondicionado entre <strong>24 y 26 °C</strong>. Prueba primero con 25 °C y baja las cortinas antes de que el sol llegue a la ventana. Así reduces el calor que entra al cuarto durante la tarde.</p>
+  <p>Según el calendario del SENAMHI, el verano comienza el <strong>21 de diciembre de 2026</strong>. En Lima Oeste, las temperaturas máximas normales son de 23,9 °C en diciembre, 25,8 °C en enero y 26,5 °C en febrero. Son promedios históricos al aire libre. La temperatura de tu dormitorio puede ser distinta, sobre todo si está en el último piso.</p>
+  <p>Antes de las semanas más calurosas, mide tu ambiente a la hora en que sueles usarlo. Si compras en oferta, compara el precio final con despacho, revisa la fecha de entrega y prueba el ajuste del kit de ventana apenas recibas el equipo.</p>
+
+  <h2>Cómo instalar el aire acondicionado portátil en tu ventana</h2>
+  <ol>
+    <li><strong>Identifica cómo abre la ventana.</strong> Si es corrediza, compara el largo del riel con el alcance del panel ajustable. Si es batiente, busca un sello compatible con la apertura de la hoja.</li>
+    <li><strong>Ubica el equipo en el piso nivelado.</strong> Respeta las distancias y el tiempo de espera después del transporte indicados en el manual. Comprueba que el tomacorriente cumpla las especificaciones del fabricante.</li>
+    <li><strong>Conecta la manguera al exterior.</strong> Evita dobleces pronunciados y sella las ranuras alrededor del adaptador. Deja libres las rejillas del equipo.</li>
+    <li><strong>Comprueba el drenaje.</strong> Sigue el manual para el modo elegido. Cierra la puerta del ambiente, selecciona frío y comprueba que el aire caliente salga al exterior.</li>
+  </ol>
+  <h3>¿Por qué mi aire acondicionado portátil no enfría?</h3>
+  <p>Verifica primero que esté en modo frío y que la temperatura elegida sea menor que la del cuarto. Revisa si la manguera se dobló o si entra calor por la ventana. Con el equipo apagado y desconectado, limpia el filtro según el manual. Si aparece un código de error o el problema continúa, consulta al servicio técnico.</p>
+
+  <h2>¿Qué más puedes comprar para combatir el calor?</h2>
+  <p>Si te basta una brisa mientras trabajas, revisa los <a href="https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html">ventiladores de Tiendas EFE</a>. Si vives en una zona seca y puedes mantener el ambiente ventilado, también puedes evaluar un enfriador evaporativo.</p>
+  <ul>
+    <li><a href="https://www.efe.com.pe/ventilador-3-en-1-3v-90w-coldex-cx-fanm1832.html"><strong>Ventilador Coldex CX-FANM1832 de 90 W</strong></a>. Puedes usarlo de pedestal, sobre una mesa o en la pared. Mueve el aire para refrescar a quien está cerca. Precio de referencia de S/ 249.</li>
+    <li><a href="https://www.efe.com.pe/rapifresco-sole-ultra-cool-20l-3120solrap001.html"><strong>Enfriador Sole Rapifresco Ultra Cool de 20 L</strong></a>. Usa agua para refrescar el aire por evaporación. Rinde mejor con poca humedad. Si el cuarto ya se siente húmedo, considera un equipo con deshumidificación. Precio de referencia de S/ 599.</li>
+  </ul>
+  <p>Consulta las opciones de <a href="https://www.efe.com.pe/electrohogar/climatizacion.html">climatización para el hogar</a> y verifica los precios y condiciones de entrega vigentes.</p>
+
+  <h2 id="ef-preguntas">Preguntas frecuentes sobre aires acondicionados portátiles</h2>
+  <details><summary>¿Cuántos BTU necesito para un cuarto de 3 × 4 metros?</summary><p>Un dormitorio de 3 × 4 m tiene 12 m². Puedes empezar por el Kendal KAPP de 7,000 BTU y compararlo con el Imaco de 9,000 BTU si entra mucho sol por la tarde. Verifica la cobertura y la altura del techo antes de decidir.</p></details>
+  <details><summary>¿Cuántos metros cuadrados cubre un aire acondicionado portátil de 9,000 BTU?</summary><p>Depende del modelo y de las condiciones de uso. La ficha del Imaco AC9010G indica hasta 15 m² y la del Kendal KAPP 9000 señala 22 m². Ambos valores son referencias de los vendedores.</p></details>
+  <details><summary>¿Se puede usar un aire acondicionado portátil sin ventana?</summary><p>Para enfriar, el equipo necesita expulsar el aire caliente al exterior. Si no tienes ventana, consulta en el manual si admite otra salida. Dejar la manguera dentro del cuarto devuelve el calor al ambiente.</p></details>
+  <details><summary>¿Cuántos grados baja la temperatura de una habitación?</summary><p>No hay una reducción fija. Si tu cuarto está a 30 °C y programas 25 °C, buscas bajar 5 °C. Alcanzar esa temperatura depende de la capacidad del equipo, la entrada de calor y el sellado de la ventana.</p></details>
+  <details><summary>¿Qué debo revisar si quiero un aire acondicionado portátil silencioso para dormir?</summary><p>Compara los decibelios en la misma velocidad y modo de uso. El Sole SOLAIR012 declara 52 dB. Para dormir, revisa también si puedes apagar la pantalla, reducir la velocidad del ventilador o programar el apagado.</p></details>
+  <details><summary>¿Hay que echarle agua a un aire acondicionado portátil?</summary><p>Para enfriar, los equipos de compresor de esta guía no necesitan que llenes un tanque de agua. Sí pueden acumular condensación. Revisa si debes vaciar el depósito o conectar un drenaje, especialmente al deshumidificar.</p></details>
+  <details><summary>¿Un mini aire acondicionado sin tubo enfría igual?</summary><p>Si funciona con agua y un ventilador, es un enfriador evaporativo. Puede refrescar una zona en clima seco, pero no ofrece el mismo control de temperatura que un portátil con compresor y salida de aire caliente.</p></details>
+  <details><summary>¿Cuánto cuesta un aire acondicionado portátil en Perú?</summary><p>En esta selección de Tiendas EFE, los precios de referencia van de S/ 1,419 a S/ 2,799. Los dos modelos de 9,000 BTU cuestan S/ 1,489 y S/ 1,539 en la comparación. Confirma el importe vigente y el envío a tu distrito en cada ficha.</p></details>
+  <div class="ef-cta"><strong>Encuentra un aire acondicionado para tu espacio</strong><a href="https://www.efe.com.pe/electrohogar/climatizacion/aires-acondicionados.html">Ver aires acondicionados →</a></div>
+  <p class="ef-pie ef-datos"><strong>Fuentes de la guía.</strong> Fichas de productos de Tiendas EFE consultadas el 15 de diciembre de 2026, calendario de estaciones y temperaturas normales de Lima Oeste del SENAMHI, y recomendaciones de uso eficiente de energía de Osinergmin.</p>
+</article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.efe.com.pe/#organization",
+      "name": "Tiendas EFE",
+      "url": "https://www.efe.com.pe/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.efe.com.pe/blog/post/aire-acondicionado-portatil#articulo",
+      "url": "https://www.efe.com.pe/blog/post/aire-acondicionado-portatil",
+      "mainEntityOfPage": "https://www.efe.com.pe/blog/post/aire-acondicionado-portatil",
+      "headline": "¿Qué aire acondicionado portátil elegir según el tamaño de tu cuarto?",
+      "description": "Compara aires acondicionados portátiles de 7,000 a 12,000 BTU en Perú. Revisa precios, cobertura y qué modelo elegir para tu cuarto.",
+      "inLanguage": "es-PE",
+      "articleSection": "Climatización",
+      "author": {
+        "@id": "https://www.efe.com.pe/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.efe.com.pe/#organization"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Aire acondicionado portátil"
+      },
+      "mentions": {
+        "@id": "https://www.efe.com.pe/blog/post/aire-acondicionado-portatil#ef-modelos"
+      },
+      "hasPart": {
+        "@id": "https://www.efe.com.pe/blog/post/aire-acondicionado-portatil#ef-preguntas"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.efe.com.pe/blog/post/aire-acondicionado-portatil#ef-modelos",
+      "name": "Aires acondicionados portátiles de Tiendas EFE",
+      "numberOfItems": 4,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kendal KAPP 7000 de 7,000 BTU",
+          "url": "https://www.efe.com.pe/aire-acondicionado-portatil-7000-btu-3-en-1-2036400033010500042702202607444179357.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Imaco AC9010G de 9,000 BTU",
+          "url": "https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kendal KAPP 9000 de 9,000 BTU",
+          "url": "https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-3-en-1-2036400033010501042702202607444174660.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Sole SOLAIR012 de 12,000 BTU",
+          "url": "https://www.efe.com.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.efe.com.pe/blog/post/aire-acondicionado-portatil#ef-preguntas",
+      "inLanguage": "es-PE",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuántos BTU necesito para un cuarto de 3 × 4 metros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un dormitorio de 3 × 4 m tiene 12 m². Puedes empezar por el Kendal KAPP de 7,000 BTU y compararlo con el Imaco de 9,000 BTU si entra mucho sol por la tarde. Verifica la cobertura y la altura del techo antes de decidir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos metros cuadrados cubre un aire acondicionado portátil de 9,000 BTU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende del modelo y de las condiciones de uso. La ficha del Imaco AC9010G indica hasta 15 m² y la del Kendal KAPP 9000 señala 22 m². Ambos valores son referencias de los vendedores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se puede usar un aire acondicionado portátil sin ventana?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para enfriar, el equipo necesita expulsar el aire caliente al exterior. Si no tienes ventana, consulta en el manual si admite otra salida. Dejar la manguera dentro del cuarto devuelve el calor al ambiente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos grados baja la temperatura de una habitación?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No hay una reducción fija. Si tu cuarto está a 30 °C y programas 25 °C, buscas bajar 5 °C. Alcanzar esa temperatura depende de la capacidad del equipo, la entrada de calor y el sellado de la ventana."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué debo revisar si quiero un aire acondicionado portátil silencioso para dormir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compara los decibelios en la misma velocidad y modo de uso. El Sole SOLAIR012 declara 52 dB. Para dormir, revisa también si puedes apagar la pantalla, reducir la velocidad del ventilador o programar el apagado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay que echarle agua a un aire acondicionado portátil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para enfriar, los equipos de compresor de esta guía no necesitan que llenes un tanque de agua. Sí pueden acumular condensación. Revisa si debes vaciar el depósito o conectar un drenaje, especialmente al deshumidificar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Un mini aire acondicionado sin tubo enfría igual?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si funciona con agua y un ventilador, es un enfriador evaporativo. Puede refrescar una zona en clima seco, pero no ofrece el mismo control de temperatura que un portátil con compresor y salida de aire caliente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta un aire acondicionado portátil en Perú?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En esta selección de Tiendas EFE, los precios de referencia van de S/ 1,419 a S/ 2,799. Los dos modelos de 9,000 BTU cuestan S/ 1,489 y S/ 1,539 en la comparación. Confirma el importe vigente y el envío a tu distrito en cada ficha."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
