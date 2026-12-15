@@ -1,0 +1,363 @@
+<style>
+.efe-vent{--tinta:#102c56;--azul:#0049ae;--borde:#c3d3e6;--claro:#eef7ff;--sol:#ffda34;max-width:960px;margin:0 auto;color:#233955;font:16px/1.65 Arial,Helvetica,sans-serif;text-align:left;overflow-wrap:break-word}
+.efe-vent *{box-sizing:border-box}
+.efe-vent :is(h1,h2,h3,p,li,summary,td,th){font-family:inherit;letter-spacing:normal;text-align:left;text-transform:none;color:inherit}
+.efe-vent :is(h1,h2,h3){text-wrap:balance;color:var(--tinta);font-weight:750;line-height:1.2}
+.efe-vent h1{font-size:clamp(30px,4.5vw,48px);margin:10px 0 16px;letter-spacing:-.035em}
+.efe-vent h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.025em;margin:38px 0 14px}
+.efe-vent h3{font-size:19px;margin:22px 0 8px}
+.efe-vent :is(p,li){font-size:16px;line-height:1.65;margin:0 0 14px}
+.efe-vent :is(ul,ol){padding:0 0 0 23px;margin:12px 0 20px}
+.efe-vent li{margin:0 0 8px;padding-left:3px}
+.efe-vent li::marker{font-weight:bold;color:var(--azul)}
+.efe-vent a{color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+.efe-vent a:hover{text-decoration-thickness:2px}
+.efe-vent :focus-visible{outline:3px solid #e17400;outline-offset:3px}
+.efe-vent [id]{scroll-margin-top:110px}
+.efe-vent .ef-kicker{display:flex;align-items:center;gap:10px;text-transform:uppercase;color:var(--azul);font:bold 12px/1.4 Arial;letter-spacing:.13em;margin-bottom:8px}
+.efe-vent .ef-kicker:before{content:"";width:27px;height:5px;background:var(--sol)}
+.efe-vent .ef-intro{font-size:18px;line-height:1.6}
+.efe-vent .ef-nav{border-block:1px solid var(--borde);display:flex;gap:8px 24px;flex-wrap:wrap;padding:13px 0;font:bold 14px/1.5 Arial;margin:20px 0 26px}
+.efe-vent .ef-nav a{text-decoration:none}
+.efe-vent .ef-nav a:hover{text-decoration:underline}
+.efe-vent .ef-tabla{overflow:auto;margin:20px 0 10px;border-radius:8px;border:1px solid #778698}
+.efe-vent table{width:100%;min-width:665px;margin:0;border-collapse:collapse;table-layout:auto;background:white;font-variant-numeric:tabular-nums}
+.efe-vent :is(td,th){font-size:14px;line-height:1.48;padding:13px 12px;vertical-align:middle;border:1px solid #8896a6;border-top:0;border-left:0}
+.efe-vent thead th{background:#093d8d;color:white;font-weight:bold}
+.efe-vent th:first-child{width:20%}
+.efe-vent td:nth-child(3){width:17%}
+.efe-vent tr>:last-child{white-space:nowrap;border-right:0}
+.efe-vent tbody tr:last-child>*{border-bottom:0}
+.efe-vent tbody tr:nth-child(even){background:#f1f7ff}
+.efe-vent .ef-pie{font:14px/1.55 Arial;color:#465f77}
+.efe-vent .ef-nota{background:var(--claro);padding:16px 20px;border-left:5px solid #0c64cd;margin:20px 0}
+.efe-vent .ef-nativo{display:none}
+.efe-vent .ef-nativo:has(.product-item){display:block}
+.efe-vent .ef-nativo:has(.product-item) + .ef-grid{display:none}
+.efe-vent .ef-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,44%),1fr));gap:12px;margin-block:15px}
+.efe-vent .ef-producto{display:flex;flex-direction:column;align-items:flex-start;background:white;border:1px solid var(--borde);border-radius:12px;padding:14px;text-decoration:none;min-width:0;color:var(--tinta);line-height:1.35}
+.efe-vent .ef-producto:hover{border-color:#085fc9;box-shadow:0 3px 10px #14498e17}
+.efe-vent .ef-producto img{display:block;align-self:center;width:100%;max-width:175px;height:auto;aspect-ratio:1;object-fit:contain;font-size:12px}
+.efe-vent .ef-producto span{font:bold 12px/1.4 Arial;letter-spacing:.04em;color:var(--azul);margin:12px 0 4px}
+.efe-vent .ef-producto strong{font-size:16px;margin-bottom:16px}
+.efe-vent .ef-producto b{margin-top:auto;font:bold 14px/1.4 Arial;color:var(--azul)}
+.efe-vent .ef-cta{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:26px;background:#063c98;color:white;margin:28px 0 18px;border-radius:14px}
+.efe-vent .ef-cta strong{font:bold 23px/1.24 Arial;flex:1 1 280px;color:white}
+.efe-vent .ef-cta a{display:inline-block;background:var(--sol);color:#102c56;border-radius:30px;padding:13px 20px;text-decoration:none;font:bold 15px/1.35 Arial}
+.efe-vent .ef-cta a:hover{background:#ffeb85}
+.efe-vent details{border-top:1px solid var(--borde);padding:0}
+.efe-vent details:last-of-type{border-bottom:1px solid var(--borde)}
+.efe-vent summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;padding:16px 0;font-size:16px;line-height:1.4;font-weight:700;color:var(--tinta)}
+.efe-vent summary::-webkit-details-marker{display:none}
+.efe-vent summary:after{content:"+";font:24px/1 Arial;color:var(--azul)}
+.efe-vent details[open] summary:after{content:"−"}
+.efe-vent details[open] summary{color:var(--azul)}
+@media(max-width:680px){
+.efe-vent .ef-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.efe-vent .ef-producto{padding:10px}
+.efe-vent .ef-producto strong{font-size:15px}
+.efe-vent .ef-nav{gap:8px 17px}
+.efe-vent .ef-tabla th:first-child{position:sticky;left:0;background:#f2f7ff;box-shadow:1px 0 0 #8896a6}
+.efe-vent .ef-tabla thead th:first-child{background:#093d8d}
+.efe-vent .ef-tabla :is(th,td){padding:10px 9px}
+}
+
+.efe-vent .ef-top{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,3vw,34px);align-items:center}
+.efe-vent .ef-portada{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.efe-vent .ef-top h1{font-size:clamp(30px,3.55vw,42px);line-height:1.13;margin-bottom:18px;text-wrap:pretty}
+.efe-vent .ef-top p.ef-intro{font-size:17px;margin:0}
+.efe-vent .ef-tipos{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:0;list-style:none;counter-reset:vent;margin-top:20px}
+.efe-vent .ef-tipos li{position:relative;padding:14px 0 14px 40px;border-top:1px solid var(--borde);margin:0;font-size:15px;counter-increment:vent}
+.efe-vent .ef-tipos li::before{content:counter(vent,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:700;color:var(--azul)}
+.efe-vent .ef-tipos strong{display:block;color:var(--tinta);font-size:17px}
+.efe-vent .ef-nota p{margin:0}
+.efe-vent .ef-tabla td:nth-child(3){width:auto}
+.efe-vent .ef-tabla th:first-child{width:19%}
+.efe-vent .ef-tabla a{overflow-wrap:anywhere}
+@media(max-width:760px){.efe-vent .ef-top,.efe-vent .ef-tipos{grid-template-columns:1fr}.efe-vent .ef-portada{max-width:480px;margin:auto}.efe-vent .ef-top h1{font-size:31px}}
+@media(min-width:681px){.efe-vent .ef-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.efe-vent .ef-nativo .block-products-list{margin:18px 0 26px;clear:both}
+.efe-vent .ef-nativo .block-title{display:none}
+.efe-vent .ef-nativo .product-items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px;margin:0!important;padding:4px 2px 12px!important;width:100%!important;list-style:none}
+.efe-vent .ef-nativo li.product-item{width:auto!important;max-width:none!important;margin:0!important;padding:16px!important;list-style:none;background:#fff;border:1px solid var(--borde);border-radius:12px;box-sizing:border-box}
+.efe-vent .ef-nativo li.product-item::marker{content:""}
+.efe-vent .ef-nativo .product-item-info{width:100%!important}
+.efe-vent .ef-nativo .product-item-photo,.efe-vent .ef-nativo .product-image-container{display:block;width:100%!important}
+.efe-vent .ef-nativo .product-image-photo{width:100%!important;height:auto!important;max-width:100%}
+.efe-vent .ef-nativo .product-item-name{display:block;margin:10px 0 8px;font-size:14px;line-height:1.35}
+.efe-vent .ef-nativo .product-item-name a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none;color:var(--tinta)}
+@media(max-width:1023px){
+.efe-vent .ef-nativo .product-items{display:flex!important;flex-wrap:nowrap;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-padding-left:2px}
+.efe-vent .ef-nativo li.product-item{flex:0 0 min(64%,250px);scroll-snap-align:start}
+}
+.efe-vent .ef-top{grid-template-columns:1fr}
+.efe-vent .ef-kicker:before{content:none}
+</style>
+<article class="efe-vent" lang="es-PE">
+<header class="ef-top">
+<div><p class="ef-kicker">Tiendas EFE · Verano</p>
+<p class="ef-intro">Si el ventilador va junto a tu cama, busca una velocidad baja que te deje dormir. Si lo compartirán varias personas en la sala, fíjate en el ángulo de oscilación. Y si la base bloquearía el paso, piensa en un modelo de pared o techo.</p></div>
+</header>
+<nav class="ef-nav" aria-label="Secciones de la guía"><a href="#ef-tipos">Tipos de ventiladores</a><a href="#ef-modelos">Modelos y precios</a><a href="#ef-consumo">Consumo mensual</a><a href="#ef-verano">Otros productos de verano</a><a href="#ef-faq">Preguntas frecuentes</a></nav>
+<p>Un ventilador mueve el aire y ayuda a que el sudor se evapore de la piel. Por eso puedes sentirte más fresco aunque el termómetro siga marcando la misma temperatura. Si quieres que baje la temperatura del cuarto, al final de esta guía encontrarás también <a href="#ef-verano">aires acondicionados portátiles</a>.</p>
+
+<h2 id="ef-tipos">8 tipos de ventiladores y dónde usarlos</h2>
+<p>Antes de comparar los <a href="https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html">ventiladores de Tiendas EFE</a>, imagina el recorrido del aire desde el equipo hasta donde vas a sentarte o dormir. El respaldo de un sofá, una mesa o el borde de una cama alta pueden cortar la corriente.</p>
+<ol class="ef-tipos"><li><strong>De pie o pedestal.</strong> Sala con sillones a distintas alturas. La altura regulable ayuda a dirigir el aire por encima del sofá.</li>
+<li><strong>3 en 1.</strong> Sala de día y zona de estudio por la tarde. Según los accesorios, puedes alternar entre pedestal, mesa y pared.</li>
+<li><strong>De torre.</strong> Dormitorio con poco espacio al lado de la cama. Su salida vertical aprovecha un rincón estrecho.</li>
+<li><strong>De pared.</strong> Comedor estrecho o zona de paso. Se fija a un lateral para despejar el piso.</li>
+<li><strong>De techo.</strong> Sala o comedor con varios asientos bajo el equipo. Distribuye el aire desde arriba sin ocupar espacio en el piso.</li>
+<li><strong>De mesa o box.</strong> Escritorio o rincón de lectura con una superficie amplia. Dirige la brisa hacia una persona o recircula el aire de la zona.</li>
+<li><strong>Portátil de cuello.</strong> Traslados, caminatas o una espera al aire libre. Deja las manos libres. En modelos recargables, revisa la autonomía.</li>
+<li><strong>Industrial.</strong> Taller, gimnasio o local de atención amplio. Prioriza el caudal y la orientación del aire hacia una zona amplia.</li></ol>
+<h3>Para dormir o trabajar en casa</h3>
+<p>En un dormitorio de 3 × 4 m, prueba primero si queda espacio junto a la cama para una torre como la <a href="https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html">Coldex CX-FANT4301</a>. Su temporizador permite programar el apagado y el control remoto evita que tengas que levantarte para cambiar el ajuste. Si haces videollamadas, orienta la brisa hacia tu costado para que el aire golpee menos el micrófono.</p>
+<h3>Para la sala y el comedor</h3>
+<p>Si tienes dos sillones en ángulo, coloca un ventilador de pie donde la oscilación alcance ambos asientos. El <a href="https://www.efe.com.pe/ventilador-pie-80w-doble-aspa-16-bord-s1663-ne-bord.html">Bord S1663</a> permite regular la altura. Si quieres usar el mismo equipo en una mesa o en la pared, el <a href="https://www.efe.com.pe/ventilador-3-en-1-3v-90w-coldex-cx-fanm1832.html">Coldex 3 en 1</a> ofrece esas opciones además del pedestal.</p>
+<h3>Para un negocio o taller</h3>
+<p>En un local con estantes altos, elige primero qué zona quieres refrescar. El <a href="https://www.efe.com.pe/ventilador-industrial-v2000-3vel-bord.html">Bord V2000 industrial</a> permite orientar el flujo hacia una zona de trabajo. Si el objetivo es renovar el aire del local, revisa también las entradas y salidas de aire al exterior.</p>
+
+<h2 id="ef-modelos">Comparativa de ventiladores y precios en Perú</h2>
+<p>Dos modelos pueden costar lo mismo y resolver necesidades distintas. Con S/ 199, por ejemplo, puedes elegir el Imaco IVA13 para moverlo entre ambientes o el Imaco FW450 para dejar libre la superficie de trabajo. En celular, desliza la tabla para ver todas las columnas.</p>
+<div class="ef-tabla" role="region" aria-labelledby="ef-modelos" tabindex="0"><table aria-labelledby="ef-modelos"><thead><tr><th scope="col">Tipo</th><th scope="col">Marca y modelo</th><th scope="col">Potencia o tamaño</th><th scope="col">Características</th><th scope="col">Precio ref.</th></tr></thead><tbody>
+<tr><th scope="row">De pie o pedestal</th><td><a href="https://www.efe.com.pe/ventilador-pie-80w-doble-aspa-16-bord-s1663-ne-bord.html">Bord S1663</a></td><td>16″</td><td>Doble aspa, oscilación y altura regulable.</td><td><a href="https://www.efe.com.pe/ventilador-pie-80w-doble-aspa-16-bord-s1663-ne-bord.html">Ver precio</a></td></tr>
+<tr><th scope="row">3 en 1</th><td><a href="https://www.efe.com.pe/ventilador-3-en-1-3v-90w-coldex-cx-fanm1832.html">Coldex CX-FANM1832</a></td><td>90 W</td><td>Pedestal, mesa o pared. Incluye control remoto.</td><td>S/ 249</td></tr>
+<tr><th scope="row">De torre</th><td><a href="https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html">Coldex CX-FANT4301</a></td><td>60 W</td><td>Control remoto y temporizador.</td><td>S/ 349</td></tr>
+<tr><th scope="row">De pared</th><td><a href="https://www.efe.com.pe/ventilador-de-pared-16-fw450.html">Imaco FW450</a></td><td>45 W</td><td>Tres velocidades y montaje elevado.</td><td>S/ 199</td></tr>
+<tr><th scope="row">De techo</th><td><a href="https://www.efe.com.pe/ventilador-de-techo-bossko-bk-8230vte-gtx-bk-8230vte.html">Bossko BK-8230VTE</a></td><td>90 W</td><td>Cinco velocidades y diámetro de 142 cm.</td><td>S/ 149</td></tr>
+<tr><th scope="row">De mesa o box</th><td><a href="https://www.efe.com.pe/ventilador-imaco-iva13-16-iva13.html">Imaco IVA13</a></td><td>30 W</td><td>Recirculación de aire y apagado programable.</td><td>S/ 199</td></tr>
+<tr><th scope="row">Portátil de cuello</th><td><a href="https://www.efe.com.pe/vent-cuello-nf-001-negro-bord-nf-001-b-bord.html">Bord NF-001-B</a></td><td>2,4 W</td><td>Uso personal sin ocupar las manos. Pesa 210 g.</td><td>S/ 49</td></tr>
+<tr><th scope="row">Industrial</th><td><a href="https://www.efe.com.pe/ventilador-industrial-v2000-3vel-bord.html">Bord V2000</a></td><td>200 W</td><td>Aspas metálicas, tres velocidades y ángulo ajustable.</td><td>S/ 299</td></tr>
+</tbody></table></div>
+<p class="ef-pie">Precios de referencia consultados el 15 de diciembre de 2026 en Tiendas EFE. Las pulgadas indican el diámetro del ventilador de pie Bord. Revisa el precio vigente, el vendedor, la disponibilidad y el envío o retiro para tu distrito.</p>
+<h3>Cuatro ventiladores para comparar en casa</h3>
+<div class="ef-nativo">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="4" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`IVA13`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`CX-FANT4301`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`CX-FANM1832`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`FW450`^]^]"}}</div>
+<div class="ef-grid"><a class="ef-producto" href="https://www.efe.com.pe/ventilador-imaco-iva13-16-iva13.html"><img loading="lazy" width="400" height="400" src="https://www.efe.com.pe/media/catalog/product/i/v/iva13_1_v7zletgcoge25ofi.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" alt="Ventilador de mesa o box Imaco IVA13"><span>De mesa o box · 30 W</span><strong>Imaco IVA13</strong><b>Ver producto →</b></a>
+<a class="ef-producto" href="https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html"><img loading="lazy" width="400" height="400" src="https://www.efe.com.pe/media/catalog/product/c/x/cx-fant4301_1.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" alt="Ventilador de torre Coldex CX-FANT4301"><span>De torre · 60 W</span><strong>Coldex CX-FANT4301</strong><b>Ver producto →</b></a>
+<a class="ef-producto" href="https://www.efe.com.pe/ventilador-3-en-1-3v-90w-coldex-cx-fanm1832.html"><img loading="lazy" width="400" height="400" src="https://www.efe.com.pe/media/catalog/product/c/x/cx-fanm1832_1.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" alt="Ventilador 3 en 1 Coldex CX-FANM1832"><span>3 en 1 · 90 W</span><strong>Coldex CX-FANM1832</strong><b>Ver producto →</b></a>
+<a class="ef-producto" href="https://www.efe.com.pe/ventilador-de-pared-16-fw450.html"><img loading="lazy" width="400" height="400" src="https://www.efe.com.pe/media/catalog/product/f/w/fw450_1_6.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" alt="Ventilador de pared Imaco FW450"><span>De pared · 45 W</span><strong>Imaco FW450</strong><b>Ver producto →</b></a></div>
+<h2>¿Qué revisar antes de comprar un ventilador?</h2>
+<ul>
+<li><strong>Caudal de aire.</strong> Indica el volumen de aire que mueve por minuto o por hora. Para comparar dos fichas, multiplica los m³/min por 60 y tendrás m³/h. Por ejemplo, 40 m³/min equivalen a 2,400 m³/h.</li>
+<li><strong>Potencia eléctrica.</strong> Los watts ayudan a estimar el consumo. El caudal, la distancia y la dirección del aire determinan cómo sentirás la brisa.</li>
+<li><strong>Ruido.</strong> Compara los decibelios en condiciones equivalentes. Si duermes con el ventilador encendido, prueba la velocidad mínima y comprueba si puedes apagar las luces del panel.</li>
+<li><strong>Medidas y montaje.</strong> Deja espacio para que el cabezal gire sin tocar muebles ni cortinas. En pared o techo, confirma el tipo de soporte y considera el costo de instalación.</li>
+</ul>
+<aside class="ef-nota"><p><strong>Una prueba antes de comprar.</strong> Marca con cinta en el piso el espacio que ocuparía la base. Abre la puerta del clóset, corre la silla y camina alrededor de la cama. Si tienes que esquivar la marca, revisa una torre más estrecha o un modelo de pared.</p></aside>
+
+<h2 id="ef-consumo">¿Cuánto cuesta usar un ventilador ocho horas al día?</h2>
+<p>Para calcular el consumo mensual, multiplica los watts por las horas de uso al día y por los días del mes. Divide el resultado entre 1,000 para obtener los kWh y multiplícalos por la tarifa de tu recibo de luz.</p>
+<div class="ef-tabla" role="region" aria-labelledby="ef-consumo" tabindex="0"><table aria-labelledby="ef-consumo"><thead><tr><th scope="col">Modelo</th><th scope="col">Potencia</th><th scope="col">Energía en 30 días</th><th scope="col">Costo estimado</th></tr></thead><tbody>
+<tr><th scope="row">Imaco IVA13</th><td>30 W</td><td>7,2 kWh</td><td>S/ 5.40</td></tr>
+<tr><th scope="row">Imaco FW450</th><td>45 W</td><td>10,8 kWh</td><td>S/ 8.10</td></tr>
+<tr><th scope="row">Coldex CX-FANT4301</th><td>60 W</td><td>14,4 kWh</td><td>S/ 10.80</td></tr>
+<tr><th scope="row">Coldex CX-FANM1832</th><td>90 W</td><td>21,6 kWh</td><td>S/ 16.20</td></tr>
+</tbody></table></div>
+<p class="ef-pie">Ejemplo con 8 horas diarias durante 30 días, potencia nominal constante y una tarifa ilustrativa de S/ 0.75 por kWh. El consumo real varía según la velocidad elegida y el tiempo de funcionamiento.</p>
+<p>¿Te basta una hora de brisa al acostarte? En el ejemplo de 60 W, programar el apagado después de una hora reduce el consumo de 14,4 a 1,8 kWh en 30 noches.</p>
+
+<h2 id="ef-verano">Otros productos para el verano en Tiendas EFE</h2>
+<p>Si el sol de la tarde calienta tu dormitorio y sigue haciendo calor cuando te acuestas, define primero qué quieres conseguir. Para sentir una brisa mientras lees, un ventilador puede bastar. Para bajar la temperatura antes de dormir, compara los <a href="https://www.efe.com.pe/electrohogar/climatizacion/aires-acondicionados.html">aires acondicionados</a> según el tamaño del ambiente.</p>
+<div class="ef-tabla" role="region" aria-labelledby="ef-verano" tabindex="0"><table aria-labelledby="ef-verano"><thead><tr><th scope="col">Producto</th><th scope="col">Modelo</th><th scope="col">Capacidad</th><th scope="col">¿Cuándo elegirlo?</th><th scope="col">Precio ref.</th></tr></thead><tbody>
+<tr><th scope="row">Enfriador evaporativo</th><td><a href="https://www.efe.com.pe/rapifresco-sole-ultra-cool-20l-3120solrap001.html">Sole Rapifresco Ultra Cool</a></td><td>20 L</td><td>Para una zona seca y ventilada. El agua del depósito se evapora y añade humedad al aire.</td><td>S/ 599</td></tr>
+<tr><th scope="row">Aire acondicionado portátil</th><td><a href="https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html">Imaco AC9010G</a></td><td>9,000 BTU/h</td><td>Para un dormitorio cerrado de hasta 15 m² según la ficha. Incluye temporizador y bloqueo para niños.</td><td>S/ 1,489</td></tr>
+<tr><th scope="row">Aire acondicionado portátil</th><td><a href="https://www.efe.com.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html">Sole SOLAIR012</a></td><td>12,000 BTU/h</td><td>Para una sala cerrada de 20 a 25 m² según la ficha. Tiene oscilación y modo de deshumidificación.</td><td>S/ 2,799</td></tr>
+</tbody></table></div>
+<p class="ef-pie">Precios referenciales del 15 de diciembre de 2026. Los litros expresan la capacidad del depósito de agua. Los BTU/h indican la capacidad de enfriamiento. Las superficies son las declaradas en cada ficha.</p>
+
+<h3>¿Enfriador de aire o aire acondicionado portátil?</h3>
+<p>El <a href="https://www.efe.com.pe/rapifresco-sole-ultra-cool-20l-3120solrap001.html">enfriador Sole de 20 litros</a> aprovecha la evaporación del agua. Funciona mejor con aire seco y ventilación. Si tu ambiente ya es húmedo, un portátil con compresor y deshumidificación puede darte más control sobre la temperatura y la humedad.</p>
+<p>Para un cuarto de 3 × 5 m, la ficha del <a href="https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html">Imaco de 9,000 BTU</a> indica una cobertura de hasta 15 m². En una sala de 4 × 5 m, puedes revisar el <a href="https://www.efe.com.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html">Sole de 12,000 BTU</a>. Considera cuánto sol recibe el ambiente y verifica que puedas conectar el tubo de salida al exterior y sellar la ventana.</p>
+<div class="ef-nativo">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="3" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`3120SOLRAP001`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`AM7345975438975855MP`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`AM687564875875855MP`^]^]"}}</div>
+<p>Consulta nuestra <a href="https://www.efe.com.pe/blog/post/aire-acondicionado-portatil">guía para elegir un aire acondicionado portátil según los m² de tu cuarto</a>.</p>
+<p>Explora más <a href="https://www.efe.com.pe/electrohogar/climatizacion.html">productos de climatización</a> y revisa el costo total de entrega e instalación antes de decidir.</p>
+
+<h2 id="ef-faq">Preguntas frecuentes sobre ventiladores</h2>
+<details><summary>¿Qué ventilador es mejor para un dormitorio pequeño?</summary><p>Si queda un espacio angosto junto a la cama, mide la base de un ventilador de torre. Si esa zona es el único paso hacia la puerta, considera uno de pared. Para dormir, compara el ruido a velocidad baja y el temporizador.</p></details>
+<details><summary>¿Qué diferencia hay entre un ventilador de pie y uno de torre?</summary><p>En uno de pie puedes regular la altura del cabezal si el modelo lo permite. Una torre reparte el aire a través de una salida vertical. Compara la altura de esa salida con la del colchón o del sofá.</p></details>
+<details><summary>¿Cuántos watts debe tener un buen ventilador?</summary><p>Depende del uso. En esta guía hay un box de 30 W para una zona cercana, una torre de 60 W y un modelo 3 en 1 de 90 W. Para saber cuánto aire mueve cada equipo, compara el caudal en m³/min o m³/h en la misma unidad.</p></details>
+<details><summary>¿Un ventilador de cinco aspas da más aire que uno de tres?</summary><p>El número de aspas por sí solo no permite saberlo. También influyen el diámetro, la inclinación de las aspas y la velocidad de giro. Busca el caudal medido a la velocidad que piensas usar.</p></details>
+<details><summary>¿Cuál es el ventilador más silencioso para dormir?</summary><p>Para comparar el ruido necesitas el nivel sonoro en decibelios a la misma velocidad y distancia. Si falta ese dato, prueba la velocidad más baja y escucha también el movimiento de oscilación antes de elegir.</p></details>
+<details><summary>¿Cuánto gasta un ventilador de 60 W encendido toda la noche?</summary><p>Si trabaja a 60 W durante ocho horas, consume 0,48 kWh por noche. En 30 noches suma 14,4 kWh. Con una tarifa de ejemplo de S/ 0.75 por kWh, eso equivale a S/ 10.80 al mes.</p></details>
+<details><summary>¿Un ventilador enfría una habitación cerrada?</summary><p>La corriente de aire ayuda a que sientas menos calor mientras estás en la habitación. Para reducir la temperatura del aire en un cuarto cerrado, evalúa un aire acondicionado con una salida de calor al exterior.</p></details>
+<details><summary>¿Qué conviene comprar para verano en Lima si hay mucha humedad?</summary><p>Si buscas una brisa, considera un ventilador. Cuando además quieras enfriar y retirar humedad, compara aires acondicionados con modo de deshumidificación. Un enfriador evaporativo pierde eficacia cuando el aire ya está muy húmedo.</p></details>
+<details><summary>¿Cómo limpio el ventilador antes del verano?</summary><p>Apaga y desconecta el equipo. Retira el polvo de la rejilla con un paño suave y sigue el manual para acceder a las aspas. Evita mojar el motor y vuelve a colocar todas las protecciones antes de encenderlo.</p></details>
+<div class="ef-cta"><strong>Elige el ventilador que mejor se adapte a tu espacio</strong><a href="https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html">Ver ventiladores en EFE →</a></div>
+</article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.efe.com.pe/blog/post/guia-de-compra-de-ventiladores#post",
+      "mainEntityOfPage": "https://www.efe.com.pe/blog/post/guia-de-compra-de-ventiladores",
+      "url": "https://www.efe.com.pe/blog/post/guia-de-compra-de-ventiladores",
+      "headline": "Guía de compra de ventiladores: tipos y cuál elegir según tu espacio",
+      "description": "Compara tipos de ventiladores, precios y consumo. Elige un modelo de pie, torre, pared o techo para tu dormitorio, sala u oficina.",
+      "author": {
+        "@type": "Organization",
+        "name": "Tiendas EFE",
+        "url": "https://www.efe.com.pe/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Tiendas EFE",
+        "url": "https://www.efe.com.pe/"
+      },
+      "image": "https://www.efe.com.pe/media/mageplaza/blog/post/v/e/ventiladores-verano-efe.jpg",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "es-PE",
+      "articleSection": "Climatización",
+      "about": {
+        "@type": "Thing",
+        "name": "Ventiladores"
+      },
+      "mentions": {
+        "@id": "https://www.efe.com.pe/blog/post/guia-de-compra-de-ventiladores#ef-modelos"
+      },
+      "hasPart": {
+        "@id": "https://www.efe.com.pe/blog/post/guia-de-compra-de-ventiladores#ef-faq"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.efe.com.pe/blog/post/guia-de-compra-de-ventiladores#ef-modelos",
+      "name": "Comparativa de ventiladores y precios en Perú",
+      "numberOfItems": 8,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://www.efe.com.pe/ventilador-pie-80w-doble-aspa-16-bord-s1663-ne-bord.html",
+          "name": "Ventilador de pie o pedestal Bord S1663"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://www.efe.com.pe/ventilador-3-en-1-3v-90w-coldex-cx-fanm1832.html",
+          "name": "Ventilador 3 en 1 Coldex CX-FANM1832"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html",
+          "name": "Ventilador de torre Coldex CX-FANT4301"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://www.efe.com.pe/ventilador-de-pared-16-fw450.html",
+          "name": "Ventilador de pared Imaco FW450"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://www.efe.com.pe/ventilador-de-techo-bossko-bk-8230vte-gtx-bk-8230vte.html",
+          "name": "Ventilador de techo Bossko BK-8230VTE"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://www.efe.com.pe/ventilador-imaco-iva13-16-iva13.html",
+          "name": "Ventilador de mesa o box Imaco IVA13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://www.efe.com.pe/vent-cuello-nf-001-negro-bord-nf-001-b-bord.html",
+          "name": "Ventilador portátil de cuello Bord NF-001-B"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://www.efe.com.pe/ventilador-industrial-v2000-3vel-bord.html",
+          "name": "Ventilador industrial Bord V2000"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.efe.com.pe/blog/post/guia-de-compra-de-ventiladores#ef-faq",
+      "inLanguage": "es-PE",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué ventilador es mejor para un dormitorio pequeño?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si queda un espacio angosto junto a la cama, mide la base de un ventilador de torre. Si esa zona es el único paso hacia la puerta, considera uno de pared. Para dormir, compara el ruido a velocidad baja y el temporizador."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué diferencia hay entre un ventilador de pie y uno de torre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En uno de pie puedes regular la altura del cabezal si el modelo lo permite. Una torre reparte el aire a través de una salida vertical. Compara la altura de esa salida con la del colchón o del sofá."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos watts debe tener un buen ventilador?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende del uso. En esta guía hay un box de 30 W para una zona cercana, una torre de 60 W y un modelo 3 en 1 de 90 W. Para saber cuánto aire mueve cada equipo, compara el caudal en m³/min o m³/h en la misma unidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Un ventilador de cinco aspas da más aire que uno de tres?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El número de aspas por sí solo no permite saberlo. También influyen el diámetro, la inclinación de las aspas y la velocidad de giro. Busca el caudal medido a la velocidad que piensas usar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es el ventilador más silencioso para dormir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para comparar el ruido necesitas el nivel sonoro en decibelios a la misma velocidad y distancia. Si falta ese dato, prueba la velocidad más baja y escucha también el movimiento de oscilación antes de elegir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto gasta un ventilador de 60 W encendido toda la noche?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si trabaja a 60 W durante ocho horas, consume 0,48 kWh por noche. En 30 noches suma 14,4 kWh. Con una tarifa de ejemplo de S/ 0.75 por kWh, eso equivale a S/ 10.80 al mes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Un ventilador enfría una habitación cerrada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La corriente de aire ayuda a que sientas menos calor mientras estás en la habitación. Para reducir la temperatura del aire en un cuarto cerrado, evalúa un aire acondicionado con una salida de calor al exterior."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué conviene comprar para verano en Lima si hay mucha humedad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si buscas una brisa, considera un ventilador. Cuando además quieras enfriar y retirar humedad, compara aires acondicionados con modo de deshumidificación. Un enfriador evaporativo pierde eficacia cuando el aire ya está muy húmedo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo limpio el ventilador antes del verano?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apaga y desconecta el equipo. Retira el polvo de la rejilla con un paño suave y sigue el manual para acceder a las aspas. Evita mojar el motor y vuelve a colocar todas las protecciones antes de encenderlo."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
