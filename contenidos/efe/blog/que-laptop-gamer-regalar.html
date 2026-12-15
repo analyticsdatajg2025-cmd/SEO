@@ -1,0 +1,439 @@
+<style>
+.efe-gamer{--tinta:#102c56;--azul:#0049ae;--borde:#c3d3e6;--claro:#eef7ff;--sol:#ffda34;max-width:960px;margin:0 auto;color:#233955;font:16px/1.65 Arial,Helvetica,sans-serif;text-align:left;overflow-wrap:break-word}
+.efe-gamer *{box-sizing:border-box}
+.efe-gamer :is(h1,h2,h3,p,li,summary,td,th){font-family:inherit;letter-spacing:normal;text-align:left;text-transform:none;color:inherit}
+.efe-gamer :is(h1,h2,h3){text-wrap:balance;color:var(--tinta);font-weight:750;line-height:1.2}
+.efe-gamer h1{font-size:clamp(30px,4.5vw,48px);margin:10px 0 16px;letter-spacing:-.035em}
+.efe-gamer h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.025em;margin:38px 0 14px}
+.efe-gamer h3{font-size:19px;margin:22px 0 8px}
+.efe-gamer :is(p,li){font-size:16px;line-height:1.65;margin:0 0 14px}
+.efe-gamer :is(ul,ol){padding:0 0 0 23px;margin:12px 0 20px}
+.efe-gamer li{margin:0 0 8px;padding-left:3px}
+.efe-gamer li::marker{font-weight:bold;color:var(--azul)}
+.efe-gamer a{color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+.efe-gamer a:hover{text-decoration-thickness:2px}
+.efe-gamer :focus-visible{outline:3px solid #e17400;outline-offset:3px}
+.efe-gamer [id]{scroll-margin-top:110px}
+.efe-gamer .ef-kicker{display:flex;align-items:center;gap:10px;text-transform:uppercase;color:var(--azul);font:bold 12px/1.4 Arial;letter-spacing:.13em;margin-bottom:8px}
+.efe-gamer .ef-kicker:before{content:"";width:27px;height:5px;background:var(--sol)}
+.efe-gamer .ef-intro{font-size:18px;line-height:1.6}
+.efe-gamer .ef-nav{border-block:1px solid var(--borde);display:flex;gap:8px 24px;flex-wrap:wrap;padding:13px 0;font:bold 14px/1.5 Arial;margin:20px 0 26px}
+.efe-gamer .ef-nav a{text-decoration:none}
+.efe-gamer .ef-nav a:hover{text-decoration:underline}
+.efe-gamer .ef-tabla{overflow:auto;margin:20px 0 10px;border-radius:8px;border:1px solid #778698}
+.efe-gamer table{width:100%;min-width:665px;margin:0;border-collapse:collapse;table-layout:auto;background:white;font-variant-numeric:tabular-nums}
+.efe-gamer :is(td,th){font-size:14px;line-height:1.48;padding:13px 12px;vertical-align:middle;border:1px solid #8896a6;border-top:0;border-left:0}
+.efe-gamer thead th{background:#093d8d;color:white;font-weight:bold}
+.efe-gamer th:first-child{width:20%}
+.efe-gamer td:nth-child(3){width:17%}
+.efe-gamer tr>:last-child{white-space:nowrap;border-right:0}
+.efe-gamer tbody tr:last-child>*{border-bottom:0}
+.efe-gamer tbody tr:nth-child(even){background:#f1f7ff}
+.efe-gamer .ef-pie{font:14px/1.55 Arial;color:#465f77}
+.efe-gamer .ef-nota{background:var(--claro);padding:16px 20px;border-left:5px solid #0c64cd;margin:20px 0}
+.efe-gamer .ef-nativo{display:none}
+.efe-gamer .ef-nativo:has(.product-item){display:block}
+.efe-gamer .ef-nativo:has(.product-item) + .ef-grid{display:none}
+.efe-gamer .ef-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,44%),1fr));gap:12px;margin-block:15px}
+.efe-gamer .ef-producto{display:flex;flex-direction:column;align-items:flex-start;background:white;border:1px solid var(--borde);border-radius:12px;padding:14px;text-decoration:none;min-width:0;color:var(--tinta);line-height:1.35}
+.efe-gamer .ef-producto:hover{border-color:#085fc9;box-shadow:0 3px 10px #14498e17}
+.efe-gamer .ef-producto img{display:block;align-self:center;width:100%;max-width:175px;height:auto;aspect-ratio:1;object-fit:contain;font-size:12px}
+.efe-gamer .ef-producto span{font:bold 12px/1.4 Arial;letter-spacing:.04em;color:var(--azul);margin:12px 0 4px}
+.efe-gamer .ef-producto strong{font-size:16px;margin-bottom:16px}
+.efe-gamer .ef-producto b{margin-top:auto;font:bold 14px/1.4 Arial;color:var(--azul)}
+.efe-gamer .ef-cta{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:26px;background:#063c98;color:white;margin:28px 0 18px;border-radius:14px}
+.efe-gamer .ef-cta strong{font:bold 23px/1.24 Arial;flex:1 1 280px;color:white}
+.efe-gamer .ef-cta a{display:inline-block;background:var(--sol);color:#102c56;border-radius:30px;padding:13px 20px;text-decoration:none;font:bold 15px/1.35 Arial}
+.efe-gamer .ef-cta a:hover{background:#ffeb85}
+.efe-gamer details{border-top:1px solid var(--borde);padding:0}
+.efe-gamer details:last-of-type{border-bottom:1px solid var(--borde)}
+.efe-gamer summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;padding:16px 0;font-size:16px;line-height:1.4;font-weight:700;color:var(--tinta)}
+.efe-gamer summary::-webkit-details-marker{display:none}
+.efe-gamer summary:after{content:"+";font:24px/1 Arial;color:var(--azul)}
+.efe-gamer details[open] summary:after{content:"−"}
+.efe-gamer details[open] summary{color:var(--azul)}
+@media(max-width:680px){
+.efe-gamer .ef-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.efe-gamer .ef-producto{padding:10px}
+.efe-gamer .ef-producto strong{font-size:15px}
+.efe-gamer .ef-nav{gap:8px 17px}
+.efe-gamer .ef-tabla th:first-child{position:sticky;left:0;background:#f2f7ff;box-shadow:1px 0 0 #8896a6}
+.efe-gamer .ef-tabla thead th:first-child{background:#093d8d}
+.efe-gamer .ef-tabla :is(th,td){padding:10px 9px}
+}
+
+.efe-gamer .ef-top{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,3vw,34px);align-items:center}
+.efe-gamer .ef-portada{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.efe-gamer .ef-top h1{font-size:clamp(30px,3.55vw,42px);line-height:1.13;margin-bottom:18px;text-wrap:pretty}
+.efe-gamer .ef-top p.ef-intro{font-size:17px;margin:0}
+.efe-gamer .ef-tipos{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:0;list-style:none;counter-reset:gamer;margin-top:20px}
+.efe-gamer .ef-tipos li{position:relative;padding:14px 0 14px 40px;border-top:1px solid var(--borde);margin:0;font-size:15px;counter-increment:gamer}
+.efe-gamer .ef-tipos li::before{content:counter(gamer,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:700;color:var(--azul)}
+.efe-gamer .ef-tipos strong{display:block;color:var(--tinta);font-size:17px}
+.efe-gamer .ef-nota p{margin:0}
+.efe-gamer .ef-tabla td:nth-child(3){width:auto}
+.efe-gamer .ef-tabla th:first-child{width:19%}
+.efe-gamer .ef-tabla a{overflow-wrap:anywhere}
+@media(max-width:760px){.efe-gamer .ef-top,.efe-gamer .ef-tipos{grid-template-columns:1fr}.efe-gamer .ef-portada{max-width:480px;margin:auto}.efe-gamer .ef-top h1{font-size:31px}}
+@media(min-width:681px){.efe-gamer .ef-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.efe-gamer .ef-tabla th small,.efe-gamer .ef-producto small{display:block;font-size:12px;line-height:1.45;color:#475c77;font-weight:500;margin-top:5px;overflow-wrap:anywhere}
+.efe-gamer .ef-tabla tr>:last-child{white-space:normal}
+.efe-gamer .ef-tabla thead tr th:first-child{width:22%}
+.efe-gamer .ef-tabla[aria-labelledby="ef-modelos"] table{min-width:760px}
+.efe-gamer .ef-tabla[aria-labelledby="ef-modelos"] tr>:last-child{white-space:nowrap}
+.efe-gamer .ef-tabla[aria-labelledby="ef-modelos"] tr>:first-child{width:20%}
+.efe-gamer .ef-tabla[aria-labelledby="ef-modelos"] tr>:nth-child(4){width:16%}
+.efe-gamer .ef-work .ef-producto{background:#f3f8ff;border-top:4px solid #0c56bf}
+.efe-gamer .ef-work .ef-producto span{margin-top:0}
+.efe-gamer .ef-producto span{font-size:12px;letter-spacing:0}
+.efe-gamer .ef-producto img{max-width:190px}
+.efe-gamer .ef-tabla[aria-labelledby="ef-planos"] tr>:nth-child(2){width:25%}
+.efe-gamer .ef-nativo{position:relative;margin:18px 0 26px}
+.efe-gamer .ef-nativo .block-title{display:none}
+.efe-gamer .ef-nativo .block-products-list{margin:0!important;clear:both}
+.efe-gamer .ef-nativo .product-items{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:0!important;padding:4px 2px 12px!important;list-style:none;width:100%!important;scrollbar-width:thin}
+.efe-gamer .ef-nativo li.product-item{flex:0 0 calc((100% - 48px)/4)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:14px!important;float:none!important;background:#fff;border:1px solid var(--borde);border-radius:12px;box-sizing:border-box;scroll-snap-align:start;list-style:none}
+.efe-gamer .ef-nativo li.product-item::marker{content:""}
+.efe-gamer .ef-nativo .product-item-info{width:100%!important;min-width:0!important;max-width:none!important}
+.efe-gamer .ef-nativo .product-item-photo,.efe-gamer .ef-nativo .product-image-container{display:block;width:100%!important}
+.efe-gamer .ef-nativo .product-image-photo{width:100%!important;height:auto!important;max-width:100%}
+.efe-gamer .ef-nativo .product-item-name{display:block;margin:10px 0 8px;font-size:14px;line-height:1.35}
+.efe-gamer .ef-nativo .product-item-name a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none;color:var(--tinta)}
+.efe-gamer .ef-car-btn{position:absolute;top:36%;z-index:5;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--borde);background:#fff;color:#102c56;font:700 22px/1 Arial;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.efe-gamer .ef-car-prev{left:-14px}
+.efe-gamer .ef-car-next{right:-14px}
+.efe-gamer .ef-car-btn[disabled]{opacity:.35;cursor:default}
+.efe-gamer .ef-car-btn[hidden]{display:none}
+@media(max-width:1023px){.efe-gamer .ef-nativo .product-items{gap:12px!important}.efe-gamer .ef-nativo li.product-item{flex-basis:calc((100% - 12px)/2)!important;padding:10px!important}.efe-gamer .ef-car-btn{width:34px;height:34px}.efe-gamer .ef-car-prev{left:-6px}.efe-gamer .ef-car-next{right:-6px}}
+.efe-gamer .ef-top{grid-template-columns:1fr}
+.efe-gamer .ef-kicker:before{content:none}
+</style>
+<article class="efe-gamer" lang="es-PE">
+<header class="ef-top">
+<div><p class="ef-kicker">Tiendas EFE · Guía de regalos</p>
+<p class="ef-intro">Si quieres regalar una laptop gamer sin arruinar la sorpresa, averigua dos cosas. ¿Qué juego abre al terminar el día? ¿Qué programa le hace esperar más cuando estudia o trabaja? Esas respuestas te ayudarán a decidir si conviene invertir en gráficos, memoria o almacenamiento.</p></div>
+</header>
+<nav class="ef-nav" aria-label="Secciones de la guía"><a href="#ef-perfil">Elegir por perfil</a><a href="#ef-modelos">Modelos y precios</a><a href="#ef-tipos">Tipos</a><a href="#ef-marcas">Marcas</a><a href="#ef-planos">AutoCAD y Revit</a><a href="#ef-faq">Preguntas frecuentes</a></nav>
+
+<h2 id="ef-perfil">¿Qué laptop regalar según el uso?</h2>
+<p>Para alguien que alterna entre clases, trabajo y juegos, empezaría por una laptop con <strong>16 GB de RAM, SSD de 512 GB y gráficos dedicados</strong>. Si la mayor parte del tiempo trabaja con archivos de texto o videollamadas, también vale la pena revisar las <a href="https://www.efe.com.pe/tecnologia/computacion/laptops.html">laptops convencionales de Tiendas EFE</a>.</p>
+<div class="ef-tabla" role="region" aria-labelledby="ef-perfil" tabindex="0"><table aria-labelledby="ef-perfil"><thead><tr><th scope="col">¿Para quién?</th><th scope="col">Uso habitual</th><th scope="col">Qué priorizar</th><th scope="col">Modelo para comparar</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#ef-gamer">Gamer</a></th><td>Juega partidas competitivas.</td><td>Pantalla de 144 Hz y rendimiento del juego en Full HD.</td><td><a href="https://www.efe.com.pe/lapg-loq-15f-r5-7hs-8g-512gb-rtx3050-83jc00mklm.html">LOQ Ryzen 5</a></td></tr>
+<tr><th scope="row"><a href="#ef-profesional">Profesional creativo</a></th><td>Edita videos y prepara entregas.</td><td>16 GB de RAM, GPU compatible y espacio para material original.</td><td><a href="https://www.efe.com.pe/i7-14650hx-512-16g-rtx5050-backpack-fx608jhi-tu368w.html">TUF Gaming F16</a></td></tr>
+<tr><th scope="row"><a href="#ef-ingenieria">Estudiante de ingeniería</a></th><td>Programa y usa simuladores.</td><td>Requisitos del curso, memoria y procesador.</td><td><a href="https://www.efe.com.pe/lapg-loq-15f-i7-13h-16gb-512gb-rtx3050-83dv0187lm.html">LOQ Core i7</a></td></tr>
+<tr><th scope="row"><a href="#ef-industrial">Ingeniería industrial</a></th><td>Combina Excel, Power BI y simulación de procesos.</td><td>RAM, procesador y comodidad al trabajar con datos.</td><td><a href="https://www.efe.com.pe/laptop-gamer-lenovo-loq-15arp10e-rtx-3050-6-gb-pantalla-ips-144-hz-305253391005140212202611223273852.html">LOQ 15ARP10E</a></td></tr>
+<tr><th scope="row"><a href="#ef-planos">Profesional que usa planos</a></th><td>Coordina modelos BIM y revisa vistas en 3D.</td><td>32 GB de RAM como referencia para proyectos intermedios y una GPU compatible.</td><td><a href="https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html">Legion Pro 5i</a></td></tr>
+</tbody></table></div>
+<p class="ef-pie">Elige un perfil de la primera columna para leer la recomendación completa. En celular, desliza las tablas para ver el resto de los datos.</p>
+
+<h2 id="ef-modelos">Comparativa de laptops gamer y precios en Tiendas EFE</h2>
+<p>Estas ocho configuraciones de HP, ASUS y Lenovo muestran qué cambia al subir de presupuesto. Busca el código bajo el nombre del equipo para comparar la misma versión en la ficha y en el carrito.</p>
+<div class="ef-tabla" role="region" aria-labelledby="ef-modelos" tabindex="0"><table aria-labelledby="ef-modelos"><thead><tr><th scope="col">Modelo</th><th scope="col">Procesador</th><th scope="col">GeForce</th><th scope="col">RAM / SSD</th><th scope="col">Pantalla</th><th scope="col">Precio ref.</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.efe.com.pe/lapg-loq-15f-r5-7hs-8g-512gb-rtx3050-83jc00mklm.html">Lenovo LOQ</a><small>83JC00MKLM</small></th><td>Ryzen 5 7235HS</td><td>RTX 3050</td><td>8 GB / 512 GB</td><td>15,6″ FHD · 144 Hz</td><td>S/ 2,999</td></tr>
+<tr><th scope="row"><a href="https://www.efe.com.pe/c5-210h-512-8g-rtx3050-v3607vj-tk185w.html">ASUS Gaming V16</a><small>V3607VJ-TK185W</small></th><td>Core 5 210H</td><td>RTX 3050</td><td>8 GB / 512 GB</td><td>16″ WUXGA</td><td>S/ 3,199</td></tr>
+<tr><th scope="row"><a href="https://www.efe.com.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html">HP Victus</a><small>15-FB3018LA</small></th><td>Ryzen 7 7445H</td><td>RTX 3050</td><td>8 GB / 512 GB</td><td>15,6″ FHD · 144 Hz</td><td><a href="https://www.efe.com.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html">Ver precio</a></td></tr>
+<tr><th scope="row"><a href="https://www.efe.com.pe/lapg-loq-15f-i7-13h-16gb-512gb-rtx3050-83dv0187lm.html">Lenovo LOQ</a><small>83DV0187LM</small></th><td>Core i7-13650HX</td><td>RTX 3050</td><td>16 GB / 512 GB</td><td>15,6″ FHD · 144 Hz</td><td>S/ 4,299</td></tr>
+<tr><th scope="row"><a href="https://www.efe.com.pe/lapg-victus-15-6-r7-8gb-512gb-rtx4050-15-fb3049la.html">HP Victus</a><small>15-FB3049LA</small></th><td>Ryzen 7 7445H</td><td>RTX 4050</td><td>8 GB / 512 GB</td><td>15,6″ FHD · 144 Hz</td><td>S/ 5,099</td></tr>
+<tr><th scope="row"><a href="https://www.efe.com.pe/laptop-gamer-lenovo-loq-15arp10e-rtx-3050-6-gb-pantalla-ips-144-hz-305253391005140212202611223273852.html">Lenovo LOQ</a><small>15ARP10E · 83S00049LM</small></th><td>Ryzen 7 7735HS</td><td>RTX 3050</td><td>16 GB / 512 GB</td><td>15,6″ FHD · 144 Hz</td><td><a href="https://www.efe.com.pe/laptop-gamer-lenovo-loq-15arp10e-rtx-3050-6-gb-pantalla-ips-144-hz-305253391005140212202611223273852.html">Ver precio</a></td></tr>
+<tr><th scope="row"><a href="https://www.efe.com.pe/i7-14650hx-512-16g-rtx5050-backpack-fx608jhi-tu368w.html">ASUS TUF Gaming F16</a><small>FX608JHI-TU368W</small></th><td>Core i7-14650HX</td><td>RTX 5050</td><td>16 GB / 512 GB</td><td>16″ WUXGA</td><td>S/ 6,709</td></tr>
+<tr><th scope="row"><a href="https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html">Lenovo Legion Pro 5i</a><small>83NN0032LM</small></th><td>Core i9-14900HX</td><td>RTX 5060</td><td>32 GB / 1 TB</td><td>16″ WQXGA · 240 Hz</td><td>S/ 8,299</td></tr>
+</tbody></table></div>
+<p class="ef-pie">Precios de referencia en soles consultados el 15 de diciembre de 2026. Las promociones, el vendedor y el stock pueden variar. «Ver precio» abre la ficha correspondiente. Confirma también el costo de envío y la fecha de entrega para tu distrito.</p>
+<aside class="ef-nota"><p><strong>¿Qué ganas por S/ 200 más?</strong> La Lenovo LOQ de S/ 2,999 y la ASUS V16 de S/ 3,199 incluyen RTX 3050, 8 GB de RAM y SSD de 512 GB. La Lenovo ofrece una pantalla Full HD de 144 Hz. La ASUS tiene un panel de 16 pulgadas con 1,920 × 1,200 píxeles, útil para ver más filas de una hoja de cálculo a la misma escala. Si el programa exige 16 GB, cotiza primero la ampliación.</p></aside>
+
+<h2 id="ef-gamer">¿Qué laptop regalar a un gamer?</h2>
+<p>Si juega partidas competitivas en línea, averigua cuántos fotogramas por segundo busca y qué resolución usa. La <a href="https://www.efe.com.pe/lapg-loq-15f-r5-7hs-8g-512gb-rtx3050-83jc00mklm.html">Lenovo LOQ con Ryzen 5</a> y la <a href="https://www.efe.com.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html">HP Victus 15-FB3018LA</a> tienen pantallas de 144 Hz y gráficos RTX 3050. Antes de decidir entre ellas, compara el rendimiento en su juego favorito con la misma resolución y calidad gráfica.</p>
+<p>Si disfruta mundos abiertos con iluminación detallada o quiere transmitir sus partidas, revisa la <a href="https://www.efe.com.pe/lapg-victus-15-6-r7-8gb-512gb-rtx4050-15-fb3049la.html">HP Victus con RTX 4050</a>. Trae 8 GB de RAM. Para jugar con el chat de voz, el navegador y el programa de transmisión abiertos, considera el costo de subir a 16 GB y verifica qué codificador de video admite su aplicación.</p>
+<h3>Cuatro laptops para empezar a comparar</h3>
+<div class="ef-nativo">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="4" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`83JC00MKLM`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`V3607VJ-TK185W`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`15-FB3018LA`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`15-FB3049LA`^]^]"}}</div>
+<div class="ef-grid"><a class="ef-producto" href="https://www.efe.com.pe/lapg-loq-15f-r5-7hs-8g-512gb-rtx3050-83jc00mklm.html"><img loading="lazy" width="400" height="400" src="https://www.efe.com.pe/media/catalog/product/8/3/83jc00mklm_1.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" alt="Lenovo LOQ 83JC00MKLM con GeForce RTX 3050"><span>RTX 3050 · 8 GB RAM</span><strong>Lenovo LOQ<small>83JC00MKLM</small></strong><b>Ver producto →</b></a>
+<a class="ef-producto" href="https://www.efe.com.pe/c5-210h-512-8g-rtx3050-v3607vj-tk185w.html"><img loading="lazy" width="400" height="400" src="https://www.efe.com.pe/media/catalog/product/v/3/v3607vj-tk185w_1.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" alt="ASUS Gaming V16 V3607VJ-TK185W con GeForce RTX 3050"><span>RTX 3050 · 8 GB RAM</span><strong>ASUS Gaming V16<small>V3607VJ-TK185W</small></strong><b>Ver producto →</b></a>
+<a class="ef-producto" href="https://www.efe.com.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html"><img loading="lazy" width="400" height="400" src="https://www.efe.com.pe/media/catalog/product/1/5/15-fb3018la_1.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" alt="HP Victus 15-FB3018LA con GeForce RTX 3050"><span>RTX 3050 · 8 GB RAM</span><strong>HP Victus<small>15-FB3018LA</small></strong><b>Ver producto →</b></a>
+<a class="ef-producto" href="https://www.efe.com.pe/lapg-victus-15-6-r7-8gb-512gb-rtx4050-15-fb3049la.html"><img loading="lazy" width="400" height="400" src="https://www.efe.com.pe/media/catalog/product/1/5/15-fb3049la_1_1.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" alt="HP Victus 15-FB3049LA con GeForce RTX 4050"><span>RTX 4050 · 8 GB RAM</span><strong>HP Victus<small>15-FB3049LA</small></strong><b>Ver producto →</b></a></div>
+
+<h2 id="ef-profesional">Laptops gamer para profesionales y creadores de contenido</h2>
+<p>Para una persona que edita videos, comprueba el formato de los archivos que recibe y dónde guarda los originales. Trabajar con clips cortos para redes sociales y editar una entrevista de dos horas con varias cámaras requieren distintas cantidades de memoria y espacio.</p>
+<p>La <a href="https://www.efe.com.pe/i7-14650hx-512-16g-rtx5050-backpack-fx608jhi-tu368w.html">ASUS TUF Gaming F16</a> combina un Core i7, 16 GB de RAM y una RTX 5050. Si el trabajo incluye archivos pesados y varias aplicaciones en paralelo, la <a href="https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html">Lenovo Legion Pro 5i</a> ofrece 32 GB y un SSD de 1 TB. Para fotografía y corrección de color, pide también la cobertura del espacio de color que exige el proyecto, como sRGB o DCI-P3.</p>
+
+<h2 id="ef-ingenieria">¿Qué laptop regalar a un estudiante de ingeniería?</h2>
+<p>Pídele la lista de programas del próximo ciclo. Si va a programar, ejecutar máquinas virtuales o resolver problemas numéricos, revisa cuánta memoria puede dedicar a esas tareas sin cerrar el resto de las aplicaciones. La <a href="https://www.efe.com.pe/lapg-loq-15f-i7-13h-16gb-512gb-rtx3050-83dv0187lm.html">Lenovo LOQ con Core i7-13650HX</a> incluye 16 GB de RAM y SSD de 512 GB, una combinación que vale la pena comparar con los requisitos del curso.</p>
+<p>Para ingeniería civil o mecánica, pregunta si usará programas de cálculo, dibujo técnico o modelado 3D. Si lleva el equipo a la universidad todos los días, compara el peso con el cargador incluido y la autonomía en tareas de oficina.</p>
+
+<h2 id="ef-industrial">¿Qué laptop regalar a un estudiante de ingeniería industrial?</h2>
+<p>Imagina que está preparando un informe de producción. Tiene abierto un registro de pedidos en Excel, un panel de Power BI y una simulación de la línea de envasado. Para ese uso, empezaría por comparar equipos con <strong>16 GB de RAM</strong> y un procesador que responda bien al actualizar los datos.</p>
+<p>La <a href="https://www.efe.com.pe/laptop-gamer-lenovo-loq-15arp10e-rtx-3050-6-gb-pantalla-ips-144-hz-305253391005140212202611223273852.html">Lenovo LOQ 15ARP10E</a> reúne un Ryzen 7 7735HS, 16 GB de memoria DDR5 y una RTX 3050 de 6 GB. Si el estudiante también juega, es una opción para evaluar. Si trabaja principalmente con tablas e indicadores, compara una laptop de oficina de igual memoria y revisa si prefiere teclado numérico para ingresar datos.</p>
+
+<h2 id="ef-planos">Laptops para profesionales que trabajan con planos, AutoCAD y Revit</h2>
+<p>Para elegir un regalo para un arquitecto o ingeniero, pregunta qué archivo abre con más frecuencia. Revisar cotas en un plano 2D, coordinar instalaciones en un modelo BIM y producir imágenes fotorrealistas son tareas distintas. Los requisitos del programa de renderizado también cuentan.</p>
+<div class="ef-tabla" role="region" aria-labelledby="ef-planos" tabindex="0"><table aria-labelledby="ef-planos"><thead><tr><th scope="col">Programa en Windows</th><th scope="col">RAM de referencia</th><th scope="col">Gráficos y uso</th></tr></thead><tbody>
+<tr><th scope="row">AutoCAD 2026</th><td>8 GB básicos y 32 GB recomendados.</td><td>Autodesk recomienda 8 GB de memoria gráfica, 106 GB/s de ancho de banda y compatibilidad con DirectX 12.</td></tr>
+<tr><th scope="row">Revit 2026 · proyectos sencillos</th><td>16 GB como mínimo.</td><td>Autodesk recomienda al menos 4 GB de memoria gráfica para la configuración inicial.</td></tr>
+<tr><th scope="row">Revit 2026 · proyectos intermedios</th><td>32 GB o más.</td><td>Compara la complejidad de las vistas, los archivos vinculados y las otras aplicaciones que mantendrás abiertas.</td></tr>
+<tr><th scope="row">Revit 2026 · modelos grandes</th><td>64 GB o más.</td><td>Confirma los límites de ampliación y los requisitos de los complementos de visualización antes de comprar.</td></tr>
+</tbody></table></div>
+<p class="ef-pie">Referencias técnicas de Autodesk para AutoCAD 2026 en Windows y Revit 2026. Verifica los requisitos de la edición instalada, los complementos y el tamaño de los archivos de trabajo.</p>
+<p>La <a href="https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html">Legion Pro 5i con RTX 5060 de 8 GB</a> merece una revisión si el flujo de trabajo pide 32 GB de RAM y espacio para modelos vinculados. Para proyectos que requieren 64 GB, verifica la capacidad máxima de memoria antes de comprar. Si el estudio exige hardware certificado, consulta su lista de equipos admitidos.</p>
+<h3>Modelos con 16 y 32 GB de RAM</h3>
+<div class="ef-nativo">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="4" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`83DV0187LM`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`1005145339MP`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`FX608JHI-TU368W`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`83NN0032LM`^]^]"}}</div>
+<div class="ef-grid ef-work"><a class="ef-producto" href="https://www.efe.com.pe/lapg-loq-15f-i7-13h-16gb-512gb-rtx3050-83dv0187lm.html"><span>16 GB RAM · RTX 3050</span><strong>Lenovo LOQ<small>83DV0187LM</small></strong><b>Ver producto →</b></a><a class="ef-producto" href="https://www.efe.com.pe/laptop-gamer-lenovo-loq-15arp10e-rtx-3050-6-gb-pantalla-ips-144-hz-305253391005140212202611223273852.html"><span>16 GB RAM · RTX 3050</span><strong>Lenovo LOQ<small>15ARP10E · 83S00049LM</small></strong><b>Ver producto →</b></a><a class="ef-producto" href="https://www.efe.com.pe/i7-14650hx-512-16g-rtx5050-backpack-fx608jhi-tu368w.html"><span>16 GB RAM · RTX 5050</span><strong>ASUS TUF Gaming F16<small>FX608JHI-TU368W</small></strong><b>Ver producto →</b></a><a class="ef-producto" href="https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html"><span>32 GB RAM · RTX 5060</span><strong>Lenovo Legion Pro 5i<small>83NN0032LM</small></strong><b>Ver producto →</b></a></div>
+
+<h2 id="ef-tipos">Tipos de laptops gamer según el presupuesto y el uso</h2>
+<ol class="ef-tipos">
+<li><strong>Para empezar a jugar</strong>Con 8 GB y una RTX 3050, revisa qué juegos caben en el SSD y cuánto cuesta ampliar la RAM si fuera necesario.</li>
+<li><strong>Para estudiar y jugar</strong>Con 16 GB tienes más margen para combinar tareas. Valora el peso de la mochila y los puertos que usará en clase.</li>
+<li><strong>Para streaming y edición</strong>Compara el codificador de video, la memoria gráfica y la velocidad del SSD al trabajar con archivos grandes.</li>
+<li><strong>Para proyectos 3D</strong>Usa como guía la escena más exigente del usuario. Comprueba la memoria de la GPU y el motor de renderizado que utiliza.</li>
+</ol>
+
+<h2>¿Qué características tiene una buena laptop gamer?</h2>
+<ul>
+<li><strong>Procesador.</strong> Compara la referencia completa de Intel Core o AMD Ryzen, la generación y el rendimiento en las aplicaciones que va a usar.</li>
+<li><strong>Tarjeta gráfica.</strong> Revisa el modelo de GPU, su memoria de video y la potencia gráfica configurada por el fabricante. Dos laptops con la misma RTX pueden rendir de manera distinta.</li>
+<li><strong>Memoria RAM.</strong> Comprueba la capacidad instalada, el tipo de memoria, las ranuras libres y el máximo admitido. DDR5 identifica la generación de la memoria.</li>
+<li><strong>Pantalla.</strong> Para competir, mira los Hz y los FPS que logra la laptop. Para planos, compara resolución y tamaño. Para edición, añade brillo y fidelidad del color.</li>
+<li><strong>SSD y ampliación.</strong> Suma el espacio que ocupan sus juegos, programas, archivos y copias de trabajo. Si planeas instalar otro SSD NVMe, confirma que haya una ranura compatible disponible.</li>
+<li><strong>Conectividad y refrigeración.</strong> Revisa que las salidas HDMI o USB-C admitan la resolución y frecuencia del monitor que usará. Deja libres las rejillas de ventilación durante sesiones largas.</li>
+</ul>
+<h3>¿Para qué sirven el ray tracing y DLSS?</h3>
+<p>En juegos compatibles, el <strong>ray tracing</strong> simula el recorrido de la luz para representar reflejos, sombras e iluminación. Puede exigir más trabajo a la GPU. <strong>DLSS</strong> utiliza inteligencia artificial para reconstruir imágenes y, en determinadas versiones, generar fotogramas. Las funciones disponibles dependen del juego y de la GeForce RTX instalada.</p>
+
+<h2 id="ef-marcas">Marcas de laptops gamer en Tiendas EFE</h2>
+<h3>HP Victus</h3>
+<p>La <a href="https://www.efe.com.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html">Victus 15-FB3018LA</a> y la <a href="https://www.efe.com.pe/lapg-victus-15-6-r7-8gb-512gb-rtx4050-15-fb3049la.html">Victus 15-FB3049LA</a> comparten el Ryzen 7 7445H, 8 GB de RAM y 512 GB de SSD. La primera incorpora una RTX 3050 y la segunda, una RTX 4050. Es una comparación útil para decidir cuánto destinar a la tarjeta gráfica.</p>
+<h3>ASUS Gaming V16 y TUF Gaming</h3>
+<p>Si prefiere una pantalla de 16 pulgadas, compara la <a href="https://www.efe.com.pe/c5-210h-512-8g-rtx3050-v3607vj-tk185w.html">ASUS Gaming V16</a> de 8 GB con la <a href="https://www.efe.com.pe/i7-14650hx-512-16g-rtx5050-backpack-fx608jhi-tu368w.html">TUF Gaming F16</a> de 16 GB. Ambas ofrecen una resolución de 1,920 × 1,200 píxeles. En la TUF también cambian el procesador y la GPU.</p>
+<h3>Lenovo LOQ y Legion</h3>
+<p>La familia LOQ incluye versiones con Ryzen y con Intel Core. En la tabla encontrarás dos LOQ con 16 GB y RTX 3050. La <a href="https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html">Legion Pro 5i</a> sube a 32 GB de memoria, 1 TB de SSD y una pantalla de 2,560 × 1,600 píxeles a 240 Hz.</p>
+
+<h2>Otros tipos de laptops y computadoras para regalar</h2>
+<p>Para clases, investigación y presentaciones, explora <a href="https://www.efe.com.pe/tecnologia/computacion/laptops.html">laptops para estudiar y trabajar</a>. Si el equipo se quedará siempre en el escritorio, revisa las <a href="https://www.efe.com.pe/tecnologia/computacion/computadoras-de-escritorio.html">computadoras de escritorio</a> y las opciones de <a href="https://www.efe.com.pe/tecnologia/gaming/arma-tu-pc.html">Arma tu PC</a>. Para ilustración y bocetos a mano alzada, compara <a href="https://www.efe.com.pe/tecnologia/computacion/tablets-y-tabletas-graficas.html">tablets y tabletas gráficas</a> compatibles con su programa.</p>
+
+<h2>Accesorios para completar el regalo gamer</h2>
+<ul>
+<li><strong>Para jugar en línea.</strong> Compara <a href="https://www.efe.com.pe/tecnologia/gaming/audifonos-gamer.html">audífonos gamer</a> con micrófono y <a href="https://www.efe.com.pe/tecnologia/gaming/mouse-y-mousepad-gamer.html">mouse y mousepads</a> según el espacio del escritorio.</li>
+<li><strong>Para estudiar y diseñar.</strong> Un segundo monitor permite tener el plano a un lado y las anotaciones al otro. Revisa <a href="https://www.efe.com.pe/tecnologia/gaming/monitores-gamer.html">monitores gamer</a> y <a href="https://www.efe.com.pe/tecnologia/gaming/teclados-gamer.html">teclados</a> con la distribución que prefiere.</li>
+<li><strong>Para su escritorio.</strong> Antes de elegir un <a href="https://www.efe.com.pe/tecnologia/gaming/coolers.html">cooler</a>, comprueba las dimensiones de la laptop y la ubicación de sus rejillas. Si buscas una <a href="https://www.efe.com.pe/tecnologia/gaming/sillas-gamer.html">silla gamer</a>, compara altura, apoyo y profundidad del asiento.</li>
+</ul>
+
+<h2>Cómo comparar ofertas y comprar una laptop gamer a cuotas</h2>
+<p>Antes de elegir entre las <a href="https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html">laptops gamer en oferta de Tiendas EFE</a>, calcula el precio del regalo completo. Suma el equipo, cualquier ampliación de RAM necesaria, los accesorios y el despacho. Si vas a pagar en cuotas, compara el importe total con el precio al contado.</p>
+<aside class="ef-nota"><p><strong>Antes de envolver el regalo</strong>, comprueba que el código de la caja coincida con el de la compra. Conserva el comprobante y revisa el plazo de cambios, las condiciones de garantía y la fecha de entrega.</p></aside>
+<h2 id="ef-faq">Preguntas frecuentes sobre laptops gamer</h2>
+<details><summary>¿Cuál es la mejor laptop gamer para regalar?</summary><p>Si la persona combina juegos, clases y varias aplicaciones, empezaría por la Lenovo LOQ 83DV0187LM con Core i7, 16 GB de RAM y RTX 3050. Si su juego favorito pide una GPU más potente, compara la ASUS TUF Gaming F16 con RTX 5050.</p></details>
+<details><summary>¿Qué procesador necesito para una laptop gamer?</summary><p>Busca el modelo completo del procesador en los requisitos recomendados del juego. Dos equipos con el nombre Core i7 o Ryzen 7 pueden tener generaciones, núcleos y límites de potencia diferentes. Para editar o simular, verifica también lo que aprovecha el programa.</p></details>
+<details><summary>¿Cuánta RAM necesita una laptop gamer?</summary><p>8 GB pueden alcanzar para títulos ligeros. Para alternar entre un juego, el navegador y una llamada, 16 GB son un punto de partida práctico. Para proyectos de edición o diseño de mayor tamaño, revisa opciones de 32 GB o más.</p></details>
+<details><summary>¿Qué tarjeta gráfica conviene para jugar?</summary><p>Empieza por la resolución y los juegos que usa la persona. Para Full HD, compara una RTX 3050 con los requisitos recomendados del título. Si quieres más detalle gráfico, revisa pruebas de las RTX 4050, 5050 o 5060 en el modelo exacto de laptop.</p></details>
+<details><summary>¿Es mejor un SSD de 512 GB o de 1 TB?</summary><p>Un SSD de 512 GB puede bastar si se mantienen pocos juegos instalados. Para guardar grabaciones, proyectos y varios juegos grandes a la vez, 1 TB ofrece más margen. Verifica si el equipo admite un segundo SSD.</p></details>
+<details><summary>¿Cuánto cuesta una laptop gamer en Tiendas EFE?</summary><p>En esta comparativa, la Lenovo LOQ 83JC00MKLM figura a S/ 2,999 y la ASUS Gaming V16 V3607VJ-TK185W a S/ 3,199. Son precios de referencia del 15 de diciembre de 2026. Revisa el precio vigente en la ficha del modelo.</p></details>
+<details><summary>¿Qué marcas de laptops gamer hay en Tiendas EFE?</summary><p>La guía compara HP Victus, ASUS Gaming V16 y TUF Gaming, además de Lenovo LOQ y Legion Pro. Cada línea ofrece distintas configuraciones. Comprueba el código completo del equipo antes de comprar.</p></details>
+<details><summary>¿Puedo comprar una laptop gamer a cuotas?</summary><p>Depende de las opciones disponibles para el producto y el medio de pago. Revisa el número de cuotas, el monto de cada una, los cargos aplicables y el total a pagar antes de confirmar la compra.</p></details>
+<details><summary>¿Una laptop gamer sirve para estudiar y trabajar?</summary><p>Sí. Puede ser útil si también se usa para edición de video, diseño 3D o juegos. Si el uso principal es leer, redactar informes y asistir a clases, compara el peso, la batería y el precio con una laptop convencional.</p></details>
+<details><summary>¿Qué laptop regalar a un estudiante de ingeniería industrial?</summary><p>Para hojas de cálculo, paneles y varias aplicaciones abiertas, compara equipos con 16 GB de RAM y SSD de 512 GB. Si cursará simulación, consulta la versión del programa que utiliza su facultad y el tamaño de los modelos.</p></details>
+<details><summary>¿Una laptop gamer sirve para AutoCAD y Revit?</summary><p>Puede servir si cumple los requisitos de la versión y del proyecto. Revit 2026 parte de 16 GB de RAM para proyectos sencillos y contempla 32 GB o más para una configuración equilibrada. Para uso profesional revisa también los controladores y la certificación que exija tu empresa.</p></details>
+<details><summary>¿Una pantalla de 144 Hz garantiza 144 FPS?</summary><p>La pantalla puede actualizarse hasta 144 veces por segundo. Los fotogramas que produce el juego dependen de la GPU, el procesador, la resolución, la calidad gráfica y los límites de energía del equipo.</p></details>
+<div class="ef-cta"><strong>Encuentra una laptop para sus juegos y proyectos</strong><a href="https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html">Ver laptops gamer →</a></div>
+</article>
+<script>
+(function(){document.querySelectorAll('.efe-gamer .ef-nativo').forEach(function(c){var l=c.querySelector('.product-items');if(!l||c.querySelector('.ef-car-btn'))return;function mk(cls,txt,dir,lab){var b=document.createElement('button');b.type='button';b.className='ef-car-btn '+cls;b.setAttribute('aria-label',lab);b.textContent=txt;b.addEventListener('click',function(){var g=parseFloat(getComputedStyle(l).columnGap)||16;l.scrollBy({left:dir*(l.clientWidth+g),behavior:'smooth'})});c.appendChild(b);return b}var p=mk('ef-car-prev','\u2039',-1,'Ver productos anteriores'),n=mk('ef-car-next','\u203A',1,'Ver más productos');function up(){var none=l.scrollWidth-l.clientWidth<6;p.hidden=n.hidden=none;p.disabled=l.scrollLeft<6;n.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-6}l.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up()})})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.efe.com.pe/blog/post/que-laptop-gamer-regalar#post",
+      "mainEntityOfPage": "https://www.efe.com.pe/blog/post/que-laptop-gamer-regalar",
+      "url": "https://www.efe.com.pe/blog/post/que-laptop-gamer-regalar",
+      "headline": "¿Qué laptop gamer regalar para jugar, estudiar o trabajar?",
+      "description": "Compara laptops gamer HP, ASUS y Lenovo por precio, RAM y gráficos. Elige un regalo para gamers, estudiantes de ingeniería y profesionales.",
+      "author": {
+        "@type": "Organization",
+        "name": "Tiendas EFE",
+        "url": "https://www.efe.com.pe/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Tiendas EFE",
+        "url": "https://www.efe.com.pe/"
+      },
+      "image": "https://www.efe.com.pe/media/mageplaza/blog/post/q/u/que-laptop-gamer-regalar-efe.jpg",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "es-PE",
+      "articleSection": "Tecnología y gaming",
+      "about": {
+        "@type": "Thing",
+        "name": "Laptops gamer"
+      },
+      "mentions": {
+        "@id": "https://www.efe.com.pe/blog/post/que-laptop-gamer-regalar#ef-modelos"
+      },
+      "hasPart": {
+        "@id": "https://www.efe.com.pe/blog/post/que-laptop-gamer-regalar#ef-faq"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.efe.com.pe/blog/post/que-laptop-gamer-regalar#ef-modelos",
+      "name": "Comparativa de laptops gamer y precios en Tiendas EFE",
+      "numberOfItems": 8,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://www.efe.com.pe/lapg-loq-15f-r5-7hs-8g-512gb-rtx3050-83jc00mklm.html",
+          "name": "Lenovo LOQ 83JC00MKLM"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://www.efe.com.pe/c5-210h-512-8g-rtx3050-v3607vj-tk185w.html",
+          "name": "ASUS Gaming V16 V3607VJ-TK185W"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://www.efe.com.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html",
+          "name": "HP Victus 15-FB3018LA"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://www.efe.com.pe/lapg-loq-15f-i7-13h-16gb-512gb-rtx3050-83dv0187lm.html",
+          "name": "Lenovo LOQ 83DV0187LM"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://www.efe.com.pe/lapg-victus-15-6-r7-8gb-512gb-rtx4050-15-fb3049la.html",
+          "name": "HP Victus 15-FB3049LA"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://www.efe.com.pe/laptop-gamer-lenovo-loq-15arp10e-rtx-3050-6-gb-pantalla-ips-144-hz-305253391005140212202611223273852.html",
+          "name": "Lenovo LOQ 15ARP10E · 83S00049LM"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://www.efe.com.pe/i7-14650hx-512-16g-rtx5050-backpack-fx608jhi-tu368w.html",
+          "name": "ASUS TUF Gaming F16 FX608JHI-TU368W"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html",
+          "name": "Lenovo Legion Pro 5i 83NN0032LM"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.efe.com.pe/blog/post/que-laptop-gamer-regalar#ef-faq",
+      "inLanguage": "es-PE",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la mejor laptop gamer para regalar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si la persona combina juegos, clases y varias aplicaciones, empezaría por la Lenovo LOQ 83DV0187LM con Core i7, 16 GB de RAM y RTX 3050. Si su juego favorito pide una GPU más potente, compara la ASUS TUF Gaming F16 con RTX 5050."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué procesador necesito para una laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Busca el modelo completo del procesador en los requisitos recomendados del juego. Dos equipos con el nombre Core i7 o Ryzen 7 pueden tener generaciones, núcleos y límites de potencia diferentes. Para editar o simular, verifica también lo que aprovecha el programa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánta RAM necesita una laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "8 GB pueden alcanzar para títulos ligeros. Para alternar entre un juego, el navegador y una llamada, 16 GB son un punto de partida práctico. Para proyectos de edición o diseño de mayor tamaño, revisa opciones de 32 GB o más."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué tarjeta gráfica conviene para jugar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Empieza por la resolución y los juegos que usa la persona. Para Full HD, compara una RTX 3050 con los requisitos recomendados del título. Si quieres más detalle gráfico, revisa pruebas de las RTX 4050, 5050 o 5060 en el modelo exacto de laptop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es mejor un SSD de 512 GB o de 1 TB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un SSD de 512 GB puede bastar si se mantienen pocos juegos instalados. Para guardar grabaciones, proyectos y varios juegos grandes a la vez, 1 TB ofrece más margen. Verifica si el equipo admite un segundo SSD."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta una laptop gamer en Tiendas EFE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En esta comparativa, la Lenovo LOQ 83JC00MKLM figura a S/ 2,999 y la ASUS Gaming V16 V3607VJ-TK185W a S/ 3,199. Son precios de referencia del 15 de diciembre de 2026. Revisa el precio vigente en la ficha del modelo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué marcas de laptops gamer hay en Tiendas EFE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La guía compara HP Victus, ASUS Gaming V16 y TUF Gaming, además de Lenovo LOQ y Legion Pro. Cada línea ofrece distintas configuraciones. Comprueba el código completo del equipo antes de comprar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo comprar una laptop gamer a cuotas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de las opciones disponibles para el producto y el medio de pago. Revisa el número de cuotas, el monto de cada una, los cargos aplicables y el total a pagar antes de confirmar la compra."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Una laptop gamer sirve para estudiar y trabajar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Puede ser útil si también se usa para edición de video, diseño 3D o juegos. Si el uso principal es leer, redactar informes y asistir a clases, compara el peso, la batería y el precio con una laptop convencional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué laptop regalar a un estudiante de ingeniería industrial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para hojas de cálculo, paneles y varias aplicaciones abiertas, compara equipos con 16 GB de RAM y SSD de 512 GB. Si cursará simulación, consulta la versión del programa que utiliza su facultad y el tamaño de los modelos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Una laptop gamer sirve para AutoCAD y Revit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puede servir si cumple los requisitos de la versión y del proyecto. Revit 2026 parte de 16 GB de RAM para proyectos sencillos y contempla 32 GB o más para una configuración equilibrada. Para uso profesional revisa también los controladores y la certificación que exija tu empresa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Una pantalla de 144 Hz garantiza 144 FPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La pantalla puede actualizarse hasta 144 veces por segundo. Los fotogramas que produce el juego dependen de la GPU, el procesador, la resolución, la calidad gráfica y los límites de energía del equipo."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
