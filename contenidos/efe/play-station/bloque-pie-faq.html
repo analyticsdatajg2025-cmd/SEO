@@ -1,0 +1,425 @@
+<style>
+.efe-seo-playstation {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.efe-seo-playstation h2,
+.efe-seo-playstation h3 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.6;
+    color: #222222;
+    margin: 20px 0 12px;
+}
+
+.efe-seo-playstation p,
+.efe-seo-playstation li,
+.efe-seo-playstation td,
+.efe-seo-playstation th {
+    font-size: 14px !important;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.efe-seo-playstation p {
+    margin: 0 0 12px;
+}
+
+.efe-seo-playstation ul {
+    padding-left: 22px;
+    margin: 0 0 15px;
+}
+
+.efe-seo-playstation li {
+    margin-bottom: 8px;
+}
+
+.efe-seo-playstation a {
+    color: #0056a6;
+    text-decoration: underline;
+    font-size: inherit;
+}
+
+.efe-seo-playstation a:hover {
+    color: #003b75;
+}
+
+.efe-seo-playstation .efe-ps-title {
+    text-transform: uppercase;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 15px;
+    margin: 0 0 18px;
+}
+
+.efe-seo-playstation .efe-ps-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.efe-seo-playstation .efe-ps-content {
+    position: relative;
+    max-height: 190px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.efe-seo-playstation .efe-ps-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.85) 65%,
+        #ffffff 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+.efe-seo-playstation .efe-ps-toggle:checked ~ .efe-ps-content {
+    max-height: none;
+    overflow: visible;
+}
+
+.efe-seo-playstation .efe-ps-toggle:checked ~ .efe-ps-content::after,
+.efe-seo-playstation .efe-ps-content:focus-within::after {
+    display: none;
+}
+
+.efe-seo-playstation .efe-ps-content:focus-within {
+    max-height: none;
+    overflow: visible;
+}
+
+.efe-seo-playstation .efe-ps-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px !important;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+}
+
+.efe-seo-playstation .efe-ps-button:hover {
+    color: #0056a6;
+}
+
+.efe-seo-playstation .efe-ps-toggle:focus-visible ~ .efe-ps-button {
+    outline: 2px solid #0056a6;
+    outline-offset: 3px;
+}
+
+.efe-seo-playstation .efe-ps-button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -4px;
+}
+
+.efe-seo-playstation .efe-ps-less {
+    display: none;
+}
+
+.efe-seo-playstation .efe-ps-toggle:checked ~ .efe-ps-button .efe-ps-more {
+    display: none;
+}
+
+.efe-seo-playstation .efe-ps-toggle:checked ~ .efe-ps-button .efe-ps-less {
+    display: inline;
+}
+
+.efe-seo-playstation .efe-ps-toggle:checked ~ .efe-ps-button::after {
+    transform: rotate(225deg);
+    margin-top: 4px;
+}
+
+.efe-seo-playstation .efe-ps-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 24px;
+}
+
+.efe-seo-playstation table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 14px !important;
+    background: #ffffff;
+}
+
+.efe-seo-playstation th,
+.efe-seo-playstation td {
+    border: 1px solid #777777;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.efe-seo-playstation thead th {
+    background: #eeeeee;
+    font-weight: 700;
+}
+
+.efe-seo-playstation tbody th {
+    background: #f8f8f8;
+    font-weight: 600;
+}
+
+.efe-seo-playstation .efe-ps-faq {
+    width: 100%;
+    margin: 15px 0 20px;
+}
+
+.efe-seo-playstation .efe-ps-faq details {
+    border-bottom: 1px solid #cccccc;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.efe-seo-playstation .efe-ps-faq details:first-child {
+    border-top: 1px solid #cccccc;
+}
+
+.efe-seo-playstation .efe-ps-faq summary {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px !important;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #222222;
+    cursor: pointer;
+    list-style: none !important;
+}
+
+.efe-seo-playstation .efe-ps-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.efe-seo-playstation .efe-ps-faq summary::marker {
+    content: "";
+}
+
+.efe-seo-playstation .efe-ps-faq summary::after {
+    content: "+" !important;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.efe-seo-playstation .efe-ps-faq details[open] summary::after {
+    content: "−" !important;
+}
+
+.efe-seo-playstation .efe-ps-faq details p {
+    margin: 14px 0 5px;
+}
+
+.efe-seo-playstation .efe-ps-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 15px 0;
+}
+
+@media (max-width: 768px) {
+    .efe-seo-playstation {
+        padding: 16px;
+        margin: 15px 0;
+        border-radius: 10px;
+    }
+
+    .efe-seo-playstation .efe-ps-content {
+        max-height: 200px;
+    }
+
+    .efe-seo-playstation th,
+    .efe-seo-playstation td {
+        padding: 10px;
+    }
+
+    .efe-seo-playstation .efe-ps-faq summary {
+        gap: 12px;
+    }
+}
+</style>
+<section class="efe-seo-playstation" aria-label="Guía de PlayStation en Tiendas EFE"><h2 class="efe-ps-title">PLAYSTATION</h2><input class="efe-ps-toggle" type="checkbox" id="efe-ps-toggle" aria-controls="efe-ps-content" aria-label="Mostrar u ocultar la guía de PlayStation"><div class="efe-ps-content" id="efe-ps-content">
+<section><h2>PlayStation 5 y videojuegos en Tiendas EFE</h2><p>Descubre las consolas <strong>PlayStation de Sony</strong> en <a href="https://www.efe.com.pe/">Tiendas EFE</a> y encuentra opciones para disfrutar tus videojuegos favoritos. Compara <strong>PS5 Slim y PS5 Pro</strong>, sus ediciones y accesorios, según disponibilidad.</p><p>Explora <a href="https://www.efe.com.pe/tecnologia/videojuegos/juegos.html">juegos de PlayStation</a> de acción, aventura, deportes y carreras. Completa tu experiencia con mandos inalámbricos, audífonos gamer y otros accesorios compatibles.</p></section>
+<section><h2>Consolas PlayStation en oferta en Tiendas EFE</h2><p>Si buscas una <strong>PlayStation 5 en Perú</strong>, compara la edición, el almacenamiento y los accesorios incluidos antes de elegir. El precio y la disponibilidad pueden variar según el producto y el vendedor.</p>
+<h3>PlayStation 5 (PS5)</h3><p>La PS5 incorpora almacenamiento SSD y el mando DualSense, con respuesta háptica y gatillos adaptativos en juegos compatibles. La resolución, la velocidad y las funciones dependen del título y de la pantalla.</p>
+<h3>PlayStation 5 Slim</h3><p>La PS5 Slim ofrece un formato más compacto y versiones digitales o con lector de discos. Revisa la ficha para confirmar el almacenamiento y los componentes incluidos. Conoce una <a href="https://www.efe.com.pe/consola-play-station-5-con-l-d-latam-cfi-2115a.html">PS5 Slim con lector</a>.</p>
+<h3>PlayStation 5 Pro</h3><p>La PS5 Pro incorpora mejoras gráficas como trazado de rayos avanzado y escalado con inteligencia artificial en juegos compatibles. Su lector de discos se vende por separado, salvo que el paquete lo incluya.</p>
+<h3>PlayStation 4 (PS4)</h3><p>La PS4 cuenta con un catálogo de juegos y accesorios de su generación. Si buscas esta consola o sus videojuegos, consulta su disponibilidad y compatibilidad en Tiendas EFE.</p></section>
+<section><h2>Comparativa de consolas PlayStation: PS4, PS5 Slim y PS5 Pro</h2><p>Revisa las diferencias generales; las características pueden variar según el modelo, el juego y la pantalla.</p><div class="efe-ps-table-wrap"><table><thead><tr><th scope="col">Característica</th><th scope="col">PS4 estándar</th><th scope="col">PS5 Slim</th><th scope="col">PS5 Pro</th></tr></thead><tbody>
+<tr><th scope="row">Generación</th><td>PS4</td><td>PS5</td><td>PS5 con mejoras de rendimiento</td></tr><tr><th scope="row">Almacenamiento</th><td>Disco duro HDD de fábrica</td><td>SSD; capacidad según modelo</td><td>SSD de 2 TB</td></tr><tr><th scope="row">Resolución</th><td>Hasta 1080p en juegos compatibles</td><td>Hasta 4K en juegos compatibles</td><td>Hasta 4K con mejoras en juegos compatibles</td></tr><tr><th scope="row">Mando</th><td>DualShock 4</td><td>DualSense</td><td>DualSense</td></tr><tr><th scope="row">Lector de discos</th><td>Integrado</td><td>Según edición</td><td>Se vende por separado; algunos paquetes lo incluyen</td></tr><tr><th scope="row">Juego online</th><td>Disponible en juegos compatibles</td><td>Disponible en juegos compatibles</td><td>Disponible en juegos compatibles</td></tr></tbody></table></div><p>Para jugar online, determinados títulos requieren conexión a internet y una suscripción activa. Revisa la ficha de la consola y los requisitos del juego.</p></section>
+<section><h2>Descubre juegos para PlayStation</h2><p>Explora los <a href="https://www.efe.com.pe/tecnologia/videojuegos/juegos.html">videojuegos de Tiendas EFE</a> y comprueba su compatibilidad con PS5 o PS4 antes de comprar.</p><h3>Juegos de acción y aventura</h3><p>Vive historias y desafíos con franquicias como God of War y Marvel’s Spider-Man, sujetas a disponibilidad.</p><h3>Juegos deportivos para PS5</h3><p>Encuentra videojuegos de fútbol y otros deportes para jugar en solitario o con amigos.</p><h3>Juegos de carreras y simulación</h3><p>Disfruta carreras y simuladores como Gran Turismo, según disponibilidad. Revisa la compatibilidad de timones y controles.</p><h3>Videojuegos multijugador online</h3><p>Participa en partidas cooperativas o competitivas. Los requisitos de conexión y suscripción dependen del juego.</p></section>
+<section><h2>Accesorios PlayStation para tu experiencia gamer</h2><h3>Mandos PlayStation DualSense</h3><p>Compara <a href="https://www.efe.com.pe/tecnologia/videojuegos/mandos.html">mandos para videojuegos</a> y revisa su compatibilidad con tu consola. DualSense ofrece respuesta háptica y gatillos adaptativos en títulos compatibles.</p><h3>Audífonos gamer y accesorios de audio</h3><p>Explora <a href="https://www.efe.com.pe/tecnologia/gaming/audifonos-gamer.html">audífonos gamer</a> con micrófono y comprueba la conexión y compatibilidad con PlayStation.</p><h3>Monitores gamer y televisores para PS5</h3><p>Compara <a href="https://www.efe.com.pe/tecnologia/gaming/monitores-gamer.html">monitores gamer</a> y <a href="https://www.efe.com.pe/tecnologia/televisores.html">televisores</a>. Revisa resolución, frecuencia de actualización y puertos HDMI según las funciones del juego y la consola.</p><h3>Sillas gamer y equipamiento</h3><p>Completa tu espacio con <a href="https://www.efe.com.pe/tecnologia/gaming/sillas-gamer.html">sillas gamer</a> y accesorios adecuados para tus sesiones de juego.</p></section>
+<section><h2>Explora otras consolas y productos gamer en Tiendas EFE</h2><p>Además de PlayStation, revisa las alternativas disponibles en <a href="https://www.efe.com.pe/tecnologia/videojuegos/consolas.html">consolas de videojuegos</a>. Si prefieres jugar desde una computadora, descubre <a href="https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html">laptops gamer</a> y más productos de <a href="https://www.efe.com.pe/tecnologia/gaming.html">tecnología gaming</a>.</p></section>
+<section><h2>Preguntas frecuentes sobre PlayStation</h2><div class="efe-ps-faq"><details><summary>¿Qué modelos de PlayStation puedo encontrar en Tiendas EFE?</summary><p>Puedes consultar consolas PlayStation 5 en diferentes versiones, además de juegos y accesorios compatibles. La disponibilidad de PS5 Slim y PS5 Pro depende del catálogo y del vendedor.</p></details>
+<details><summary>¿Qué accesorios para PlayStation puedo comprar?</summary><p>Puedes comparar mandos, audífonos gamer y otros accesorios. Revisa que sean compatibles con tu consola y confirma las características de cada producto.</p></details>
+<details><summary>¿Puedo jugar videojuegos de PS4 en PlayStation 5?</summary><p>La gran mayoría de los juegos de PS4 son compatibles con PS5. Para usar discos físicos de PS4 necesitas una PS5 con una unidad de discos compatible. Algunos títulos o funciones pueden presentar limitaciones.</p></details>
+<details><summary>¿Qué es PlayStation Plus y qué beneficios ofrece?</summary><p>Es un servicio de suscripción de Sony que ofrece beneficios que varían según el plan y la región, como juegos mensuales, multijugador online para la mayoría de juegos de pago y acceso a catálogos seleccionados.</p></details>
+<details><summary>¿Dónde comprar juegos digitales para PlayStation?</summary><p>Puedes comprar juegos digitales y contenido adicional desde PlayStation Store. Si prefieres juegos físicos, revisa la disponibilidad y compatibilidad en Tiendas EFE.</p></details>
+<details><summary>¿Qué tipos de videojuegos existen para PlayStation?</summary><p>Hay juegos de acción, aventura, deportes, carreras, estrategia, simulación y multijugador. Revisa la clasificación por edad y la plataforma compatible antes de comprar.</p></details>
+<details><summary>¿Cuánto cuesta una PlayStation 5 en Perú?</summary><p>El precio depende del modelo, la edición, los accesorios incluidos, el vendedor y las promociones. Consulta el precio actualizado en la categoría de PlayStation de Tiendas EFE.</p></details>
+<details><summary>¿Qué juegos conocidos puedo encontrar para PlayStation?</summary><p>Entre las franquicias conocidas están God of War, Gran Turismo y Marvel’s Spider-Man. La disponibilidad, compatibilidad y plataformas de cada título pueden variar.</p></details>
+<details><summary>¿Cómo administrar mi cuenta de PlayStation Network?</summary><p>Puedes gestionar tu cuenta desde tu consola o los servicios oficiales de PlayStation, donde podrás revisar los datos, la seguridad y las suscripciones.</p></details>
+<details><summary>¿Qué diferencia existe entre PS5 digital y PS5 con lector de discos?</summary><p>La edición digital permite jugar títulos descargados. La consola con lector también admite discos compatibles; algunas ediciones digitales permiten añadir una unidad compatible vendida por separado.</p></details>
+<details><summary>¿Dónde encontrar soporte técnico para PlayStation?</summary><p>Sony ofrece guías de configuración y solución de problemas en su sitio oficial de soporte. Para consultas relacionadas con tu compra, revisa las condiciones de garantía y atención de Tiendas EFE.</p></details>
+<details><summary>¿PlayStation 4 sigue siendo compatible con nuevos videojuegos?</summary><p>Algunos juegos se publican para PS4 y PS5, mientras que otros están disponibles solo para generaciones posteriores. Consulta la plataforma indicada en cada título.</p></details>
+</div></section><section><h2>Compra tu PlayStation online en Tiendas EFE</h2><p>Compara consolas <strong>PS5 Slim y PS5 Pro</strong>, videojuegos y accesorios. Revisa el precio actualizado, el vendedor y las opciones de entrega para tu ubicación en <a href="https://www.efe.com.pe/tecnologia/videojuegos/play-station.html">PlayStation en Tiendas EFE</a>.</p></section>
+<section><h2>Descubre más productos del mundo gamer</h2><div class="efe-ps-related"><a href="https://www.efe.com.pe/tecnologia/gaming/monitores-gamer.html">Monitores gamer</a><a href="https://www.efe.com.pe/tecnologia/gaming/sillas-gamer.html">Sillas gamer</a><a href="https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html">Laptops gamer</a><a href="https://www.efe.com.pe/tecnologia/gaming.html">Gaming</a><a href="https://www.efe.com.pe/tecnologia/videojuegos/juegos.html">Videojuegos</a><a href="https://www.efe.com.pe/tecnologia/videojuegos/consolas.html">Consolas</a><a href="https://www.efe.com.pe/tecnologia/videojuegos/mandos.html">Mandos</a><a href="https://www.efe.com.pe/tecnologia/televisores.html">Televisores</a></div></section>
+</div><label class="efe-ps-button" for="efe-ps-toggle"><span class="efe-ps-more">Ver todo</span><span class="efe-ps-less">Ver menos</span></label></section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.efe.com.pe/tecnologia/videojuegos/play-station.html#webpage",
+      "url": "https://www.efe.com.pe/tecnologia/videojuegos/play-station.html",
+      "name": "PlayStation | Tiendas EFE",
+      "description": "Compara consolas PlayStation 5, videojuegos y accesorios en Tiendas EFE.",
+      "inLanguage": "es-PE"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.efe.com.pe/tecnologia/videojuegos/play-station.html#faq",
+      "inLanguage": "es-PE",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué modelos de PlayStation puedo encontrar en Tiendas EFE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes consultar consolas PlayStation 5 en diferentes versiones, además de juegos y accesorios compatibles. La disponibilidad de PS5 Slim y PS5 Pro depende del catálogo y del vendedor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué accesorios para PlayStation puedo comprar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes comparar mandos, audífonos gamer y otros accesorios. Revisa que sean compatibles con tu consola y confirma las características de cada producto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo jugar videojuegos de PS4 en PlayStation 5?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La gran mayoría de los juegos de PS4 son compatibles con PS5. Para usar discos físicos de PS4 necesitas una PS5 con una unidad de discos compatible. Algunos títulos o funciones pueden presentar limitaciones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es PlayStation Plus y qué beneficios ofrece?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es un servicio de suscripción de Sony que ofrece beneficios que varían según el plan y la región, como juegos mensuales, multijugador online para la mayoría de juegos de pago y acceso a catálogos seleccionados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde comprar juegos digitales para PlayStation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes comprar juegos digitales y contenido adicional desde PlayStation Store. Si prefieres juegos físicos, revisa la disponibilidad y compatibilidad en Tiendas EFE."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué tipos de videojuegos existen para PlayStation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hay juegos de acción, aventura, deportes, carreras, estrategia, simulación y multijugador. Revisa la clasificación por edad y la plataforma compatible antes de comprar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta una PlayStation 5 en Perú?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El precio depende del modelo, la edición, los accesorios incluidos, el vendedor y las promociones. Consulta el precio actualizado en la categoría de PlayStation de Tiendas EFE."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué juegos conocidos puedo encontrar para PlayStation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Entre las franquicias conocidas están God of War, Gran Turismo y Marvel’s Spider-Man. La disponibilidad, compatibilidad y plataformas de cada título pueden variar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo administrar mi cuenta de PlayStation Network?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes gestionar tu cuenta desde tu consola o los servicios oficiales de PlayStation, donde podrás revisar los datos, la seguridad y las suscripciones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué diferencia existe entre PS5 digital y PS5 con lector de discos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La edición digital permite jugar títulos descargados. La consola con lector también admite discos compatibles; algunas ediciones digitales permiten añadir una unidad compatible vendida por separado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde encontrar soporte técnico para PlayStation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sony ofrece guías de configuración y solución de problemas en su sitio oficial de soporte. Para consultas relacionadas con tu compra, revisa las condiciones de garantía y atención de Tiendas EFE."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿PlayStation 4 sigue siendo compatible con nuevos videojuegos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Algunos juegos se publican para PS4 y PS5, mientras que otros están disponibles solo para generaciones posteriores. Consulta la plataforma indicada en cada título."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
