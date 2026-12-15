@@ -28,6 +28,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 - 2026-12-15, aprendizaje: el blog (Mageplaza) de este Magento **no tiene campos de meta título, meta descripción ni palabras clave** por post. El `<title>` sale del nombre del post + " - Blog" y la meta descripción es la genérica de la tienda; el texto corto solo alimenta `og:description`. Cambiarlo requiere desarrollo de TI.
 - 2026-12-15: post 1358: se quitó la barra amarilla del encabezado "Tiendas EFE · Guía de verano" a pedido de Elias. Aprendizaje: al editar un post existente, el editor visual del blog borra los `<script>` (JSON-LD) si se guarda desde él; hay que desactivar el editor y volver a cargar el contenido completo desde el archivo del repo antes de guardar. Verificado en público: contenido idéntico al archivo.
 - 2026-12-15: post 1358: en "Cuatro modelos…" se añadió el widget nativo de productos de Magento (4 SKU de los aires del artículo, con precio en vivo y botón de carrito), en cuadrícula de 4 con más separación en escritorio y carrusel deslizable en móvil. Las tarjetas anteriores quedan como respaldo oculto si el widget no devuelve productos. Verificado en público, escritorio y móvil.
+- 2026-12-15: PLP Aires acondicionados Tiendas EFE (`efe.com.pe/electrohogar/climatizacion/aires-acondicionados.html`, categoría 261, vista EFE, tema Grupoefe Theme): creado bloque CMS `faqs-aires-acondicionados-efe` (3491) y widget del mismo nombre en `page.bottom.container`, con la guía de aires portátiles y 11 preguntas de `contenidos/efe/aires-acondicionados/bloque-pie-faq.html` (contenido de Elias). Enlaces validados (200). **Aún no se ve en público: widget nuevo, falta que se refresque la caché de diseño de Magento** (el usuario usado no tiene menú de caché).
 
 ## Pendiente (orden)
 1. **Elias**: responder las preguntas de `docs/06`, dar los accesos A1-A8 y pedir a Efectibank los datos EF1-EF9 (`docs/08 §5`). Sin GSC y Ads por término no se confirma ni se mide nada.
@@ -37,6 +38,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 4. Kevin: línea base GSC/GA4 por grupo de URL; rastreo acotado; cruce sitemap ↔ feed.
 5. Carolina: inventario de landings Cyber y cupones; exporte GBP + maestro de tiendas; reseñas de apps.
 6. Decidir qué hacer con los repos vacíos (SEO-LOCAL, SEO-Landing, BI-REPO, Contenido-Repo) y con el PR #38 "panel SEO" de MKT-SISTEMA.
+- PLP Aires acondicionados Tiendas EFE: verificar en la página pública cuando se refresque la caché de Magento; si demora más de un día, pedirlo a TI.
 
 ## Decisiones / cuidado con
 - Este repo usa **nombres reales** (privado). `MKT-SISTEMA` no los permite: no copiar texto de aquí hacia allá sin convertir a fichas.
