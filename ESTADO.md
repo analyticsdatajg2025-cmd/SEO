@@ -20,6 +20,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 - 2026-12-14: PLP Ventiladores Tiendas EFE (`efe.com.pe/electrohogar/climatizacion/ventiladores.html`, categoría 276, vista `efe B2C Store View`, tema Grupoefe Theme): creado bloque CMS `seo_pie_ventiladores_efe` (3488) y widget del mismo nombre en `page.bottom.container`, con el texto y 8 preguntas frecuentes de `contenidos/efe/ventiladores/bloque-pie-faq.html` (contenido entregado por Elias). Enlaces validados (200). **Aún no se ve en público: falta que se refresque la caché de Magento.** No aparece en La Curacao.
 - 2026-12-14: la PLP Gamer de La Curacao ya muestra en público los bloques guardados el 2026-12-04 (la caché se refrescó).
 - 2026-12-15: PLP Lavadoras La Curacao (`/electrohogar/lavado/lavadoras.html`, categoría 399, vista La Curacao): título, descripción y palabras clave actualizados con el texto entregado por Elias. Verificado en público; Tiendas EFE sin cambios.
+- 2026-12-15: misma PLP: en el bloque CMS `faqs_lavadoras` (1588) se reemplazó el JSON-LD anterior por el entregado por Elias (Organization, WebSite, CollectionPage, BreadcrumbList, ItemList de 5 lavadoras, FAQPage con las 8 preguntas visibles). Enlaces validados (200). Verificado en público: JSON válido y un solo FAQPage.
 
 ## Pendiente (orden)
 1. **Elias**: responder las preguntas de `docs/06`, dar los accesos A1-A8 y pedir a Efectibank los datos EF1-EF9 (`docs/08 §5`). Sin GSC y Ads por término no se confirma ni se mide nada.
