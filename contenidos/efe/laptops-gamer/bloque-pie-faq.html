@@ -1,0 +1,749 @@
+<style>
+.efe-seo-laptops-gamer {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.efe-seo-laptops-gamer h2,
+.efe-seo-laptops-gamer h3 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.6;
+    color: #222222;
+    text-align: left;
+    margin: 20px 0 12px;
+}
+
+.efe-seo-laptops-gamer p,
+.efe-seo-laptops-gamer li,
+.efe-seo-laptops-gamer td,
+.efe-seo-laptops-gamer th {
+    font-size: 14px !important;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.efe-seo-laptops-gamer p {
+    margin: 0 0 12px;
+}
+
+.efe-seo-laptops-gamer ul {
+    padding-left: 22px;
+    margin: 0 0 15px;
+}
+
+.efe-seo-laptops-gamer li {
+    margin-bottom: 8px;
+}
+
+.efe-seo-laptops-gamer a {
+    color: #0056a6;
+    text-decoration: underline;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-title {
+    text-transform: uppercase;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 15px;
+    margin: 0 0 18px;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-content {
+    position: relative;
+    max-height: 190px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0.85) 65%,
+        #ffffff 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-toggle:checked ~ .efe-gamer-content,
+.efe-seo-laptops-gamer .efe-gamer-content:focus-within {
+    max-height: none;
+    overflow: visible;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-toggle:checked ~ .efe-gamer-content::after,
+.efe-seo-laptops-gamer .efe-gamer-content:focus-within::after {
+    display: none;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px !important;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -4px;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-toggle:focus-visible ~ .efe-gamer-button {
+    outline: 2px solid #0056a6;
+    outline-offset: 3px;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-less {
+    display: none;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-toggle:checked ~ .efe-gamer-button .efe-gamer-more {
+    display: none;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-toggle:checked ~ .efe-gamer-button .efe-gamer-less {
+    display: inline;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-toggle:checked ~ .efe-gamer-button::after {
+    transform: rotate(225deg);
+    margin-top: 4px;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 24px;
+}
+
+.efe-seo-laptops-gamer table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.efe-seo-laptops-gamer th,
+.efe-seo-laptops-gamer td {
+    border: 1px solid #777777;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.efe-seo-laptops-gamer thead th {
+    background: #eeeeee;
+    font-weight: 700;
+}
+
+.efe-seo-laptops-gamer tbody th {
+    background: #f8f8f8;
+    font-weight: 600;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 15px 0;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-faq details {
+    border-bottom: 1px solid #cccccc;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-faq details:first-child {
+    border-top: 1px solid #cccccc;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px !important;
+    font-weight: 700;
+    color: #222222;
+    cursor: pointer;
+    list-style: none;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-faq summary::marker {
+    content: "";
+}
+
+.efe-seo-laptops-gamer .efe-gamer-faq summary::after {
+    content: "+";
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.efe-seo-laptops-gamer .efe-gamer-faq details[open] summary::after {
+    content: "−";
+}
+
+.efe-seo-laptops-gamer .efe-gamer-faq details p {
+    margin: 14px 0 5px;
+}
+
+@media (max-width: 768px) {
+    .efe-seo-laptops-gamer {
+        padding: 16px;
+        margin: 15px 0;
+        border-radius: 10px;
+    }
+
+    .efe-seo-laptops-gamer .efe-gamer-content {
+        max-height: 200px;
+    }
+
+    .efe-seo-laptops-gamer th,
+    .efe-seo-laptops-gamer td {
+        padding: 10px;
+    }
+}
+</style>
+
+<section class="efe-seo-laptops-gamer"
+         aria-label="Guía de laptops gamer de Tiendas EFE">
+
+    <h2 class="efe-gamer-title">Laptops gamer</h2>
+
+    <input
+        type="checkbox"
+        id="efe-laptops-gamer-toggle"
+        class="efe-gamer-toggle"
+        aria-controls="efe-laptops-gamer-content"
+        aria-label="Mostrar u ocultar la guía de laptops gamer"
+    >
+
+    <div class="efe-gamer-content" id="efe-laptops-gamer-content">
+
+        <section>
+            <h2>Laptops gamer en Tiendas EFE</h2>
+
+            <p>Encuentra una <strong>laptop gamer</strong> para jugar, estudiar, trabajar o crear contenido en <a href="https://www.efe.com.pe/">Tiendas EFE</a>. Compara computadoras portátiles gamer de marcas como HP, Lenovo y ASUS según su procesador, tarjeta gráfica, memoria RAM y almacenamiento.</p>
+
+            <p>Explora nuestra categoría de <a href="https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html">laptops gamer en oferta</a> y revisa el precio de cada modelo. Si buscas una laptop gamer a cuotas, consulta los medios de pago y las condiciones disponibles al comprar.</p>
+        </section>
+
+        <section>
+            <h2>¿Qué características tiene una buena laptop gamer?</h2>
+
+            <p>Para elegir entre las mejores laptops gamer para tus necesidades, compara los componentes con los requisitos de los videojuegos y programas que utilizas.</p>
+
+            <ul>
+                <li><strong>Procesador:</strong> compara el modelo y la generación de Intel Core o AMD Ryzen. El rendimiento depende de la configuración y de las tareas que realizarás.</li>
+
+                <li><strong>Tarjeta gráfica:</strong> las GPU dedicadas NVIDIA GeForce RTX permiten ejecutar videojuegos con distintas configuraciones gráficas. Revisa el modelo, la memoria gráfica y la potencia configurada por el fabricante.</li>
+
+                <li><strong>Memoria RAM:</strong> compara opciones de 8 GB, 16 GB o 32 GB según los requisitos de tus juegos y las aplicaciones que uses al mismo tiempo.</li>
+
+                <li><strong>Pantalla:</strong> revisa el tamaño, la resolución y la tasa de refresco en Hz. Una pantalla de 144 Hz puede mostrar movimientos con mayor fluidez en juegos compatibles.</li>
+
+                <li><strong>Almacenamiento SSD:</strong> permite acceder rápidamente a archivos y aplicaciones. Considera la capacidad que necesitas para instalar tus juegos.</li>
+
+                <li><strong>Refrigeración:</strong> revisa el sistema de ventilación del modelo y las recomendaciones del fabricante para sesiones prolongadas.</li>
+
+                <li><strong>Conectividad:</strong> verifica los puertos USB, HDMI y las conexiones inalámbricas que necesitas para tus accesorios.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Tecnologías en las laptops gamer</h2>
+
+            <p>Algunos modelos incorporan tecnologías gráficas y componentes que ayudan a mejorar la experiencia de juego. Las funciones disponibles dependen de la configuración de cada laptop.</p>
+
+            <ul>
+                <li><strong>NVIDIA GeForce RTX:</strong> familia de tarjetas gráficas con soporte para tecnologías como ray tracing y DLSS en modelos y juegos compatibles.</li>
+
+                <li><strong>Ray tracing:</strong> permite representar efectos de iluminación, sombras y reflejos en videojuegos compatibles.</li>
+
+                <li><strong>DLSS:</strong> utiliza técnicas de inteligencia artificial para reconstruir imágenes y, según la versión y el juego, mejorar el rendimiento gráfico.</li>
+
+                <li><strong>Pantallas de alta frecuencia:</strong> los paneles de 144 Hz o 240 Hz pueden ofrecer mayor fluidez cuando el equipo alcanza suficientes fotogramas por segundo.</li>
+
+                <li><strong>Memoria DDR5:</strong> disponible en determinadas plataformas. Comprueba la capacidad y las opciones de ampliación en la ficha técnica.</li>
+
+                <li><strong>SSD NVMe:</strong> ofrece almacenamiento rápido para el sistema operativo, los juegos y las aplicaciones compatibles.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Compara laptops gamer de Tiendas EFE</h2>
+
+            <p>Conoce estos modelos publicados en Tiendas EFE. Consulta cada ficha para verificar el precio, la configuración y la disponibilidad actualizados.</p>
+
+            <div class="efe-gamer-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Modelo</th>
+                            <th scope="col">Procesador</th>
+                            <th scope="col">Gráficos</th>
+                            <th scope="col">Memoria y almacenamiento</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row">
+                                <a href="https://www.efe.com.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html">
+                                    HP Victus 15-FB3018LA
+                                </a>
+                            </th>
+                            <td>AMD Ryzen 7</td>
+                            <td>GeForce RTX 3050</td>
+                            <td>8 GB RAM y SSD de 512 GB</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">
+                                <a href="https://www.efe.com.pe/c5-210h-512-8g-rtx3050-v3607vj-tk185w.html">
+                                    ASUS Gaming V16
+                                </a>
+                            </th>
+                            <td>Intel Core 5 210H</td>
+                            <td>GeForce RTX 3050</td>
+                            <td>8 GB RAM y SSD de 512 GB</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">
+                                <a href="https://www.efe.com.pe/laptop-gamer-lenovo-loq-15arp10e-rtx-3050-6-gb-pantalla-ips-144-hz-305253391005140212202611223273852.html">
+                                    Lenovo LOQ 15ARP10E
+                                </a>
+                            </th>
+                            <td>Consulta la ficha técnica</td>
+                            <td>GeForce RTX 3050 6 GB</td>
+                            <td>Consulta la configuración publicada</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">
+                                <a href="https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html">
+                                    Lenovo Legion Pro 5i
+                                </a>
+                            </th>
+                            <td>Intel Core i9-14900HX</td>
+                            <td>GeForce RTX 5060</td>
+                            <td>32 GB RAM y SSD de 1 TB</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Laptops gamer HP</h2>
+
+            <p>Las laptops gamer HP Victus ofrecen configuraciones para videojuegos, estudio y trabajo. Compara el procesador, la tarjeta gráfica y la pantalla de cada modelo.</p>
+
+            <p>Revisa la <a href="https://www.efe.com.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html">HP Victus 15-FB3018LA con RTX 3050</a> y la <a href="https://www.efe.com.pe/laptop-gamer-hp-victus-15-fb3049la-nvidia-geforce-rtx-4050-6gb-vram-amd-ryzen-7-7445h-8gb-ram-ddr5-512gb-ssd-156-fhd-144hz-d53p1laabm-36687043g21101112202601011047727.html">HP Victus 15-FB3049LA con RTX 4050</a> en Tiendas EFE.</p>
+        </section>
+
+        <section>
+            <h2>Laptops gamer Lenovo</h2>
+
+            <p>Entre las opciones Lenovo encontrarás modelos LOQ y Legion con diferentes procesadores, tarjetas gráficas y capacidades de memoria. Revisa las especificaciones para identificar la configuración que se ajuste a tus juegos.</p>
+
+            <ul>
+                <li><a href="https://www.efe.com.pe/laptop-gamer-lenovo-loq-15arp10e-rtx-3050-6-gb-pantalla-ips-144-hz-305253391005140212202611223273852.html">Laptop gamer Lenovo LOQ 15ARP10E</a> con RTX 3050 y pantalla de 144 Hz.</li>
+
+                <li><a href="https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html">Laptop Lenovo Legion Pro 5i</a> con Intel Core i9, 32 GB de RAM y SSD de 1 TB.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Laptops gamer ASUS</h2>
+
+            <p>Compara las laptops gamer ASUS según su pantalla, procesador y gráficos. En Tiendas EFE puedes revisar modelos de las líneas Gaming V16 y TUF Gaming.</p>
+
+            <p>Conoce la <a href="https://www.efe.com.pe/c5-210h-512-8g-rtx3050-v3607vj-tk185w.html">ASUS Gaming V16 con Intel Core 5 y RTX 3050</a>. Consulta su ficha para ver las características y condiciones de compra.</p>
+        </section>
+
+        <section>
+            <h2>Precio de laptop gamer y ofertas en Tiendas EFE</h2>
+
+            <p>El precio de una laptop gamer depende del procesador, la GPU, la memoria RAM, el almacenamiento y la pantalla. También puede cambiar según las promociones vigentes.</p>
+
+            <p>Si buscas laptops gaming baratas, compara equipos con la configuración que necesitas para tus juegos. Revisa las <a href="https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html">ofertas de laptops gamer de Tiendas EFE</a> y consulta el precio actualizado en cada producto.</p>
+
+            <p>Para elegir una laptop gamer a cuotas, revisa los medios de pago disponibles, el número de cuotas y el costo total antes de finalizar tu compra.</p>
+        </section>
+
+        <section>
+            <h2>¿Qué laptop gamer elegir según el uso?</h2>
+
+            <ul>
+                <li><strong>Para juegos competitivos:</strong> compara la tasa de refresco de la pantalla, la GPU y los requisitos del juego.</li>
+
+                <li><strong>Para videojuegos con gráficos exigentes:</strong> revisa la tarjeta gráfica, su memoria dedicada y la resolución a la que quieres jugar.</li>
+
+                <li><strong>Para streaming:</strong> considera la memoria RAM, el procesador y las funciones de codificación disponibles.</li>
+
+                <li><strong>Para edición de video:</strong> compara la GPU, la memoria RAM y el espacio SSD con los requisitos del programa.</li>
+
+                <li><strong>Para estudiar y jugar:</strong> revisa también el peso, las dimensiones y la autonomía del equipo.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Completa tu espacio gamer en Tiendas EFE</h2>
+
+            <p>Explora accesorios compatibles con tu laptop gamer y compara las categorías relacionadas de Tiendas EFE.</p>
+
+            <div class="efe-gamer-related">
+                <a href="https://www.efe.com.pe/tecnologia/gaming/monitores-gamer.html">Monitores gamer</a>
+
+                <a href="https://www.efe.com.pe/tecnologia/gaming/audifonos-gamer.html">Audífonos gamer</a>
+
+                <a href="https://www.efe.com.pe/tecnologia/gaming/teclados-gamer.html">Teclados gamer</a>
+
+                <a href="https://www.efe.com.pe/tecnologia/gaming/mouse-y-mousepad-gamer.html">Mouse y mousepad gamer</a>
+
+                <a href="https://www.efe.com.pe/tecnologia/gaming/coolers.html">Coolers</a>
+
+                <a href="https://www.efe.com.pe/tecnologia/gaming/sillas-gamer.html">Sillas gamer</a>
+            </div>
+
+            <h3>Más categorías de computación</h3>
+
+            <div class="efe-gamer-related">
+                <a href="https://www.efe.com.pe/tecnologia/computacion/laptops.html">Laptops</a>
+
+                <a href="https://www.efe.com.pe/tecnologia/computacion/computadoras-de-escritorio.html">Computadoras de escritorio</a>
+
+                <a href="https://www.efe.com.pe/tecnologia/computacion/tablets-y-tabletas-graficas.html">Tablets y tabletas gráficas</a>
+
+                <a href="https://www.efe.com.pe/tecnologia/gaming/arma-tu-pc.html">Arma tu PC</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Preguntas frecuentes sobre laptops gamer</h2>
+
+            <div class="efe-gamer-faq">
+
+                <details>
+                    <summary>¿Cuál es la mejor laptop gamer para jugar?</summary>
+                    <p>Depende de los juegos, la resolución y el presupuesto. Compara el procesador, la tarjeta gráfica, la RAM, el almacenamiento y la pantalla con los requisitos de tus videojuegos.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué procesador necesito para una laptop gamer?</summary>
+                    <p>Compara el modelo y la generación del procesador Intel Core o AMD Ryzen con los requisitos de tus juegos. El rendimiento también depende de la potencia configurada y de la refrigeración.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cuánta RAM necesito en una laptop gamer?</summary>
+                    <p>Una configuración de 16 GB puede ser una referencia para jugar y realizar otras tareas. Si utilizas programas exigentes o haces streaming, compara también opciones de 32 GB y revisa los requisitos del software.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué tarjeta gráfica conviene para una laptop gamer?</summary>
+                    <p>Revisa el modelo de GPU, la memoria gráfica y los requisitos de los juegos. Las tarjetas NVIDIA GeForce RTX ofrecen funciones como ray tracing y DLSS en títulos compatibles.</p>
+                </details>
+
+                <details>
+                    <summary>¿Es mejor un SSD de 512 GB o de 1 TB?</summary>
+                    <p>La elección depende del espacio que ocupen tus juegos y aplicaciones. Un SSD de 1 TB ofrece más capacidad para instalar varios títulos. Revisa si el equipo permite ampliar el almacenamiento.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cuánto cuesta una laptop gamer en Tiendas EFE?</summary>
+                    <p>El precio varía según la marca, el procesador, la tarjeta gráfica, la memoria y las promociones vigentes. Consulta los precios actualizados en la categoría de laptops gamer de Tiendas EFE.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué marcas de laptops gamer vende Tiendas EFE?</summary>
+                    <p>En el catálogo de Tiendas EFE puedes comparar modelos HP, Lenovo y ASUS. La disponibilidad y las configuraciones pueden cambiar.</p>
+                </details>
+
+                <details>
+                    <summary>¿Puedo comprar una laptop gamer a cuotas?</summary>
+                    <p>Revisa los medios de pago y las opciones de cuotas disponibles al comprar en Tiendas EFE. Consulta las condiciones y el costo total antes de confirmar el pago.</p>
+                </details>
+
+                <details>
+                    <summary>¿Una laptop gamer sirve para estudiar y trabajar?</summary>
+                    <p>Sí. Una laptop gamer también puede utilizarse para estudiar, trabajar y editar contenido. Considera el peso, la autonomía, la pantalla y las conexiones según tu rutina.</p>
+                </details>
+
+            </div>
+        </section>
+
+    </div>
+
+    <label class="efe-gamer-button" for="efe-laptops-gamer-toggle">
+        <span class="efe-gamer-more">Ver todo</span>
+        <span class="efe-gamer-less">Ver menos</span>
+    </label>
+
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.efe.com.pe/#organization",
+      "name": "Tiendas EFE",
+      "url": "https://www.efe.com.pe/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.efe.com.pe/#website",
+      "name": "Tiendas EFE",
+      "url": "https://www.efe.com.pe/",
+      "inLanguage": "es-PE",
+      "publisher": {
+        "@id": "https://www.efe.com.pe/#organization"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html#webpage",
+      "url": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html",
+      "name": "Laptops Gamer en Oferta | Tiendas EFE",
+      "description": "Compra laptops gamer en Tiendas EFE. Compara modelos HP, Lenovo y ASUS con gráficas RTX, memoria RAM y SSD.",
+      "inLanguage": "es-PE",
+      "isPartOf": {
+        "@id": "https://www.efe.com.pe/#website"
+      },
+      "publisher": {
+        "@id": "https://www.efe.com.pe/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html#modelos"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.efe.com.pe/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gaming",
+          "item": "https://www.efe.com.pe/tecnologia/gaming.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Laptops Gamer",
+          "item": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html#modelos",
+      "name": "Laptops gamer destacadas de Tiendas EFE",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "Laptop HP Victus 15-FB3018LA",
+            "model": "15-FB3018LA",
+            "brand": {
+              "@type": "Brand",
+              "name": "HP"
+            },
+            "url": "https://www.efe.com.pe/lapg-15f-r7-74h-8gb-512ssd-rtx3050-6g-15-fb3018la.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "Laptop ASUS Gaming V16 V3607VJ-TK185W",
+            "model": "V3607VJ-TK185W",
+            "brand": {
+              "@type": "Brand",
+              "name": "ASUS"
+            },
+            "url": "https://www.efe.com.pe/c5-210h-512-8g-rtx3050-v3607vj-tk185w.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "Laptop gamer Lenovo LOQ 15ARP10E",
+            "model": "15ARP10E",
+            "brand": {
+              "@type": "Brand",
+              "name": "Lenovo"
+            },
+            "url": "https://www.efe.com.pe/laptop-gamer-lenovo-loq-15arp10e-rtx-3050-6-gb-pantalla-ips-144-hz-305253391005140212202611223273852.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Product",
+            "name": "Laptop Lenovo Legion Pro 5i",
+            "brand": {
+              "@type": "Brand",
+              "name": "Lenovo"
+            },
+            "url": "https://www.efe.com.pe/nb-lgnp5-16irx10-i9-32g-1t-11s-83nn0032lm.html"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html#faq",
+      "url": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html",
+      "inLanguage": "es-PE",
+      "isPartOf": {
+        "@id": "https://www.efe.com.pe/tecnologia/gaming/laptops-gamer.html#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la mejor laptop gamer para jugar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de los juegos, la resolución y el presupuesto. Compara el procesador, la tarjeta gráfica, la RAM, el almacenamiento y la pantalla con los requisitos de tus videojuegos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué procesador necesito para una laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compara el modelo y la generación del procesador Intel Core o AMD Ryzen con los requisitos de tus juegos. El rendimiento también depende de la potencia configurada y de la refrigeración."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánta RAM necesito en una laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una configuración de 16 GB puede ser una referencia para jugar y realizar otras tareas. Si utilizas programas exigentes o haces streaming, compara también opciones de 32 GB y revisa los requisitos del software."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué tarjeta gráfica conviene para una laptop gamer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revisa el modelo de GPU, la memoria gráfica y los requisitos de los juegos. Las tarjetas NVIDIA GeForce RTX ofrecen funciones como ray tracing y DLSS en títulos compatibles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es mejor un SSD de 512 GB o de 1 TB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La elección depende del espacio que ocupen tus juegos y aplicaciones. Un SSD de 1 TB ofrece más capacidad para instalar varios títulos. Revisa si el equipo permite ampliar el almacenamiento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta una laptop gamer en Tiendas EFE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El precio varía según la marca, el procesador, la tarjeta gráfica, la memoria y las promociones vigentes. Consulta los precios actualizados en la categoría de laptops gamer de Tiendas EFE."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué marcas de laptops gamer vende Tiendas EFE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En el catálogo de Tiendas EFE puedes comparar modelos HP, Lenovo y ASUS. La disponibilidad y las configuraciones pueden cambiar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo comprar una laptop gamer a cuotas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revisa los medios de pago y las opciones de cuotas disponibles al comprar en Tiendas EFE. Consulta las condiciones y el costo total antes de confirmar el pago."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Una laptop gamer sirve para estudiar y trabajar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Una laptop gamer también puede utilizarse para estudiar, trabajar y editar contenido. Considera el peso, la autonomía, la pantalla y las conexiones según tu rutina."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
