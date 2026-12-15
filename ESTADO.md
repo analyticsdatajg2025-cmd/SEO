@@ -21,7 +21,7 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 - 2026-12-14: la PLP Gamer de La Curacao ya muestra en público los bloques guardados el 2026-12-04 (la caché se refrescó).
 - 2026-12-15: PLP Lavadoras La Curacao (`/electrohogar/lavado/lavadoras.html`, categoría 399, vista La Curacao): título, descripción y palabras clave actualizados con el texto entregado por Elias. Verificado en público; Tiendas EFE sin cambios.
 - 2026-12-15: misma PLP: en el bloque CMS `faqs_lavadoras` (1588) se reemplazó el JSON-LD anterior por el entregado por Elias (Organization, WebSite, CollectionPage, BreadcrumbList, ItemList de 5 lavadoras, FAQPage con las 8 preguntas visibles). Enlaces validados (200). Verificado en público: JSON válido y un solo FAQPage.
-- 2026-12-15: PLP Laptops Gamer Tiendas EFE (`efe.com.pe/tecnologia/gaming/laptops-gamer.html`, categoría 1512, vista EFE): bloque CMS 3104 (identificador `cat_laptopgamer_efe`, título ahora `faqs-laptops-gamer-efe`) reemplazado por el texto con tabla y 9 preguntas de `contenidos/efe/laptops-gamer/bloque-pie-faq.html` (contenido de Elias). Enlaces validados (200). Probado en navegador con URL con parámetro (escritorio y móvil). **La URL sin parámetros quedó en caché sin el texto SEO** (ver aprendizaje abajo): falta purgar esa página.
+- 2026-12-15: PLP Laptops Gamer Tiendas EFE (`efe.com.pe/tecnologia/gaming/laptops-gamer.html`, categoría 1512, vista EFE): bloque CMS 3104 (identificador `cat_laptopgamer_efe`, título ahora `faqs-laptops-gamer-efe`) reemplazado por el texto con tabla y 9 preguntas de `contenidos/efe/laptops-gamer/bloque-pie-faq.html` (contenido de Elias). Enlaces validados (200). Probado en navegador con URL con parámetro (escritorio y móvil). La URL sin parámetros quedó un rato en caché sin el texto; se purgó al guardar la categoría con los metadatos nuevos (título, descripción y palabras clave entregados por Elias, solo vista EFE). Verificado en público: texto SEO y metadatos; La Curacao sin cambios.
 - 2026-12-15, aprendizaje: los widgets CMS de este Magento apuntan al bloque por **identificador**, no por id. Cambiar el identificador de un bloque en uso lo saca de la página y la versión vacía queda en la caché de página. Para la convención de nombres `faqs-<categoría>` pedida por Elias: en bloques existentes cambiar solo el título; el identificador nuevo solo en bloques y widgets nuevos.
 
 ## Pendiente (orden)
@@ -33,7 +33,6 @@ Un solo repo con todo el conocimiento SEO del grupo, orientado a **más ganancia
 5. Carolina: inventario de landings Cyber y cupones; exporte GBP + maestro de tiendas; reseñas de apps.
 6. Decidir qué hacer con los repos vacíos (SEO-LOCAL, SEO-Landing, BI-REPO, Contenido-Repo) y con el PR #38 "panel SEO" de MKT-SISTEMA.
 - PLP Ventiladores Tiendas EFE: verificar en la página pública cuando se refresque la caché de Magento (Layouts, Blocks HTML output, Page Cache); si demora, pedirlo a TI.
-- PLP Laptops Gamer Tiendas EFE: purgar la caché de la URL sin parámetros (regrabar la categoría 1512 en la vista EFE o pedir a TI) y verificar que muestre el texto SEO.
 
 ## Decisiones / cuidado con
 - Este repo usa **nombres reales** (privado). `MKT-SISTEMA` no los permite: no copiar texto de aquí hacia allá sin convertir a fichas.
