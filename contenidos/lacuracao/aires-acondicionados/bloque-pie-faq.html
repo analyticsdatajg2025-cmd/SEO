@@ -1,0 +1,409 @@
+<style>
+.lc-seo-portatil {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.lc-seo-portatil h2,
+.lc-seo-portatil h3 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.6;
+    color: #222222;
+    margin: 20px 0 12px;
+}
+
+.lc-seo-portatil p,
+.lc-seo-portatil li,
+.lc-seo-portatil td,
+.lc-seo-portatil th {
+    font-size: 14px !important;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.lc-seo-portatil p {
+    margin: 0 0 12px;
+}
+
+.lc-seo-portatil ul {
+    padding-left: 22px;
+    margin: 0 0 15px;
+}
+
+.lc-seo-portatil li {
+    margin-bottom: 8px;
+}
+
+.lc-seo-portatil a {
+    color: #0056a6;
+    text-decoration: underline;
+    font-size: inherit;
+}
+
+.lc-seo-portatil a:hover {
+    color: #003b75;
+}
+
+.lc-seo-portatil .lc-portatil-title {
+    text-transform: uppercase;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 15px;
+    margin: 0 0 18px;
+}
+
+.lc-seo-portatil .lc-portatil-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.lc-seo-portatil .lc-portatil-content {
+    position: relative;
+    max-height: 190px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.lc-seo-portatil .lc-portatil-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.85) 65%,
+        #ffffff 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+.lc-seo-portatil .lc-portatil-toggle:checked ~ .lc-portatil-content {
+    max-height: none;
+    overflow: visible;
+}
+
+.lc-seo-portatil .lc-portatil-toggle:checked ~ .lc-portatil-content::after,
+.lc-seo-portatil .lc-portatil-content:focus-within::after {
+    display: none;
+}
+
+.lc-seo-portatil .lc-portatil-content:focus-within {
+    max-height: none;
+    overflow: visible;
+}
+
+.lc-seo-portatil .lc-portatil-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px !important;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+}
+
+.lc-seo-portatil .lc-portatil-button:hover {
+    color: #0056a6;
+}
+
+.lc-seo-portatil .lc-portatil-toggle:focus-visible ~ .lc-portatil-button {
+    outline: 2px solid #0056a6;
+    outline-offset: 3px;
+}
+
+.lc-seo-portatil .lc-portatil-button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -4px;
+}
+
+.lc-seo-portatil .lc-portatil-less {
+    display: none;
+}
+
+.lc-seo-portatil .lc-portatil-toggle:checked ~ .lc-portatil-button .lc-portatil-more {
+    display: none;
+}
+
+.lc-seo-portatil .lc-portatil-toggle:checked ~ .lc-portatil-button .lc-portatil-less {
+    display: inline;
+}
+
+.lc-seo-portatil .lc-portatil-toggle:checked ~ .lc-portatil-button::after {
+    transform: rotate(225deg);
+    margin-top: 4px;
+}
+
+.lc-seo-portatil .lc-portatil-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 24px;
+}
+
+.lc-seo-portatil table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 14px !important;
+    background: #ffffff;
+}
+
+.lc-seo-portatil th,
+.lc-seo-portatil td {
+    border: 1px solid #777777;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.lc-seo-portatil thead th {
+    background: #eeeeee;
+    font-weight: 700;
+}
+
+.lc-seo-portatil tbody th {
+    background: #f8f8f8;
+    font-weight: 600;
+}
+
+.lc-seo-portatil .lc-portatil-faq {
+    width: 100%;
+    margin: 15px 0 20px;
+}
+
+.lc-seo-portatil .lc-portatil-faq details {
+    border-bottom: 1px solid #cccccc;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.lc-seo-portatil .lc-portatil-faq details:first-child {
+    border-top: 1px solid #cccccc;
+}
+
+.lc-seo-portatil .lc-portatil-faq summary {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px !important;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #222222;
+    cursor: pointer;
+    list-style: none !important;
+}
+
+.lc-seo-portatil .lc-portatil-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.lc-seo-portatil .lc-portatil-faq summary::marker {
+    content: "";
+}
+
+.lc-seo-portatil .lc-portatil-faq summary::after {
+    content: "+" !important;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.lc-seo-portatil .lc-portatil-faq details[open] summary::after {
+    content: "−" !important;
+}
+
+.lc-seo-portatil .lc-portatil-faq details p {
+    margin: 14px 0 5px;
+}
+
+.lc-seo-portatil .lc-portatil-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 15px 0;
+}
+
+@media (max-width: 768px) {
+    .lc-seo-portatil {
+        padding: 16px;
+        margin: 15px 0;
+        border-radius: 10px;
+    }
+
+    .lc-seo-portatil .lc-portatil-content {
+        max-height: 200px;
+    }
+
+    .lc-seo-portatil th,
+    .lc-seo-portatil td {
+        padding: 10px;
+    }
+
+    .lc-seo-portatil .lc-portatil-faq summary {
+        gap: 12px;
+    }
+}
+</style>
+<section class="lc-seo-portatil" aria-label="Guía de aires acondicionados portátiles de La Curacao">
+<h2 class="lc-portatil-title">AIRES ACONDICIONADOS PORTÁTILES</h2>
+<input class="lc-portatil-toggle" type="checkbox" id="lc-portatil-toggle" aria-controls="lc-portatil-content" aria-label="Mostrar u ocultar la guía de aires acondicionados portátiles">
+<div class="lc-portatil-content" id="lc-portatil-content">
+<section><h2>Aire acondicionado portátil para tu hogar u oficina</h2>
+<p>Disfruta de un ambiente más fresco con un <strong>aire acondicionado portátil</strong>. Su diseño permite trasladarlo entre espacios, siempre que el lugar cuente con las condiciones de instalación indicadas por el fabricante.</p>
+<p>En <a href="https://www.lacuracao.pe/electrohogar/climatizacion/aires-acondicionados.html">La Curacao</a> puedes comparar aires acondicionados portátiles en oferta, con capacidades, funciones y marcas para distintas necesidades. Revisa el precio y la disponibilidad en cada ficha.</p></section>
+<section><h2>¿Cómo elegir un aire acondicionado portátil?</h2><p>Para encontrar el equipo adecuado, considera el ambiente y las características de cada modelo:</p><ul>
+<li><strong>Capacidad en BTU:</strong> compara la recomendación del fabricante para el tamaño y condiciones de tu espacio.</li><li><strong>Salida de aire:</strong> verifica que puedas conducir la manguera hacia el exterior y revisa los accesorios incluidos.</li><li><strong>Funciones:</strong> algunos modelos ofrecen ventilación, deshumidificación, temporizador o control remoto.</li><li><strong>Potencia eléctrica:</strong> revisa los watts, la eficiencia y las horas previstas de uso.</li><li><strong>Ruido y movilidad:</strong> compara dimensiones, peso, ruedas y nivel sonoro cuando el dato esté disponible.</li></ul></section>
+<section><h2>Compara aires acondicionados portátiles en La Curacao</h2><p>Estos modelos aparecen en fichas de La Curacao. El precio, el vendedor, la disponibilidad y las especificaciones pueden cambiar; consúltalos en cada producto.</p>
+<div class="lc-portatil-table-wrap"><table><thead><tr><th scope="col">Modelo</th><th scope="col">Capacidad</th><th scope="col">Formato</th><th scope="col">Detalle</th></tr></thead><tbody>
+<tr><th scope="row">Kendal KAPP 7000</th><td>7000 BTU</td><td>Portátil</td><td><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-7000-btu-3-en-1-2036400033010500042702202607444179357.html">Ver modelo Kendal</a></td></tr>
+<tr><th scope="row">Imaco AC9010G</th><td>9000 BTU</td><td>Portátil</td><td><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html">Ver modelo Imaco</a></td></tr>
+<tr><th scope="row">Kendal KAPP 9000</th><td>9000 BTU</td><td>Portátil</td><td><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-3-en-1-2036400033010501042702202607444174660.html">Ver modelo Kendal 9000</a></td></tr>
+<tr><th scope="row">Sole SOLAIR012</th><td>12000 BTU</td><td>Portátil</td><td><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html">Ver modelo Sole</a></td></tr>
+</tbody></table></div></section>
+<section><h2>Aire acondicionado portátil según su capacidad</h2><ul><li><strong>Aire acondicionado portátil 7000 BTU:</strong> revisa las recomendaciones del fabricante para tu habitación.</li><li><strong>Aire acondicionado portátil 9000 BTU:</strong> compara opciones Kendal e Imaco y verifica el área sugerida.</li><li><strong>Aire acondicionado portátil 12000 BTU:</strong> consulta la cobertura y los requisitos del equipo antes de comprar.</li></ul><p>Los BTU indican capacidad de refrigeración; no equivalen directamente al consumo eléctrico en watts. El rendimiento depende también de la altura, el aislamiento y el sol que recibe el espacio.</p></section>
+<section><h2>Marcas de aires acondicionados portátiles</h2><p>Compara alternativas de <strong>Kendal, Imaco y Sole</strong>. Consulta en cada ficha el vendedor, las funciones incluidas y las condiciones de compra.</p><ul><li><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html">Aire acondicionado portátil Sole 12000 BTU</a></li><li><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-3-en-1-2036400033010501042702202607444174660.html">Aire acondicionado portátil Kendal 9000 BTU</a></li><li><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html">Aire acondicionado portátil Imaco 9000 BTU</a></li><li><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-7000-btu-3-en-1-2036400033010500042702202607444179357.html">Aire acondicionado portátil Kendal 7000 BTU</a></li></ul></section>
+<section><h2>Aire acondicionado portátil o ventilador: ¿cuál elegir?</h2><p>El aire acondicionado portátil utiliza refrigeración para reducir la temperatura y normalmente requiere una salida de aire al exterior. Un ventilador mueve el aire y produce una sensación de brisa. Compara también los <a href="https://www.lacuracao.pe/electrohogar/climatizacion/ventiladores.html">ventiladores de La Curacao</a> y las opciones de <a href="https://www.lacuracao.pe/electrohogar/climatizacion.html">climatización para tu hogar</a>.</p></section>
+<section><h2>Preguntas frecuentes sobre aires acondicionados portátiles</h2><div class="lc-portatil-faq">
+<details><summary>¿Qué es un aire acondicionado portátil?</summary><p>Es un equipo de climatización que puede trasladarse entre ambientes y que, por lo general, utiliza una manguera para expulsar el aire caliente al exterior.</p></details>
+<details><summary>¿Un aire acondicionado portátil necesita una ventana?</summary><p>Normalmente necesita una salida al exterior para la manguera de extracción. Una ventana compatible suele ser una opción; revisa las instrucciones y los accesorios del equipo.</p></details>
+<details><summary>¿Qué capacidad en BTU necesito para mi habitación?</summary><p>Depende del tamaño del ambiente, la altura del techo, el sol, el aislamiento y otras fuentes de calor. Compara las recomendaciones de cada fabricante antes de elegir.</p></details>
+<details><summary>¿Qué diferencia hay entre 9000 y 12000 BTU?</summary><p>La cifra expresa la capacidad de refrigeración: 12000 BTU indica una capacidad superior a 9000 BTU. La elección depende de las condiciones del ambiente y del rendimiento del modelo.</p></details>
+<details><summary>¿Cuánta luz consume un aire acondicionado portátil?</summary><p>Depende de la potencia eléctrica en watts, el tiempo de uso y las condiciones de funcionamiento. Para estimar el consumo en kWh, multiplica la potencia en kW por las horas de uso.</p></details>
+<details><summary>¿Un aire acondicionado portátil es igual a un ventilador?</summary><p>No. Un ventilador mueve el aire; un aire acondicionado portátil utiliza un sistema de refrigeración para enfriar el ambiente y normalmente expulsa aire caliente al exterior.</p></details>
+<details><summary>¿Los aires acondicionados portátiles incluyen control remoto y temporizador?</summary><p>Algunos modelos incluyen una o ambas funciones. Revisa las características y accesorios de la ficha del producto.</p></details>
+<details><summary>¿Todos los aires acondicionados portátiles deshumidifican?</summary><p>No necesariamente. Algunos incluyen modo de deshumidificación; verifica las funciones específicas de cada modelo.</p></details>
+<details><summary>¿Cómo se limpia un aire acondicionado portátil?</summary><p>Apaga y desconecta el equipo antes de limpiar el filtro siguiendo las instrucciones del fabricante. Para mantenimiento interno o reparaciones, consulta con un técnico.</p></details>
+<details><summary>¿Cuánto cuesta un aire acondicionado portátil en La Curacao?</summary><p>El precio depende de la marca, la capacidad, las funciones, el vendedor y las promociones. Consulta el precio actualizado en la ficha de cada producto.</p></details>
+<details><summary>¿Dónde comprar aire acondicionado portátil en Perú?</summary><p>En La Curacao puedes comparar modelos, marcas, características y precios. Revisa el vendedor, la disponibilidad y las opciones de entrega en cada ficha.</p></details>
+</div></section><section><h2>Encuentra tu aire acondicionado portátil en La Curacao</h2><p>Compara capacidad, marca y funciones. Antes de comprar, revisa la ficha para conocer precio, disponibilidad, accesorios y condiciones de entrega.</p></section>
+</div><label class="lc-portatil-button" for="lc-portatil-toggle"><span class="lc-portatil-more">Ver todo</span><span class="lc-portatil-less">Ver menos</span></label></section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es un aire acondicionado portátil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es un equipo de climatización que puede trasladarse entre ambientes y que, por lo general, utiliza una manguera para expulsar el aire caliente al exterior."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Un aire acondicionado portátil necesita una ventana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Normalmente necesita una salida al exterior para la manguera de extracción. Una ventana compatible suele ser una opción; revisa las instrucciones y los accesorios del equipo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué capacidad en BTU necesito para mi habitación?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende del tamaño del ambiente, la altura del techo, el sol, el aislamiento y otras fuentes de calor. Compara las recomendaciones de cada fabricante antes de elegir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué diferencia hay entre 9000 y 12000 BTU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La cifra expresa la capacidad de refrigeración: 12000 BTU indica una capacidad superior a 9000 BTU. La elección depende de las condiciones del ambiente y del rendimiento del modelo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánta luz consume un aire acondicionado portátil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de la potencia eléctrica en watts, el tiempo de uso y las condiciones de funcionamiento. Para estimar el consumo en kWh, multiplica la potencia en kW por las horas de uso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Un aire acondicionado portátil es igual a un ventilador?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Un ventilador mueve el aire; un aire acondicionado portátil utiliza un sistema de refrigeración para enfriar el ambiente y normalmente expulsa aire caliente al exterior."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Los aires acondicionados portátiles incluyen control remoto y temporizador?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Algunos modelos incluyen una o ambas funciones. Revisa las características y accesorios de la ficha del producto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Todos los aires acondicionados portátiles deshumidifican?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No necesariamente. Algunos incluyen modo de deshumidificación; verifica las funciones específicas de cada modelo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se limpia un aire acondicionado portátil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apaga y desconecta el equipo antes de limpiar el filtro siguiendo las instrucciones del fabricante. Para mantenimiento interno o reparaciones, consulta con un técnico."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta un aire acondicionado portátil en La Curacao?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El precio depende de la marca, la capacidad, las funciones, el vendedor y las promociones. Consulta el precio actualizado en la ficha de cada producto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde comprar aire acondicionado portátil en Perú?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En La Curacao puedes comparar modelos, marcas, características y precios. Revisa el vendedor, la disponibilidad y las opciones de entrega en cada ficha."
+      }
+    }
+  ]
+}
+</script>
