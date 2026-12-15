@@ -63,6 +63,22 @@
 .efe-aire details[open] summary:after{content:"−"}
 .efe-aire details[open] summary{color:var(--azul)}
 .efe-aire .ef-datos{margin:18px 0;font-size:14px}
+.efe-aire .ef-nativo .block-products-list{margin:18px 0 26px;clear:both}
+.efe-aire .ef-nativo .block-title{display:none}
+.efe-aire .ef-nativo .product-items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px;margin:0!important;padding:4px 2px 12px!important;width:100%!important;list-style:none}
+.efe-aire .ef-nativo li.product-item{width:auto!important;max-width:none!important;margin:0!important;padding:16px!important;list-style:none;background:#fff;border:1px solid var(--borde);border-radius:12px;box-sizing:border-box}
+.efe-aire .ef-nativo li.product-item::marker{content:""}
+.efe-aire .ef-nativo .product-item-info{width:100%!important}
+.efe-aire .ef-nativo .product-item-photo,.efe-aire .ef-nativo .product-image-container{display:block;width:100%!important}
+.efe-aire .ef-nativo .product-image-photo{width:100%!important;height:auto!important;max-width:100%}
+.efe-aire .ef-nativo .product-item-name{display:block;margin:10px 0 8px;font-size:14px;line-height:1.35}
+.efe-aire .ef-nativo .product-item-name a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none;color:var(--tinta)}
+.efe-aire .ef-grid{gap:24px}
+@media(max-width:1023px){
+.efe-aire .ef-nativo .product-items{display:flex!important;flex-wrap:nowrap;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-padding-left:2px}
+.efe-aire .ef-nativo li.product-item{flex:0 0 min(64%,250px);scroll-snap-align:start}
+.efe-aire .ef-grid{gap:14px}
+}
 @media(max-width:680px){
 .efe-aire .ef-medida{grid-template-columns:1fr}
 .efe-aire .ef-ejemplo,.efe-aire .ef-cta{padding:18px}
@@ -117,6 +133,7 @@
   <aside class="ef-nota"><p><strong>¿Qué cambia por S/ 50 más?</strong> El Imaco AC9010G y el Kendal KAPP 9000 tienen la misma capacidad nominal. El Imaco cuesta S/ 1,489 y destaca por el bloqueo para niños. Por S/ 1,539, el Kendal especifica que trae manguera y adaptador. Si tu ventana requiere un accesorio especial, suma su precio antes de decidir.</p></aside>
 
   <h2 id="ef-modelos">Cuatro modelos de Kendal, Imaco y Sole en Tiendas EFE</h2>
+  <div class="ef-nativo">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="4" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`33010500044000MP`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`AM7345975438975855MP`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`33010501044000MP`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`AM687564875875855MP`^]^]"}}</div>
   <div class="ef-grid">
     <a class="ef-producto" href="https://www.efe.com.pe/aire-acondicionado-portatil-7000-btu-3-en-1-2036400033010500042702202607444179357.html"><img loading="lazy" decoding="async" src="https://www.efe.com.pe/media/catalog/product/o/r/orig_3301050004_830831.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" width="400" height="400" alt="Aire acondicionado portátil Kendal KAPP 7000 de 7,000 BTU"><span>7,000 BTU</span><strong>Kendal KAPP 7000</strong><b>Ver producto →</b></a>
     <a class="ef-producto" href="https://www.efe.com.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html"><img loading="lazy" decoding="async" src="https://www.efe.com.pe/media/catalog/product/o/r/orig_orige130e40840c2b24685e67f2d99feeaaf375605_624916.jpg?quality=85&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=400&amp;width=400&amp;canvas=400:400" width="400" height="400" alt="Aire acondicionado portátil Imaco AC9010G de 9,000 BTU"><span>9,000 BTU</span><strong>Imaco AC9010G</strong><b>Ver producto →</b></a>
