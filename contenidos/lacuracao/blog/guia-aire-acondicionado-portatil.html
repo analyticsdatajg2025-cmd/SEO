@@ -70,7 +70,7 @@
 .lc-aire .lc-car-btn[disabled]{opacity:.35;cursor:default}
 .lc-aire .lc-car-btn[hidden]{display:none}
 @media(max-width:1023px){.lc-aire .lc-car li.product-item{flex-basis:calc((100% - 16px)/2)!important}.lc-aire .lc-car-prev{left:-6px}.lc-aire .lc-car-next{right:-6px}}
-@media(max-width:680px){.lc-aire .lc-car li.product-item{flex-basis:min(64%,250px)!important}.lc-aire .lc-car-btn{display:none}}
+@media(max-width:680px){.lc-aire .lc-car .product-items{gap:12px!important}.lc-aire .lc-car li.product-item{flex-basis:calc((100% - 12px)/2)!important;padding:10px!important}.lc-aire .lc-car-btn{width:34px;height:34px}}
 </style>
 <article class="lc-aire">
 <p>Si buscas un <strong>aire acondicionado portátil</strong> para tu dormitorio, sala u oficina, empieza por medir el espacio y revisar la salida de aire. En esta guía de La Curacao encontrarás criterios para comparar BTU, instalación y consumo antes de elegir un modelo.</p>
@@ -116,7 +116,7 @@
 <p><small>Precios, vendedores y disponibilidad sujetos a cambios. Consulta las condiciones de cada ficha antes de comprar.</small></p>
 </article>
 <script>
-(function(){document.querySelectorAll('.lc-aire .lc-car').forEach(function(c){var l=c.querySelector('.product-items');if(!l||c.querySelector('.lc-car-btn'))return;function mk(cls,txt,dir,lab){var b=document.createElement('button');b.type='button';b.className='lc-car-btn '+cls;b.setAttribute('aria-label',lab);b.textContent=txt;b.addEventListener('click',function(){l.scrollBy({left:dir*(l.clientWidth+16),behavior:'smooth'})});c.appendChild(b);return b}var p=mk('lc-car-prev','\u2039',-1,'Ver productos anteriores'),n=mk('lc-car-next','\u203A',1,'Ver más productos');function up(){var none=l.scrollWidth-l.clientWidth<6;p.hidden=n.hidden=none;p.disabled=l.scrollLeft<6;n.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-6}l.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up()})})();
+(function(){document.querySelectorAll('.lc-aire .lc-car').forEach(function(c){var l=c.querySelector('.product-items');if(!l||c.querySelector('.lc-car-btn'))return;function mk(cls,txt,dir,lab){var b=document.createElement('button');b.type='button';b.className='lc-car-btn '+cls;b.setAttribute('aria-label',lab);b.textContent=txt;b.addEventListener('click',function(){var g=parseFloat(getComputedStyle(l).columnGap)||16;l.scrollBy({left:dir*(l.clientWidth+g),behavior:'smooth'})});c.appendChild(b);return b}var p=mk('lc-car-prev','\u2039',-1,'Ver productos anteriores'),n=mk('lc-car-next','\u203A',1,'Ver más productos');function up(){var none=l.scrollWidth-l.clientWidth<6;p.hidden=n.hidden=none;p.disabled=l.scrollLeft<6;n.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-6}l.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up()})})();
 </script>
 <script type="application/ld+json">
 {

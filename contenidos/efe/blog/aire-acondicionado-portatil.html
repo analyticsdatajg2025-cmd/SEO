@@ -63,20 +63,25 @@
 .efe-aire details[open] summary:after{content:"−"}
 .efe-aire details[open] summary{color:var(--azul)}
 .efe-aire .ef-datos{margin:18px 0;font-size:14px}
-.efe-aire .ef-nativo .block-products-list{margin:18px 0 26px;clear:both}
+.efe-aire .ef-nativo{position:relative;margin:18px 0 26px}
 .efe-aire .ef-nativo .block-title{display:none}
-.efe-aire .ef-nativo .product-items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px;margin:0!important;padding:4px 2px 12px!important;width:100%!important;list-style:none}
-.efe-aire .ef-nativo li.product-item{width:auto!important;max-width:none!important;margin:0!important;padding:16px!important;list-style:none;background:#fff;border:1px solid var(--borde);border-radius:12px;box-sizing:border-box}
+.efe-aire .ef-nativo .block-products-list{margin:0!important;clear:both}
+.efe-aire .ef-nativo .product-items{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:0!important;padding:4px 2px 12px!important;list-style:none;width:100%!important;scrollbar-width:thin}
+.efe-aire .ef-nativo li.product-item{flex:0 0 calc((100% - 48px)/4)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:14px!important;float:none!important;background:#fff;border:1px solid var(--borde);border-radius:12px;box-sizing:border-box;scroll-snap-align:start;list-style:none}
 .efe-aire .ef-nativo li.product-item::marker{content:""}
-.efe-aire .ef-nativo .product-item-info{width:100%!important}
+.efe-aire .ef-nativo .product-item-info{width:100%!important;min-width:0!important;max-width:none!important}
 .efe-aire .ef-nativo .product-item-photo,.efe-aire .ef-nativo .product-image-container{display:block;width:100%!important}
 .efe-aire .ef-nativo .product-image-photo{width:100%!important;height:auto!important;max-width:100%}
 .efe-aire .ef-nativo .product-item-name{display:block;margin:10px 0 8px;font-size:14px;line-height:1.35}
 .efe-aire .ef-nativo .product-item-name a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none;color:var(--tinta)}
+.efe-aire .ef-car-btn{position:absolute;top:36%;z-index:5;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--borde);background:#fff;color:#102c56;font:700 22px/1 Arial;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.efe-aire .ef-car-prev{left:-14px}
+.efe-aire .ef-car-next{right:-14px}
+.efe-aire .ef-car-btn[disabled]{opacity:.35;cursor:default}
+.efe-aire .ef-car-btn[hidden]{display:none}
+@media(max-width:1023px){.efe-aire .ef-nativo .product-items{gap:12px!important}.efe-aire .ef-nativo li.product-item{flex-basis:calc((100% - 12px)/2)!important;padding:10px!important}.efe-aire .ef-car-btn{width:34px;height:34px}.efe-aire .ef-car-prev{left:-6px}.efe-aire .ef-car-next{right:-6px}}
 .efe-aire .ef-grid{gap:24px}
 @media(max-width:1023px){
-.efe-aire .ef-nativo .product-items{display:flex!important;flex-wrap:nowrap;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-padding-left:2px}
-.efe-aire .ef-nativo li.product-item{flex:0 0 min(64%,250px);scroll-snap-align:start}
 .efe-aire .ef-grid{gap:14px}
 }
 @media(max-width:680px){
@@ -187,6 +192,9 @@
   <div class="ef-cta"><strong>Encuentra un aire acondicionado para tu espacio</strong><a href="https://www.efe.com.pe/electrohogar/climatizacion/aires-acondicionados.html">Ver aires acondicionados →</a></div>
   <p class="ef-pie ef-datos"><strong>Fuentes de la guía.</strong> Fichas de productos de Tiendas EFE consultadas el 15 de diciembre de 2026, calendario de estaciones y temperaturas normales de Lima Oeste del SENAMHI, y recomendaciones de uso eficiente de energía de Osinergmin.</p>
 </article>
+<script>
+(function(){document.querySelectorAll('.efe-aire .ef-nativo').forEach(function(c){var l=c.querySelector('.product-items');if(!l||c.querySelector('.ef-car-btn'))return;function mk(cls,txt,dir,lab){var b=document.createElement('button');b.type='button';b.className='ef-car-btn '+cls;b.setAttribute('aria-label',lab);b.textContent=txt;b.addEventListener('click',function(){var g=parseFloat(getComputedStyle(l).columnGap)||16;l.scrollBy({left:dir*(l.clientWidth+g),behavior:'smooth'})});c.appendChild(b);return b}var p=mk('ef-car-prev','\u2039',-1,'Ver productos anteriores'),n=mk('ef-car-next','\u203A',1,'Ver más productos');function up(){var none=l.scrollWidth-l.clientWidth<6;p.hidden=n.hidden=none;p.disabled=l.scrollLeft<6;n.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-6}l.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up()})})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
