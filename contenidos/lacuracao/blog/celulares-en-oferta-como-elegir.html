@@ -1,0 +1,192 @@
+<style>
+
+.lc-celulares{--ink:#242424;--gold:#ffcc00;--line:#c9c9c9;max-width:960px;margin:auto;color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif;text-align:left}
+.lc-celulares *{box-sizing:border-box}
+.lc-celulares :is(h1,h2,h3,p,li,th,td,summary){font-family:inherit;text-align:left;letter-spacing:normal;color:inherit}
+.lc-celulares :is(h1,h2,h3){line-height:1.25;font-weight:700;color:var(--ink)}
+.lc-celulares h1{font-size:clamp(30px,4vw,44px);margin:12px 0 18px}
+.lc-celulares h2{font-size:clamp(23px,3vw,30px);margin:36px 0 12px}
+.lc-celulares h3{font-size:19px;margin:16px 0 8px}
+.lc-celulares :is(p,li){font-size:16px;line-height:1.65;margin:0 0 12px}
+.lc-celulares a{color:#282828;text-decoration:underline;text-decoration-color:#a88500;text-underline-offset:3px}
+.lc-celulares :focus-visible{outline:3px solid #886900;outline-offset:3px}
+.lc-celulares [id]{scroll-margin-top:100px}
+.lc-celulares .lc-nav{display:flex;flex-wrap:wrap;gap:8px 20px;border-block:1px solid var(--line);padding:12px 0;margin:20px 0;font-weight:700}
+.lc-celulares .lc-note{border-left:5px solid var(--gold);background:#fff8db;padding:16px 20px;margin:18px 0}
+.lc-celulares .lc-table{overflow-x:auto;border:1px solid #777;border-radius:8px;margin:18px 0}
+.lc-celulares table{width:100%;min-width:440px;border-collapse:collapse;background:white}
+.lc-celulares :is(th,td){border:1px solid #888;padding:12px;font-size:14px;line-height:1.45;vertical-align:top}
+.lc-celulares thead th{background:#262626;color:white}
+.lc-celulares tbody tr:nth-child(even){background:#fff9e6}
+.lc-celulares .lc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.lc-celulares .lc-card{border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:10px;padding:15px;display:flex;flex-direction:column;min-width:0;background:white}
+.lc-celulares .lc-card h3{margin:0 0 8px}
+.lc-celulares .lc-card a{font-weight:700;margin-top:auto}
+.lc-celulares details{border-top:1px solid var(--line);padding:12px 0}
+.lc-celulares summary{font-weight:700;cursor:pointer}
+.lc-celulares details p{margin-top:10px}
+.lc-celulares .lc-cta{background:#262626;color:white;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:24px 0}
+.lc-celulares .lc-cta a{background:var(--gold);color:#202020;padding:10px 16px;border-radius:24px;text-decoration:none;font-weight:700}
+@media(max-width:680px){.lc-celulares .lc-grid{grid-template-columns:1fr}.lc-celulares :is(th,td){padding:9px}}
+.lc-celulares .lc-card{border:1px solid var(--line);border-radius:12px;background:white;padding:15px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.lc-celulares .lc-card h3{margin:0 0 8px}
+.lc-celulares .lc-card a{margin-top:auto;font-weight:700}
+.lc-celulares .lc-car{position:relative;margin:18px 0 26px}
+.lc-celulares .lc-car .block-title{display:none}
+.lc-celulares .lc-car .block-products-list{margin:0!important}
+.lc-celulares .lc-car .product-items{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:0!important;padding:4px 2px 12px!important;list-style:none;width:100%!important;scrollbar-width:thin}
+.lc-celulares .lc-car li.product-item{flex:0 0 calc((100% - 48px)/4)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:14px!important;float:none!important;background:#fff;border:1px solid var(--line);border-radius:12px;box-sizing:border-box;scroll-snap-align:start;list-style:none}
+.lc-celulares .lc-car .product-item-info{width:100%!important;min-width:0!important;max-width:none!important}
+.lc-celulares .lc-car .product-item-photo,.lc-celulares .lc-car .product-image-container{display:block;width:100%!important}
+.lc-celulares .lc-car .product-image-photo{width:100%!important;height:auto!important;max-width:100%}
+.lc-celulares .lc-car .product-item-name{display:block;margin:10px 0 8px;font-size:14px;line-height:1.35}
+.lc-celulares .lc-car .product-item-name a{text-decoration:none}
+.lc-celulares .lc-car-btn{position:absolute;top:36%;z-index:5;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--line);background:#fff;color:#202124;font:700 22px/1 Arial;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.lc-celulares .lc-car-prev{left:-14px}
+.lc-celulares .lc-car-next{right:-14px}
+.lc-celulares .lc-car-btn[disabled]{opacity:.35;cursor:default}
+.lc-celulares .lc-car-btn[hidden]{display:none}
+@media(max-width:1023px){.lc-celulares .lc-car li.product-item{flex-basis:calc((100% - 16px)/2)!important}.lc-celulares .lc-car-prev{left:-6px}.lc-celulares .lc-car-next{right:-6px}}
+@media(max-width:680px){.lc-celulares .lc-car .product-items{gap:12px!important}.lc-celulares .lc-car li.product-item{flex-basis:calc((100% - 12px)/2)!important;padding:10px!important}.lc-celulares .lc-car-btn{width:34px;height:34px}}
+</style>
+<article class="lc-celulares">
+<p>Un celular es hoy tu oficina, tu banco y el álbum de la familia. Si buscas <strong>celulares en oferta</strong>, esta guía te ayuda a elegir con calma: qué revisar según el uso que le das, qué marcas comparar y cómo reconocer una promoción que realmente te conviene en La Curacao.</p>
+<nav class="lc-nav" aria-label="Contenido del blog"><a href="#uso">Según tu uso</a><a href="#en-oferta">En oferta</a><a href="#gama-alta">Gama alta</a><a href="#equilibrio">Calidad y precio</a><a href="#revisar">Qué revisar</a><a href="#marcas">Marcas</a><a href="#preguntas">Preguntas frecuentes</a></nav>
+<h2 id="uso">Qué celular en oferta elegir según tu uso</h2>
+<div class="lc-table" role="region" aria-label="Celular según el uso" tabindex="0"><table><thead><tr><th scope="col">Uso</th><th scope="col">Qué priorizar</th><th scope="col">Qué revisar en la ficha</th></tr></thead><tbody>
+<tr><th scope="row">Trabajo y gestiones</th><td>Batería, RAM y almacenamiento</td><td>Dual SIM o eSIM, carga rápida</td></tr>
+<tr><th scope="row">Fotos y videos de la familia</th><td>Cámara y estabilización</td><td>Capacidad de 256 GB o más</td></tr>
+<tr><th scope="row">Banca y compras en línea</th><td>Actualizaciones y seguridad</td><td>Lector de huella o reconocimiento facial</td></tr>
+<tr><th scope="row">Regalo para papá o mamá</th><td>Pantalla amplia y manejo sencillo</td><td>Tamaño, peso y volumen</td></tr>
+</tbody></table></div>
+<h2 id="en-oferta">Celulares en oferta en La Curacao</h2>
+<p>Estos equipos figuran con descuento en La Curacao. Las promociones cambian según la fecha y el stock, así que confirma el precio vigente en cada ficha o revisa todos los <a href="https://www.lacuracao.pe/curacao/celulares-en-oferta.html">celulares en oferta</a>.</p>
+<div class="lc-car">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="11" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`N17PRO5GBLU+BUN`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`NOTE17BLK+BUND`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SIGNAT1TBNEGIN`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`RAZR70ULTR1TBCO`^],`1--5`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MOTO GREEN G06`^],`1--6`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A576BDBNLTP`^],`1--7`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-S948BZKMLTP`^],`1--8`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MOTOG06AZL128IN`^],`1--9`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`N17PRO5GBLK+BUN`^],`1--10`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`NOTE17BLUE+BUND`^],`1--11`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SIGNAT1TBOLIVIN`^]^]"}}</div>
+<h2 id="gama-alta">Celulares de gama alta para trabajar y crear</h2>
+<p>Si usas el celular todo el día para reuniones, fotos y aplicaciones exigentes, compara modelos de gama alta de <a href="https://www.lacuracao.pe/curacao/apple-celulare2.html">Apple</a> y <a href="https://www.lacuracao.pe/curacao/samsung-celulares.html">Samsung</a>. Revisa cámaras, pantalla y capacidad antes de decidir.</p>
+<div class="lc-car">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="10" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MJRT4LZ/A`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`PS20396537`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`185026785775970MP`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MJRQ4LZ/A`^],`1--5`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MJRR4LZ/A`^],`1--6`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MJXQ4LZ/A`^],`1--7`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MJXN4LZ/A`^],`1--8`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MJXP4LZ/A`^],`1--9`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`PS18064884`^],`1--10`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MG8H4BE/A`^]^]"}}</div>
+<h2 id="equilibrio">Celulares con buen equilibrio entre precio y memoria</h2>
+<p>Para un uso variado sin gastar de más, los equipos de gama media con 256 GB ofrecen espacio para fotos, documentos y aplicaciones. Compara opciones de <a href="https://www.lacuracao.pe/curacao/celulares-xiaomi.html">Xiaomi</a>, <a href="https://www.lacuracao.pe/curacao/motorola.html">Motorola</a> y <a href="https://www.lacuracao.pe/curacao/honor.html">Honor</a>.</p>
+<div class="lc-car">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="9" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A175FZKKLTP`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A576BDBNLTP`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`EDGE70FUSAZUL`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`5109CCTS`^],`1--5`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`5109CJGW`^],`1--6`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A376BZAFLTP`^],`1--7`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MOTOG17BLUE2`^],`1--8`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`REDMI17BLK256`^],`1--9`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`NEO3GT-256-12AMA`^]^]"}}</div>
+<h2 id="revisar">Qué revisar antes de comprar un celular en oferta</h2>
+<ul>
+<li><strong>Versión exacta.</strong> Compara la misma capacidad y la misma memoria RAM entre opciones.</li>
+<li><strong>Vendedor y garantía.</strong> Revisa quién vende el equipo y las condiciones de garantía en la ficha.</li>
+<li><strong>Conectividad.</strong> Si eliges 5G, confirma las bandas del modelo y la cobertura de tu operador.</li>
+<li><strong>IMEI.</strong> Al recibir el equipo, puedes verificarlo en <a href="https://checatuimei.osiptel.gob.pe/">Checa tu IMEI de OSIPTEL</a>.</li>
+<li><strong>Entrega.</strong> Revisa si el producto tiene envío a domicilio o retiro en tienda.</li>
+</ul>
+<div class="lc-note"><strong>Un consejo para decidir</strong><p>Piensa en cuántos años usarás el equipo. Un poco más de memoria y batería suele rendir mejor con el tiempo que el modelo más barato.</p></div>
+<h2 id="marcas">Marcas y categorías para seguir comparando</h2>
+<ul>
+<li><a href="https://www.lacuracao.pe/curacao/samsung-celulares.html">Celulares Samsung</a></li>
+<li><a href="https://www.lacuracao.pe/curacao/apple-celulare2.html">iPhone</a></li>
+<li><a href="https://www.lacuracao.pe/curacao/celulares-xiaomi.html">Celulares Xiaomi</a></li>
+<li><a href="https://www.lacuracao.pe/curacao/motorola.html">Celulares Motorola</a></li>
+<li><a href="https://www.lacuracao.pe/tecnologia/celulares/accesorios-de-celulares.html">Accesorios de celulares</a></li>
+<li><a href="https://www.lacuracao.pe/tecnologia/computacion/tablets-y-tabletas-graficas.html">Tablets</a> y <a href="https://www.lacuracao.pe/tecnologia/computacion/laptops.html">laptops</a></li>
+</ul>
+<p>También puedes leer: <a href="https://www.lacuracao.pe/blog/post/celulares-de-256-gb-y-gama-alta">Celulares de 256 GB y gama alta en oferta</a>, <a href="https://www.lacuracao.pe/blog/post/iphone18-apple-curacao">iPhone 18 en La Curacao</a> y <a href="https://www.lacuracao.pe/blog/post/mejores-celulares-por-menos-de-s-1500-en-peru-guia-completa-2025">Mejores celulares por menos de S/ 1500</a>.</p>
+<h2 id="preguntas">Preguntas frecuentes sobre celulares en oferta</h2>
+<details><summary>¿Cómo saber si un celular en oferta conviene?</summary><p>Compara la misma versión y capacidad, revisa el precio vigente, la garantía y las condiciones de entrega en la ficha del producto. Una oferta conviene cuando el equipo cubre el uso que le darás durante varios años.</p></details>
+<details><summary>¿Qué celular elegir para trabajar?</summary><p>Prioriza la autonomía de la batería, el almacenamiento, la memoria RAM y una pantalla cómoda para leer correos y documentos. Si usas dos líneas, confirma que el modelo admita Dual SIM o eSIM.</p></details>
+<details><summary>¿Qué celular conviene para una persona mayor?</summary><p>Busca una pantalla amplia, buen volumen, batería de larga duración y un sistema fácil de usar. Revisa también el tamaño y el peso del equipo.</p></details>
+<details><summary>¿Cuánta memoria necesita un celular para fotos y videos de la familia?</summary><p>Con 128 GB puedes cubrir un uso moderado. Si grabas muchos videos o no usas la nube, 256 GB te dan más margen.</p></details>
+<details><summary>¿Conviene comprar un celular 5G?</summary><p>Conviene si tu operador ofrece cobertura 5G en tu zona y el modelo es compatible con sus bandas. Si no, un equipo 4G puede cubrir tus necesidades.</p></details>
+<details><summary>¿Puedo comprar un celular en oferta a cuotas?</summary><p>Depende de los medios de pago disponibles para cada producto. Revisa las opciones de financiamiento al momento de la compra.</p></details>
+<details><summary>¿Dónde comprar celulares en oferta en Perú?</summary><p>En La Curacao puedes revisar los <a href="https://www.lacuracao.pe/curacao/celulares-en-oferta.html">celulares en oferta</a>, filtrar por marca, precio y memoria, y consultar las condiciones en cada ficha.</p></details>
+<div class="lc-cta"><strong>Revisa todas las promociones vigentes</strong><a href="https://www.lacuracao.pe/curacao/celulares-en-oferta.html">Ver celulares en oferta →</a></div>
+<p><small>Consulta el precio y la disponibilidad vigentes en la ficha de cada producto.</small></p>
+</article>
+<script>(function(){document.querySelectorAll('.lc-celulares .lc-car').forEach(function(c){var l=c.querySelector('.product-items');if(!l||c.querySelector('.lc-car-btn'))return;function mk(cls,txt,dir,lab){var b=document.createElement('button');b.type='button';b.className='lc-car-btn '+cls;b.setAttribute('aria-label',lab);b.textContent=txt;b.addEventListener('click',function(){var g=parseFloat(getComputedStyle(l).columnGap)||16;l.scrollBy({left:dir*(l.clientWidth+g),behavior:'smooth'})});c.appendChild(b);return b}var p=mk('lc-car-prev','\u2039',-1,'Ver productos anteriores'),n=mk('lc-car-next','\u203A',1,'Ver más productos');function up(){var none=l.scrollWidth-l.clientWidth<6;p.hidden=n.hidden=none;p.disabled=l.scrollLeft<6;n.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-6}l.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up()})})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://www.lacuracao.pe/blog/post/celulares-en-oferta-como-elegir#articulo",
+   "mainEntityOfPage": "https://www.lacuracao.pe/blog/post/celulares-en-oferta-como-elegir",
+   "url": "https://www.lacuracao.pe/blog/post/celulares-en-oferta-como-elegir",
+   "headline": "Celulares en oferta: cómo elegir el ideal para el trabajo y la familia",
+   "description": "Guía para elegir celulares en oferta en La Curacao según tu uso: trabajo, fotos de la familia, banca en línea y regalos.",
+   "inLanguage": "es-PE",
+   "image": "https://www.lacuracao.pe/media/mageplaza/blog/post/c/e/celulares-en-oferta-curacao.jpg",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "author": {
+    "@type": "Organization",
+    "name": "La Curacao",
+    "url": "https://www.lacuracao.pe/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "La Curacao",
+    "url": "https://www.lacuracao.pe/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.lacuracao.pe/blog/post/celulares-en-oferta-como-elegir#preguntas",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Cómo saber si un celular en oferta conviene?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Compara la misma versión y capacidad, revisa el precio vigente, la garantía y las condiciones de entrega en la ficha del producto. Una oferta conviene cuando el equipo cubre el uso que le darás durante varios años."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué celular elegir para trabajar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Prioriza la autonomía de la batería, el almacenamiento, la memoria RAM y una pantalla cómoda para leer correos y documentos. Si usas dos líneas, confirma que el modelo admita Dual SIM o eSIM."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué celular conviene para una persona mayor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Busca una pantalla amplia, buen volumen, batería de larga duración y un sistema fácil de usar. Revisa también el tamaño y el peso del equipo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánta memoria necesita un celular para fotos y videos de la familia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Con 128 GB puedes cubrir un uso moderado. Si grabas muchos videos o no usas la nube, 256 GB te dan más margen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Conviene comprar un celular 5G?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Conviene si tu operador ofrece cobertura 5G en tu zona y el modelo es compatible con sus bandas. Si no, un equipo 4G puede cubrir tus necesidades."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo comprar un celular en oferta a cuotas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depende de los medios de pago disponibles para cada producto. Revisa las opciones de financiamiento al momento de la compra."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Dónde comprar celulares en oferta en Perú?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En La Curacao puedes revisar los celulares en oferta, filtrar por marca, precio y memoria, y consultar las condiciones en cada ficha."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
