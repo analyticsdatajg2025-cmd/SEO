@@ -1,0 +1,664 @@
+<style>
+.efe-seo-ventiladores {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.efe-seo-ventiladores h2,
+.efe-seo-ventiladores h3 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.6;
+    color: #222222;
+    margin: 20px 0 12px;
+}
+
+.efe-seo-ventiladores p,
+.efe-seo-ventiladores li,
+.efe-seo-ventiladores td,
+.efe-seo-ventiladores th {
+    font-size: 14px !important;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.efe-seo-ventiladores p {
+    margin: 0 0 12px;
+}
+
+.efe-seo-ventiladores ul {
+    padding-left: 22px;
+    margin: 0 0 15px;
+}
+
+.efe-seo-ventiladores li {
+    margin-bottom: 8px;
+}
+
+.efe-seo-ventiladores a {
+    color: #0056a6;
+    text-decoration: underline;
+    font-size: inherit;
+}
+
+.efe-seo-ventiladores a:hover {
+    color: #003b75;
+}
+
+.efe-seo-ventiladores .efe-vent-title {
+    text-transform: uppercase;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 15px;
+    margin: 0 0 18px;
+}
+
+.efe-seo-ventiladores .efe-vent-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.efe-seo-ventiladores .efe-vent-content {
+    position: relative;
+    max-height: 190px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.efe-seo-ventiladores .efe-vent-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.85) 65%,
+        #ffffff 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+.efe-seo-ventiladores .efe-vent-toggle:checked ~ .efe-vent-content {
+    max-height: none;
+    overflow: visible;
+}
+
+.efe-seo-ventiladores .efe-vent-toggle:checked ~ .efe-vent-content::after,
+.efe-seo-ventiladores .efe-vent-content:focus-within::after {
+    display: none;
+}
+
+.efe-seo-ventiladores .efe-vent-content:focus-within {
+    max-height: none;
+    overflow: visible;
+}
+
+.efe-seo-ventiladores .efe-vent-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px !important;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+}
+
+.efe-seo-ventiladores .efe-vent-button:hover {
+    color: #0056a6;
+}
+
+.efe-seo-ventiladores .efe-vent-toggle:focus-visible ~ .efe-vent-button {
+    outline: 2px solid #0056a6;
+    outline-offset: 3px;
+}
+
+.efe-seo-ventiladores .efe-vent-button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -4px;
+}
+
+.efe-seo-ventiladores .efe-vent-less {
+    display: none;
+}
+
+.efe-seo-ventiladores .efe-vent-toggle:checked ~ .efe-vent-button .efe-vent-more {
+    display: none;
+}
+
+.efe-seo-ventiladores .efe-vent-toggle:checked ~ .efe-vent-button .efe-vent-less {
+    display: inline;
+}
+
+.efe-seo-ventiladores .efe-vent-toggle:checked ~ .efe-vent-button::after {
+    transform: rotate(225deg);
+    margin-top: 4px;
+}
+
+.efe-seo-ventiladores .efe-vent-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 24px;
+}
+
+.efe-seo-ventiladores table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 14px !important;
+    background: #ffffff;
+}
+
+.efe-seo-ventiladores th,
+.efe-seo-ventiladores td {
+    border: 1px solid #777777;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.efe-seo-ventiladores thead th {
+    background: #eeeeee;
+    font-weight: 700;
+}
+
+.efe-seo-ventiladores tbody th {
+    background: #f8f8f8;
+    font-weight: 600;
+}
+
+.efe-seo-ventiladores .efe-vent-faq {
+    width: 100%;
+    margin: 15px 0 20px;
+}
+
+.efe-seo-ventiladores .efe-vent-faq details {
+    border-bottom: 1px solid #cccccc;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.efe-seo-ventiladores .efe-vent-faq details:first-child {
+    border-top: 1px solid #cccccc;
+}
+
+.efe-seo-ventiladores .efe-vent-faq summary {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px !important;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #222222;
+    cursor: pointer;
+    list-style: none !important;
+}
+
+.efe-seo-ventiladores .efe-vent-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.efe-seo-ventiladores .efe-vent-faq summary::marker {
+    content: "";
+}
+
+.efe-seo-ventiladores .efe-vent-faq summary::after {
+    content: "+" !important;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.efe-seo-ventiladores .efe-vent-faq details[open] summary::after {
+    content: "−" !important;
+}
+
+.efe-seo-ventiladores .efe-vent-faq details p {
+    margin: 14px 0 5px;
+}
+
+.efe-seo-ventiladores .efe-vent-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 15px 0;
+}
+
+@media (max-width: 768px) {
+    .efe-seo-ventiladores {
+        padding: 16px;
+        margin: 15px 0;
+        border-radius: 10px;
+    }
+
+    .efe-seo-ventiladores .efe-vent-content {
+        max-height: 200px;
+    }
+
+    .efe-seo-ventiladores th,
+    .efe-seo-ventiladores td {
+        padding: 10px;
+    }
+
+    .efe-seo-ventiladores .efe-vent-faq summary {
+        gap: 12px;
+    }
+}
+</style>
+
+<section class="efe-seo-ventiladores" aria-label="Guía de ventiladores de Tiendas EFE">
+    <h2 class="efe-vent-title">VENTILADORES</h2>
+
+    <input
+        class="efe-vent-toggle"
+        type="checkbox"
+        id="efe-vent-toggle"
+        aria-controls="efe-vent-content"
+        aria-label="Mostrar u ocultar la guía de ventiladores"
+    >
+
+    <div class="efe-vent-content" id="efe-vent-content">
+        <section>
+            <h2>Ventiladores para refrescar tus espacios</h2>
+            <p>Cuando aumenta la sensación de calor, un <strong>ventilador</strong> ayuda a mover el aire y generar una brisa en dormitorios, salas, oficinas y otros ambientes. Hay modelos de pedestal, torre, mesa, pared y formato box, con distintos tamaños y funciones para adaptarse al espacio disponible.</p>
+            <p>En <a href="https://www.efe.com.pe/">Tiendas EFE</a> puedes comparar alternativas según el tipo de ventilador, la potencia y las funciones que necesitas. Revisa las características, el precio y la disponibilidad en la ficha de cada producto.</p>
+            <p>Explora el <a href="https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html">catálogo de ventiladores de Tiendas EFE</a> y encuentra un modelo para tu hogar o espacio de trabajo.</p>
+        </section>
+
+        <section>
+            <h2>¿Qué tipos de ventiladores puedes encontrar?</h2>
+            <p>El formato influye en el espacio que ocupa el equipo y en la forma de orientar el flujo de aire. Compara las opciones disponibles antes de elegir:</p>
+            <ul>
+                <li><strong>Ventilador de pedestal:</strong> su altura y orientación permiten dirigir el aire hacia distintas zonas de una sala o dormitorio. Revisa los modelos de <a href="https://www.efe.com.pe/vent-15752-18-3-in-1-ne-bord-15752-pgne-bord.html">pedestal Bord 3 en 1</a> y <a href="https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html">torre Coldex</a>.</li>
+                <li><strong>Ventilador de torre:</strong> su estructura vertical ocupa una superficie reducida. Algunos modelos incluyen control remoto y temporizador; comprueba las funciones en cada ficha.</li>
+                <li><strong>Ventilador de mesa o box:</strong> es una alternativa compacta para escritorios, mesas y ambientes pequeños. Revisa el <a href="https://www.efe.com.pe/ventilador-imaco-iva13-16-iva13.html">ventilador box Imaco IVA13</a>.</li>
+                <li><strong>Ventilador de pared:</strong> se instala en una posición fija y ayuda a liberar espacio en el piso. Verifica las opciones disponibles en el <a href="https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html">catálogo de ventiladores</a>.</li>
+                <li><strong>Ventilador 3 en 1:</strong> ciertos modelos pueden configurarse en más de un formato. Confirma en la ficha qué accesorios y modos de instalación incluye.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>¿Qué características comparar antes de elegir?</h2>
+            <p>Considera el tamaño del ambiente, el lugar donde colocarás el equipo y las funciones que realmente utilizarás. Las características cambian según el modelo.</p>
+            <ul>
+                <li><strong>Potencia:</strong> compara los watts indicados en la ficha técnica; la potencia por sí sola no determina la cobertura de aire.</li>
+                <li><strong>Tamaño del cabezal o aspas:</strong> revisa las pulgadas y las dimensiones del equipo para valorar el espacio que ocupará.</li>
+                <li><strong>Velocidades:</strong> algunos modelos permiten seleccionar distintos niveles de intensidad.</li>
+                <li><strong>Oscilación e inclinación:</strong> verifica si el cabezal puede girar o ajustarse para orientar el aire.</li>
+                <li><strong>Control remoto y temporizador:</strong> comprueba si el modelo incluye estas funciones y cómo se operan.</li>
+                <li><strong>Ruido y mantenimiento:</strong> consulta la ficha del fabricante y sigue las indicaciones de limpieza del equipo.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Compara ventiladores disponibles en Tiendas EFE</h2>
+            <p>Estos ejemplos corresponden a productos publicados en el catálogo de Tiendas EFE. Las especificaciones, los precios y la disponibilidad pueden cambiar; confirma la información vigente en cada ficha.</p>
+
+            <div class="efe-vent-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Modelo</th>
+                            <th scope="col">Formato</th>
+                            <th scope="col">Datos publicados</th>
+                            <th scope="col">Ficha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Coldex CX-FANT4301</th>
+                            <td>Torre</td>
+                            <td>60 W, control remoto y temporizador</td>
+                            <td><a href="https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html">Ver producto</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Bord 15752 PG</th>
+                            <td>Pedestal, mesa o pared (3 en 1)</td>
+                            <td>18 pulgadas, 80 W y tres velocidades</td>
+                            <td><a href="https://www.efe.com.pe/vent-15752-18-3-in-1-ne-bord-15752-pgne-bord.html">Ver producto</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Imaco IVA13</th>
+                            <td>Box</td>
+                            <td>Consulta potencia, funciones y dimensiones en la ficha del producto</td>
+                            <td><a href="https://www.efe.com.pe/ventilador-imaco-iva13-16-iva13.html">Ver producto</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Marcas de ventiladores que puedes comparar</h2>
+            <p>En el catálogo de Tiendas EFE aparecen modelos de distintas marcas y formatos. Entre los productos enlazados en esta guía puedes revisar alternativas <a href="https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html">Coldex</a>, <a href="https://www.efe.com.pe/vent-15752-18-3-in-1-ne-bord-15752-pgne-bord.html">Bord</a> e <a href="https://www.efe.com.pe/ventilador-imaco-iva13-16-iva13.html">Imaco</a>. Compara sus especificaciones y elige según el espacio y las funciones que buscas.</p>
+        </section>
+
+        <section>
+            <h2>¿Cómo elegir un ventilador según el ambiente?</h2>
+            <ul>
+                <li><strong>Para un dormitorio:</strong> revisa el nivel de ruido, las velocidades y si el equipo tiene temporizador.</li>
+                <li><strong>Para una sala:</strong> compara el diámetro del cabezal, la oscilación y la posibilidad de ajustar la dirección del aire.</li>
+                <li><strong>Para un escritorio:</strong> considera un modelo compacto que puedas ubicar sin obstruir tu espacio de trabajo.</li>
+                <li><strong>Para ahorrar espacio en el piso:</strong> evalúa un ventilador de pared o una opción de torre, según las condiciones de instalación.</li>
+                <li><strong>Para mover el equipo entre ambientes:</strong> revisa el peso, las dimensiones y la facilidad de armado o traslado.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Usa y limpia tu ventilador de forma adecuada</h2>
+            <p>Coloca el equipo sobre una superficie estable y deja libres las entradas y salidas de aire. Antes de limpiarlo, desconéctalo y sigue las instrucciones incluidas por el fabricante. Evita aplicar líquidos directamente sobre el motor y revisa periódicamente la rejilla y las aspas.</p>
+        </section>
+
+        <section>
+            <h2>Explora más opciones de climatización en Tiendas EFE</h2>
+            <p>Si estás comparando distintas formas de climatizar tus ambientes, revisa estas categorías de Tiendas EFE:</p>
+            <div class="efe-vent-related">
+                <a href="https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html">Ventiladores</a>
+                <a href="https://www.efe.com.pe/electrohogar/climatizacion/aires-acondicionados.html">Aires acondicionados</a>
+                <a href="https://www.efe.com.pe/electrohogar/climatizacion.html">Climatización</a>
+            </div>
+            <p>Consulta el precio, el stock, las opciones de entrega y las condiciones vigentes directamente en cada categoría o ficha de producto.</p>
+        </section>
+
+        <section>
+            <h2>Preguntas frecuentes sobre ventiladores</h2>
+            <div class="efe-vent-faq">
+                <details>
+                    <summary>¿Qué tipo de ventilador conviene para una habitación pequeña?</summary>
+                    <p>Compara modelos compactos de mesa o torre y revisa sus dimensiones, velocidades y nivel de ruido. La elección depende del espacio disponible y de cómo quieras orientar el aire.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué diferencia hay entre un ventilador de torre y uno de pedestal?</summary>
+                    <p>El ventilador de torre tiene una estructura vertical y ocupa poco espacio en el piso. El de pedestal permite orientar el cabezal desde una posición elevada y algunos modelos ofrecen altura regulable. Revisa las características de cada ficha.</p>
+                </details>
+
+                <details>
+                    <summary>¿Qué significa que un ventilador sea 3 en 1?</summary>
+                    <p>Indica que el modelo puede instalarse en más de una configuración. Por ejemplo, la ficha del <a href="https://www.efe.com.pe/vent-15752-18-3-in-1-ne-bord-15752-pgne-bord.html">Bord 15752 PG</a> describe opciones de pedestal, mesa y pared.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cuánta energía consume un ventilador?</summary>
+                    <p>El consumo depende de la potencia del modelo, la velocidad seleccionada y el tiempo de uso. Revisa los watts en la ficha técnica y considera las horas que estará encendido.</p>
+                </details>
+
+                <details>
+                    <summary>¿Los ventiladores tienen control remoto y temporizador?</summary>
+                    <p>Algunos modelos incluyen una o ambas funciones y otros utilizan controles manuales. Verifica los datos del producto; por ejemplo, la ficha del <a href="https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html">ventilador torre Coldex CX-FANT4301</a> indica control remoto y temporizador.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cuánto cuesta un ventilador en Tiendas EFE?</summary>
+                    <p>El precio puede variar según la marca, el formato, la potencia y las promociones vigentes. Consulta el precio actualizado en la categoría de <a href="https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html">ventiladores de Tiendas EFE</a> y en la ficha del modelo que te interesa.</p>
+                </details>
+
+                <details>
+                    <summary>¿Dónde comprar ventiladores en Perú?</summary>
+                    <p>En <a href="https://www.efe.com.pe/">Tiendas EFE</a> puedes revisar modelos, especificaciones, precio y disponibilidad. Consulta las opciones de entrega o retiro que aparezcan para cada producto.</p>
+                </details>
+
+                <details>
+                    <summary>¿Un ventilador enfría el ambiente como un aire acondicionado?</summary>
+                    <p>No funcionan de la misma manera: el ventilador mueve el aire y genera una sensación de brisa, mientras que el aire acondicionado utiliza un sistema de refrigeración. Puedes comparar ambas categorías de <a href="https://www.efe.com.pe/electrohogar/climatizacion.html">climatización en Tiendas EFE</a>.</p>
+                </details>
+            </div>
+        </section>
+
+        <section>
+            <h2>Encuentra ventiladores en Tiendas EFE</h2>
+            <p>Compara formatos, potencia, tamaño y funciones para elegir el equipo que se adapte a tu espacio. Explora el catálogo de <a href="https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html"><strong>ventiladores de Tiendas EFE</strong></a> y confirma las características, el precio y la disponibilidad en cada ficha antes de comprar.</p>
+        </section>
+    </div>
+
+    <label class="efe-vent-button" for="efe-vent-toggle">
+        <span class="efe-vent-more">Ver todo</span>
+        <span class="efe-vent-less">Ver menos</span>
+    </label>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.efe.com.pe/#organization",
+      "name": "Tiendas EFE",
+      "url": "https://www.efe.com.pe/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.efe.com.pe/#website",
+      "url": "https://www.efe.com.pe/",
+      "name": "Tiendas EFE",
+      "inLanguage": "es-PE",
+      "publisher": {
+        "@id": "https://www.efe.com.pe/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.efe.com.pe/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Climatización",
+          "item": "https://www.efe.com.pe/electrohogar/climatizacion.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ventiladores",
+          "item": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html#webpage",
+      "url": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html",
+      "name": "Ventiladores | Tiendas EFE",
+      "description": "Compara ventiladores de torre, pedestal, mesa, box y pared en Tiendas EFE. Revisa las características, el precio y la disponibilidad de cada modelo.",
+      "inLanguage": "es-PE",
+      "isPartOf": {
+        "@id": "https://www.efe.com.pe/#website"
+      },
+      "publisher": {
+        "@id": "https://www.efe.com.pe/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html#product-list"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Categoría de ventiladores de Tiendas EFE",
+          "url": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ventilador Torre Coldex CX-FANT4301",
+          "url": "https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ventilador Bord 15752 PG",
+          "url": "https://www.efe.com.pe/vent-15752-18-3-in-1-ne-bord-15752-pgne-bord.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ventilador box Imaco IVA13",
+          "url": "https://www.efe.com.pe/ventilador-imaco-iva13-16-iva13.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html#product-list",
+      "name": "Ventiladores de Tiendas EFE",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "Ventilador Torre Coldex 60W con Control Remoto CX-FANT4301",
+            "url": "https://www.efe.com.pe/ventilador-de-torre-5v-60w-coldex-cx-fant4301.html",
+            "sku": "CX-FANT4301",
+            "brand": {
+              "@type": "Brand",
+              "name": "Coldex"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "Ventilador Bord 18 pulgadas 3 en 1 80W 15752 PG Negro",
+            "url": "https://www.efe.com.pe/vent-15752-18-3-in-1-ne-bord-15752-pgne-bord.html",
+            "sku": "15752 PGNE BORD",
+            "brand": {
+              "@type": "Brand",
+              "name": "Bord"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "Ventilador box Imaco 30W IVA13 Gris",
+            "url": "https://www.efe.com.pe/ventilador-imaco-iva13-16-iva13.html",
+            "sku": "IVA13",
+            "brand": {
+              "@type": "Brand",
+              "name": "Imaco"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html#faq",
+      "url": "https://www.efe.com.pe/electrohogar/climatizacion/ventiladores.html",
+      "name": "Preguntas frecuentes sobre ventiladores",
+      "inLanguage": "es-PE",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué tipo de ventilador conviene para una habitación pequeña?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compara modelos compactos de mesa o torre y revisa sus dimensiones, velocidades y nivel de ruido. La elección depende del espacio disponible y de cómo quieras orientar el aire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué diferencia hay entre un ventilador de torre y uno de pedestal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El ventilador de torre tiene una estructura vertical y ocupa poco espacio en el piso. El de pedestal permite orientar el cabezal desde una posición elevada y algunos modelos ofrecen altura regulable. Revisa las características de cada ficha."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué significa que un ventilador sea 3 en 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Indica que el modelo puede instalarse en más de una configuración. La ficha del Bord 15752 PG describe opciones de pedestal, mesa y pared."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánta energía consume un ventilador?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El consumo depende de la potencia del modelo, la velocidad seleccionada y el tiempo de uso. Revisa los watts en la ficha técnica y considera las horas que estará encendido."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Los ventiladores tienen control remoto y temporizador?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Algunos modelos incluyen una o ambas funciones y otros utilizan controles manuales. Verifica los datos del producto; la ficha del ventilador torre Coldex CX-FANT4301 indica control remoto y temporizador."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta un ventilador en Tiendas EFE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El precio puede variar según la marca, el formato, la potencia y las promociones vigentes. Consulta el precio actualizado en la categoría de ventiladores de Tiendas EFE y en la ficha del modelo que te interesa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde comprar ventiladores en Perú?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Tiendas EFE puedes revisar modelos, especificaciones, precio y disponibilidad. Consulta las opciones de entrega o retiro que aparezcan para cada producto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Un ventilador enfría el ambiente como un aire acondicionado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No funcionan de la misma manera: el ventilador mueve el aire y genera una sensación de brisa, mientras que el aire acondicionado utiliza un sistema de refrigeración."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

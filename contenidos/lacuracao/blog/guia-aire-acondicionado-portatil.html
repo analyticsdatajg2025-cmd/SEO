@@ -1,0 +1,238 @@
+<style>
+
+.lc-aire{--tinta:#202124;--enlace:#292929;--sol:#ffcc00;--borde:#c8c8c8;--claro:#fff8db;max-width:960px;margin:0 auto;color:#292929;font:16px/1.65 Arial,Helvetica,sans-serif;text-align:left;overflow-wrap:break-word}
+.lc-aire *{box-sizing:border-box}
+.lc-aire :is(h1,h2,h3,p,li,summary,td,th){font-family:inherit;letter-spacing:normal;text-align:left;text-transform:none;color:inherit}
+.lc-aire :is(h1,h2,h3){color:var(--tinta);font-weight:700;line-height:1.25}
+.lc-aire h1{font-size:clamp(30px,4.5vw,48px);margin:10px 0 16px}
+.lc-aire h2{font-size:clamp(23px,3vw,30px);margin:36px 0 14px}
+.lc-aire h3{font-size:19px;margin:20px 0 8px}
+.lc-aire :is(p,li){font-size:16px;line-height:1.65;margin:0 0 14px}
+.lc-aire :is(ul,ol){padding:0 0 0 23px;margin:12px 0 20px}
+.lc-aire li{margin-bottom:8px}
+.lc-aire a{color:var(--enlace);text-decoration:underline;text-decoration-color:#ab8700;text-underline-offset:3px}
+.lc-aire a:hover{text-decoration-color:var(--tinta)}
+.lc-aire :focus-visible{outline:3px solid #836600;outline-offset:3px}
+.lc-aire [id]{scroll-margin-top:100px}
+.lc-aire .lc-nav{border-block:1px solid var(--borde);display:flex;gap:8px 20px;flex-wrap:wrap;padding:13px 0;font-weight:700;margin:20px 0}
+.lc-aire .lc-nota{background:var(--claro);padding:16px 20px;border-left:5px solid var(--sol);margin:20px 0}
+.lc-aire .lc-tabla{overflow-x:auto;margin:20px 0;border:1px solid #666;border-radius:8px}
+.lc-aire table{width:100%;min-width:570px;border-collapse:collapse;background:white}
+.lc-aire :is(td,th){font-size:14px;line-height:1.45;padding:12px;border:1px solid #888;vertical-align:top}
+.lc-aire thead th{background:#272727;color:white}
+.lc-aire tbody tr:nth-child(even){background:#fff9e6}
+.lc-aire .lc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.lc-aire .lc-card{border:1px solid var(--borde);border-radius:12px;background:white;padding:15px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.lc-aire .lc-card h3{margin:0 0 8px}
+.lc-aire .lc-card a{margin-top:auto;font-weight:700}
+.lc-aire .lc-widget{display:none}
+.lc-aire .lc-widget:has(.product-item){display:block}
+.lc-aire .lc-widget:has(.product-item) + .lc-grid{display:none}
+.lc-aire .lc-widget .product-items{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.lc-aire .lc-widget .product-item{width:auto!important;min-width:0!important;float:none!important;margin:0!important}
+.lc-aire .lc-widget .product-item-info{width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+.lc-aire .lc-widget .product-image-container{max-width:100%}
+.lc-aire .lc-widget .product-item-actions{display:flex;flex-wrap:wrap;gap:6px}
+.lc-aire details{border-top:1px solid var(--borde)}
+.lc-aire details:last-of-type{border-bottom:1px solid var(--borde)}
+.lc-aire summary{cursor:pointer;padding:15px 0;font-weight:700;color:var(--tinta)}
+.lc-aire .lc-cta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;padding:22px;background:#252525;color:white;border-radius:12px;margin:26px 0}
+.lc-aire .lc-cta strong{font-size:20px;color:white}
+.lc-aire .lc-cta a{background:var(--sol);color:#202124;padding:12px 18px;border-radius:24px;font-weight:700;text-decoration:none}
+.lc-aire .lc-widget .block-products-list{margin:18px 0 26px;clear:both}
+.lc-aire .lc-widget .block-title{display:none}
+.lc-aire .lc-widget .product-items{gap:24px!important;padding:4px 2px 12px!important;width:100%!important}
+.lc-aire .lc-widget li.product-item{padding:16px!important;background:#fff;border:1px solid var(--borde);border-radius:12px;box-sizing:border-box;list-style:none}
+.lc-aire .lc-widget .product-item-photo,.lc-aire .lc-widget .product-image-container{display:block;width:100%!important}
+.lc-aire .lc-widget .product-image-photo{width:100%!important;height:auto!important;max-width:100%}
+.lc-aire .lc-widget .product-item-name{display:block;margin:10px 0 8px;font-size:14px;line-height:1.35}
+.lc-aire .lc-widget .product-item-name a{text-decoration:none}
+.lc-aire .lc-grid{gap:24px}
+@media(max-width:1023px){
+.lc-aire .lc-widget .product-items{display:flex!important;flex-wrap:nowrap;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.lc-aire .lc-widget li.product-item{flex:0 0 min(64%,250px);scroll-snap-align:start}
+}
+@media(max-width:680px){.lc-aire .lc-grid{grid-template-columns:1fr}.lc-aire :is(td,th){padding:9px}}
+
+.lc-aire .lc-car{position:relative;margin:18px 0 26px}
+.lc-aire .lc-car .block-title{display:none}
+.lc-aire .lc-car .block-products-list{margin:0!important}
+.lc-aire .lc-car .product-items{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:0!important;padding:4px 2px 12px!important;list-style:none;width:100%!important;scrollbar-width:thin}
+.lc-aire .lc-car li.product-item{flex:0 0 calc((100% - 48px)/4)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:14px!important;float:none!important;background:#fff;border:1px solid var(--borde);border-radius:12px;box-sizing:border-box;scroll-snap-align:start;list-style:none}
+.lc-aire .lc-car .product-item-info{width:100%!important;min-width:0!important;max-width:none!important}
+.lc-aire .lc-car .product-item-photo,.lc-aire .lc-car .product-image-container{display:block;width:100%!important}
+.lc-aire .lc-car .product-image-photo{width:100%!important;height:auto!important;max-width:100%}
+.lc-aire .lc-car .product-item-name{display:block;margin:10px 0 8px;font-size:14px;line-height:1.35}
+.lc-aire .lc-car .product-item-name a{text-decoration:none}
+.lc-aire .lc-car-btn{position:absolute;top:36%;z-index:5;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--borde);background:#fff;color:#202124;font:700 22px/1 Arial;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.lc-aire .lc-car-prev{left:-14px}
+.lc-aire .lc-car-next{right:-14px}
+.lc-aire .lc-car-btn[disabled]{opacity:.35;cursor:default}
+.lc-aire .lc-car-btn[hidden]{display:none}
+@media(max-width:1023px){.lc-aire .lc-car li.product-item{flex-basis:calc((100% - 16px)/2)!important}.lc-aire .lc-car-prev{left:-6px}.lc-aire .lc-car-next{right:-6px}}
+@media(max-width:680px){.lc-aire .lc-car .product-items{gap:12px!important}.lc-aire .lc-car li.product-item{flex-basis:calc((100% - 12px)/2)!important;padding:10px!important}.lc-aire .lc-car-btn{width:34px;height:34px}}
+</style>
+<article class="lc-aire">
+<p>Si buscas un <strong>aire acondicionado portátil</strong> para tu dormitorio, sala u oficina, empieza por medir el espacio y revisar la salida de aire. En esta guía de La Curacao encontrarás criterios para comparar BTU, instalación y consumo antes de elegir un modelo.</p>
+<nav class="lc-nav" aria-label="Contenido de la guía"><a href="#elegir">Cómo elegir</a><a href="#comparacion">Comparación</a><a href="#modelos">Modelos</a><a href="#instalacion">Instalación</a><a href="#preguntas">Preguntas frecuentes</a></nav>
+<h2 id="elegir">Cómo elegir un aire acondicionado portátil</h2>
+<p>La capacidad de enfriamiento suele expresarse en BTU/h. Para elegir, compara la cobertura que declara el fabricante y ten en cuenta el tamaño del ambiente, la altura del techo y la entrada de sol.</p>
+<div class="lc-nota"><strong>Antes de comprar</strong><p>Mide el largo y el ancho del cuarto. Un ambiente de 3 × 4 m tiene 12 m². Revisa también si la ventana admite el kit de salida del equipo.</p></div>
+<h3>BTU y tamaño del ambiente</h3>
+<p>Una capacidad mayor puede ser útil cuando hay mucha entrada de calor. Un equipo sobredimensionado también puede resultar poco eficiente. Consulta la cobertura de cada modelo y solicita orientación técnica si el espacio tiene techos altos o recibe sol directo.</p>
+<h3>Consumo eléctrico y ruido</h3>
+<p>Revisa la potencia eléctrica en watts, los niveles de ruido y los modos disponibles. Para una estimación de energía, multiplica la potencia en kW por las horas de uso. El consumo real depende de la temperatura y del funcionamiento del compresor.</p>
+<h2 id="comparacion">Tabla comparativa de aires acondicionados portátiles</h2>
+<div class="lc-tabla" role="region" aria-label="Comparación de modelos" tabindex="0"><table><thead><tr><th scope="col">Modelo</th><th scope="col">Capacidad anunciada</th><th scope="col">Qué revisar</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html">Imaco AC9010G 9,000 BTU</a></th><td>9,000 BTU</td><td>Su ficha indica funciones de frío, ventilación y deshumidificación. Revisa la cobertura indicada por el vendedor.</td></tr><tr><th scope="row"><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-3-en-1-2036400033010501042702202607444174660.html">Kendal 9,000 BTU 3 en 1</a></th><td>9,000 BTU</td><td>Una alternativa de 9,000 BTU con funciones 3 en 1. Comprueba los accesorios y las condiciones de entrega.</td></tr><tr><th scope="row"><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html">Sole SOLAIR012 12,000 BTU</a></th><td>12,000 BTU</td><td>Su ficha describe modos de frío, ventilación y deshumidificación, además de temporizador y control remoto.</td></tr>
+</tbody></table></div>
+<p>Las capacidades corresponden a las denominaciones de las fichas consultadas. Confirma las especificaciones, el precio y la disponibilidad en cada producto.</p>
+<h2 id="modelos">Aires acondicionados portátiles en La Curacao</h2>
+<p>Consulta las fichas para ver las características y las condiciones de compra de cada modelo. Usa las flechas o desliza para ver más equipos, incluidos modelos split de pared.</p>
+<div class="lc-widget lc-car">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="6" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`AM7345975438975855MP`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`33010501044000MP`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`33010500044000MP`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`AM687564875875855MP`^],`1--5`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`M02038301`^],`1--6`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`PEINVFS-24UI_B`^]^]"}}</div>
+<div class="lc-grid">
+<section class="lc-card"><h3>Imaco AC9010G 9,000 BTU</h3><p>Su ficha indica funciones de frío, ventilación y deshumidificación. Revisa la cobertura indicada por el vendedor.</p><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html">Ver producto →</a></section><section class="lc-card"><h3>Kendal 9,000 BTU 3 en 1</h3><p>Una alternativa de 9,000 BTU con funciones 3 en 1. Comprueba los accesorios y las condiciones de entrega.</p><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-3-en-1-2036400033010501042702202607444174660.html">Ver producto →</a></section><section class="lc-card"><h3>Sole SOLAIR012 12,000 BTU</h3><p>Su ficha describe modos de frío, ventilación y deshumidificación, además de temporizador y control remoto.</p><a href="https://www.lacuracao.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html">Ver producto →</a></section>
+</div>
+<h2 id="instalacion">Cómo instalar un aire acondicionado portátil</h2>
+<ol>
+<li><strong>Revisa la ventana.</strong> Comprueba que el panel y el adaptador sean compatibles con su apertura.</li>
+<li><strong>Ubica el equipo.</strong> Colócalo sobre una superficie nivelada y respeta las distancias y el tiempo de espera indicados en el manual.</li>
+<li><strong>Conecta la manguera.</strong> Lleva el aire caliente al exterior, evita dobleces y sella los espacios alrededor del panel.</li>
+<li><strong>Comprueba el drenaje.</strong> Sigue las instrucciones del fabricante para gestionar la condensación y usa una toma eléctrica adecuada para el equipo.</li>
+</ol>
+<h2>¿Qué hacer si el aire acondicionado portátil no enfría?</h2>
+<p>Comprueba que esté en modo frío, que la temperatura seleccionada sea inferior a la del ambiente y que la manguera descargue al exterior. Con el equipo apagado y desconectado, limpia el filtro según el manual. Si el problema continúa, consulta al servicio técnico.</p>
+<h2>Otras opciones para climatizar tu hogar</h2>
+<p>Si solo necesitas mover el aire, explora los <a href="https://www.lacuracao.pe/electrohogar/climatizacion/ventiladores.html">ventiladores de La Curacao</a>. También puedes revisar otras opciones de <a href="https://www.lacuracao.pe/electrohogar/climatizacion.html">climatización para el hogar</a> o comparar la categoría de <a href="https://www.lacuracao.pe/electrohogar/climatizacion/aires-acondicionados.html">aires acondicionados</a>.</p>
+<h2 id="otros">Otros productos que pueden refrescarte</h2>
+<p>Si no puedes llevar una manguera al exterior, un <strong>enfriador de aire</strong> usa agua para refrescar por evaporación y rinde mejor en ambientes secos y ventilados. También puedes sumar un ventilador de techo, de pared o de cuello para mover el aire justo donde lo necesitas. Revisa más opciones en <a href="https://www.lacuracao.pe/electrohogar/climatizacion.html">climatización</a>.</p>
+<div class="lc-car">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="8" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`3120SOLRAP001`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`3120SOLRAP002`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`YQ4520036955855MP`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`206008333340MP`^],`1--5`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`NF-001-B BORD`^],`1--6`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`NF-001-W BORD`^],`1--7`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`V2000 BORD`^],`1--8`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`FW450`^]^]"}}</div>
+<h2 id="ventiladores">Ventiladores para acompañar tu aire acondicionado</h2>
+<p>Un ventilador mueve el aire y ayuda a repartir el frío por todo el ambiente. Compara modelos de torre, de pedestal, box y 3 en 1 en la categoría de <a href="https://www.lacuracao.pe/electrohogar/climatizacion/ventiladores.html">ventiladores de La Curacao</a>.</p>
+<div class="lc-car">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="8" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`CX-FANT4301`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`15752 PGNE BORD`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`IVA13`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`FSM370P`^],`1--5`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`CX-FANM1832`^],`1--6`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`15718R NE BORD`^],`1--7`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`CX-FANA2070`^],`1--8`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`15830 NE BORD`^]^]"}}</div>
+<h2 id="preguntas">Preguntas frecuentes sobre el aire acondicionado portátil</h2>
+<details><summary>¿Cuántos BTU necesito para un cuarto de 3 × 4 metros?</summary><p>El cuarto tiene 12 m². Compara la cobertura declarada de cada modelo y considera la altura del techo, la exposición al sol y la cantidad de personas.</p></details><details><summary>¿Cuántos metros cuadrados cubre un aire acondicionado portátil de 9,000 BTU?</summary><p>La cobertura depende del modelo y de las condiciones del ambiente. Consulta la ficha técnica y considera el aislamiento y la entrada de calor.</p></details><details><summary>¿Se puede usar un aire acondicionado portátil sin ventana?</summary><p>Para enfriar, un equipo con compresor debe expulsar el aire caliente al exterior. Revisa si el fabricante admite otra salida compatible.</p></details><details><summary>¿Cómo saber si un aire acondicionado portátil consume mucha electricidad?</summary><p>Revisa la potencia eléctrica en watts y las horas de uso. Para estimar el consumo en kWh, multiplica los kW por las horas de funcionamiento. El consumo real varía con el ciclo del compresor.</p></details><details><summary>¿Hay que ponerle agua a un aire acondicionado portátil?</summary><p>Los equipos con compresor normalmente no requieren llenar un tanque para enfriar. Pueden generar condensación. Consulta el manual para saber cómo drenarla.</p></details><details><summary>¿Es igual un enfriador de aire y un aire acondicionado portátil?</summary><p>Un enfriador evaporativo usa agua y funciona mejor en ambientes secos. Un aire acondicionado con compresor extrae calor y lo expulsa al exterior.</p></details><details><summary>¿Cuánto cuesta un aire acondicionado portátil en La Curacao?</summary><p>El precio depende del modelo, el vendedor y las promociones vigentes. Revisa la ficha del producto para conocer el precio y las opciones de entrega.</p></details>
+<div class="lc-cta"><strong>Encuentra el equipo para tu ambiente</strong><a href="https://www.lacuracao.pe/electrohogar/climatizacion/aires-acondicionados.html">Ver aires acondicionados →</a></div>
+<p><small>Precios, vendedores y disponibilidad sujetos a cambios. Consulta las condiciones de cada ficha antes de comprar.</small></p>
+</article>
+<script>
+(function(){document.querySelectorAll('.lc-aire .lc-car').forEach(function(c){var l=c.querySelector('.product-items');if(!l||c.querySelector('.lc-car-btn'))return;function mk(cls,txt,dir,lab){var b=document.createElement('button');b.type='button';b.className='lc-car-btn '+cls;b.setAttribute('aria-label',lab);b.textContent=txt;b.addEventListener('click',function(){var g=parseFloat(getComputedStyle(l).columnGap)||16;l.scrollBy({left:dir*(l.clientWidth+g),behavior:'smooth'})});c.appendChild(b);return b}var p=mk('lc-car-prev','\u2039',-1,'Ver productos anteriores'),n=mk('lc-car-next','\u203A',1,'Ver más productos');function up(){var none=l.scrollWidth-l.clientWidth<6;p.hidden=n.hidden=none;p.disabled=l.scrollLeft<6;n.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-6}l.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up()})})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.lacuracao.pe/#organization",
+      "name": "La Curacao",
+      "url": "https://www.lacuracao.pe/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.lacuracao.pe/blog/post/guia-aire-acondicionado-portatil#articulo",
+      "url": "https://www.lacuracao.pe/blog/post/guia-aire-acondicionado-portatil",
+      "mainEntityOfPage": "https://www.lacuracao.pe/blog/post/guia-aire-acondicionado-portatil",
+      "headline": "¿Qué aire acondicionado portátil elegir según tu ambiente?",
+      "description": "Conoce cómo elegir un aire acondicionado portátil según los BTU, el tamaño de tu cuarto y la instalación. Compara modelos en La Curacao.",
+      "inLanguage": "es-PE",
+      "author": {
+        "@id": "https://www.lacuracao.pe/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.lacuracao.pe/#organization"
+      },
+      "articleSection": "Climatización"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.lacuracao.pe/blog/post/guia-aire-acondicionado-portatil#modelos",
+      "name": "Aires acondicionados portátiles en La Curacao",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Imaco AC9010G 9,000 BTU",
+          "url": "https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-imaco-ac9010g-35065855am7345975438972402202603113730016.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kendal 9,000 BTU 3 en 1",
+          "url": "https://www.lacuracao.pe/aire-acondicionado-portatil-9000-btu-3-en-1-2036400033010501042702202607444174660.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sole SOLAIR012 12,000 BTU",
+          "url": "https://www.lacuracao.pe/aire-acondicionado-portatil-12000-btu-blanco-sole-solair012-35065855am687564875872402202603113731578.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.lacuracao.pe/blog/post/guia-aire-acondicionado-portatil#preguntas",
+      "inLanguage": "es-PE",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuántos BTU necesito para un cuarto de 3 × 4 metros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El cuarto tiene 12 m². Compara la cobertura declarada de cada modelo y considera la altura del techo, la exposición al sol y la cantidad de personas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos metros cuadrados cubre un aire acondicionado portátil de 9,000 BTU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La cobertura depende del modelo y de las condiciones del ambiente. Consulta la ficha técnica y considera el aislamiento y la entrada de calor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se puede usar un aire acondicionado portátil sin ventana?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para enfriar, un equipo con compresor debe expulsar el aire caliente al exterior. Revisa si el fabricante admite otra salida compatible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo saber si un aire acondicionado portátil consume mucha electricidad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revisa la potencia eléctrica en watts y las horas de uso. Para estimar el consumo en kWh, multiplica los kW por las horas de funcionamiento. El consumo real varía con el ciclo del compresor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay que ponerle agua a un aire acondicionado portátil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los equipos con compresor normalmente no requieren llenar un tanque para enfriar. Pueden generar condensación. Consulta el manual para saber cómo drenarla."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es igual un enfriador de aire y un aire acondicionado portátil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un enfriador evaporativo usa agua y funciona mejor en ambientes secos. Un aire acondicionado con compresor extrae calor y lo expulsa al exterior."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta un aire acondicionado portátil en La Curacao?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El precio depende del modelo, el vendedor y las promociones vigentes. Revisa la ficha del producto para conocer el precio y las opciones de entrega."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

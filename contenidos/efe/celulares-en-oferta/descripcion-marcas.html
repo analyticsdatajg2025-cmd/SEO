@@ -1,0 +1,32 @@
+<style>
+.filter-options-item.stock_delivery,.filter-options-item.is_seller_product{display:none!important}
+.efe-celof-top{font-size:14px;line-height:1.55;text-align:left;margin:0 0 14px;padding:0 20px;box-sizing:border-box}
+.efe-celof-top p{font-size:14px;margin:0 0 10px}
+.efe-celof-slider{position:relative;background:#ededeb}
+.efe-celof-marcas{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:14px 56px 10px;margin:0;list-style:none;scrollbar-width:none}
+.efe-celof-marcas::-webkit-scrollbar{display:none}
+.efe-celof-marcas li{flex:0 0 16.666%;scroll-snap-align:start;margin:0;list-style:none;text-align:center}
+.efe-celof-marcas a{display:block;color:#242424;font-size:16px;text-decoration:none}
+.efe-celof-marcas img{display:block;width:120px;height:120px;object-fit:contain;margin:0 auto 6px}
+.efe-celof-marcas span{display:block}
+.efe-celof-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:92px;border:0;background:#1c1c1c;color:#ffcc00;font-size:30px;line-height:1;cursor:pointer;z-index:2;padding:0}
+.efe-celof-prev{left:0;border-radius:0 92px 92px 0}
+.efe-celof-next{right:0;border-radius:92px 0 0 92px}
+@media (max-width:1023px){.efe-celof-marcas li{flex-basis:33.333%}.efe-celof-marcas img{width:84px;height:84px}.efe-celof-marcas a{font-size:14px}.efe-celof-marcas{padding:12px 40px 8px}.efe-celof-arrow{width:34px;height:68px;font-size:24px}}
+</style>
+<div class="efe-celof-top">
+<p>Encuentra celulares con descuento de Samsung, Xiaomi, Apple, Motorola y más marcas. Filtra por precio o marca y revisa el precio vigente en cada ficha.</p>
+<div class="efe-celof-slider">
+<button type="button" class="efe-celof-arrow efe-celof-prev" aria-label="Marcas anteriores" onclick="var u=this.parentNode.querySelector('ul');u.scrollBy({left:-u.clientWidth/2,behavior:'smooth'})">&#8249;</button>
+<ul class="efe-celof-marcas" aria-label="Celulares por marca">
+<li><a href="https://www.efe.com.pe/efe/apple-celulare2.html"><img src="https://www.efe.com.pe/media/wysiwyg/Dise_o_sin_t_tulo_9_.png" alt="Celulares Apple" width="120" height="120" loading="lazy"><span>Apple</span></a></li>
+<li><a href="https://www.efe.com.pe/efe/samsung-celulares.html"><img src="https://www.efe.com.pe/media/wysiwyg/SAMSUNG_3.png" alt="Celulares Samsung" width="120" height="120" loading="lazy"><span>Samsung</span></a></li>
+<li><a href="https://www.efe.com.pe/efe/celulares-xiaomi.html"><img src="https://www.efe.com.pe/media/wysiwyg/N17PRO5GBLK--boton.png" alt="Celulares Xiaomi" width="120" height="120" loading="lazy"><span>Xiaomi</span></a></li>
+<li><a href="https://www.efe.com.pe/efe/honor.html"><img src="https://www.efe.com.pe/media/wysiwyg/HONOR_2.png" alt="Celulares Honor" width="120" height="120" loading="lazy"><span>Honor</span></a></li>
+<li><a href="https://www.efe.com.pe/efe/motorola.html"><img src="https://www.efe.com.pe/media/wysiwyg/MOTOROLA.png" alt="Celulares Motorola" width="120" height="120" loading="lazy"><span>Motorola</span></a></li>
+<li><a href="https://www.efe.com.pe/efe/oppo-celulares.html"><img src="https://www.efe.com.pe/media/wysiwyg/OPPO.png" alt="Celulares Oppo" width="120" height="120" loading="lazy"><span>Oppo</span></a></li>
+<li><a href="https://www.efe.com.pe/efe/zte.html"><img src="https://www.efe.com.pe/media/wysiwyg/ZTE.png" alt="Celulares ZTE" width="120" height="120" loading="lazy"><span>ZTE</span></a></li>
+</ul>
+<button type="button" class="efe-celof-arrow efe-celof-next" aria-label="Más marcas" onclick="var u=this.parentNode.querySelector('ul');u.scrollBy({left:u.clientWidth/2,behavior:'smooth'})">&#8250;</button>
+</div>
+</div>

@@ -1,0 +1,462 @@
+<style>
+.efe-seo-celof {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.efe-seo-celof h2,
+.efe-seo-celof h3 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.6;
+    color: #222222;
+    margin: 20px 0 12px;
+}
+
+.efe-seo-celof p,
+.efe-seo-celof li,
+.efe-seo-celof td,
+.efe-seo-celof th {
+    font-size: 14px !important;
+    line-height: 1.7;
+    color: #222222;
+}
+
+.efe-seo-celof p {
+    margin: 0 0 12px;
+}
+
+.efe-seo-celof ul {
+    padding-left: 22px;
+    margin: 0 0 15px;
+}
+
+.efe-seo-celof li {
+    margin-bottom: 8px;
+}
+
+.efe-seo-celof a {
+    color: #0056a6;
+    text-decoration: underline;
+    font-size: inherit;
+}
+
+.efe-seo-celof a:hover {
+    color: #003b75;
+}
+
+.efe-seo-celof .efe-celof-title {
+    text-transform: uppercase;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 15px;
+    margin: 0 0 18px;
+}
+
+.efe-seo-celof .efe-celof-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.efe-seo-celof .efe-celof-content {
+    position: relative;
+    max-height: 190px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.efe-seo-celof .efe-celof-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.85) 65%,
+        #ffffff 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+.efe-seo-celof .efe-celof-toggle:checked ~ .efe-celof-content {
+    max-height: none;
+    overflow: visible;
+}
+
+.efe-seo-celof .efe-celof-toggle:checked ~ .efe-celof-content::after,
+.efe-seo-celof .efe-celof-content:focus-within::after {
+    display: none;
+}
+
+.efe-seo-celof .efe-celof-content:focus-within {
+    max-height: none;
+    overflow: visible;
+}
+
+.efe-seo-celof .efe-celof-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px !important;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+}
+
+.efe-seo-celof .efe-celof-button:hover {
+    color: #0056a6;
+}
+
+.efe-seo-celof .efe-celof-toggle:focus-visible ~ .efe-celof-button {
+    outline: 2px solid #0056a6;
+    outline-offset: 3px;
+}
+
+.efe-seo-celof .efe-celof-button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -4px;
+}
+
+.efe-seo-celof .efe-celof-less {
+    display: none;
+}
+
+.efe-seo-celof .efe-celof-toggle:checked ~ .efe-celof-button .efe-celof-more {
+    display: none;
+}
+
+.efe-seo-celof .efe-celof-toggle:checked ~ .efe-celof-button .efe-celof-less {
+    display: inline;
+}
+
+.efe-seo-celof .efe-celof-toggle:checked ~ .efe-celof-button::after {
+    transform: rotate(225deg);
+    margin-top: 4px;
+}
+
+.efe-seo-celof .efe-celof-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 24px;
+}
+
+.efe-seo-celof table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 14px !important;
+    background: #ffffff;
+}
+
+.efe-seo-celof th,
+.efe-seo-celof td {
+    border: 1px solid #777777;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.efe-seo-celof thead th {
+    background: #eeeeee;
+    font-weight: 700;
+}
+
+.efe-seo-celof tbody th {
+    background: #f8f8f8;
+    font-weight: 600;
+}
+
+.efe-seo-celof .efe-celof-faq {
+    width: 100%;
+    margin: 15px 0 20px;
+}
+
+.efe-seo-celof .efe-celof-faq details {
+    border-bottom: 1px solid #cccccc;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.efe-seo-celof .efe-celof-faq details:first-child {
+    border-top: 1px solid #cccccc;
+}
+
+.efe-seo-celof .efe-celof-faq summary {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px !important;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #222222;
+    cursor: pointer;
+    list-style: none !important;
+}
+
+.efe-seo-celof .efe-celof-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.efe-seo-celof .efe-celof-faq summary::marker {
+    content: "";
+}
+
+.efe-seo-celof .efe-celof-faq summary::after {
+    content: "+" !important;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.efe-seo-celof .efe-celof-faq details[open] summary::after {
+    content: "−" !important;
+}
+
+.efe-seo-celof .efe-celof-faq details p {
+    margin: 14px 0 5px;
+}
+
+.efe-seo-celof .efe-celof-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 15px 0;
+}
+
+@media (max-width: 768px) {
+    .efe-seo-celof {
+        padding: 16px;
+        margin: 15px 0;
+        border-radius: 10px;
+    }
+
+    .efe-seo-celof .efe-celof-content {
+        max-height: 200px;
+    }
+
+    .efe-seo-celof th,
+    .efe-seo-celof td {
+        padding: 10px;
+    }
+
+    .efe-seo-celof .efe-celof-faq summary {
+        gap: 12px;
+    }
+}
+</style>
+<section class="efe-seo-celof" aria-label="Información sobre celulares en oferta en Tiendas EFE">
+  <h2 class="efe-celof-title">CELULARES EN OFERTA</h2>
+  <input class="efe-celof-toggle" type="checkbox" id="efe-celof-toggle" aria-controls="efe-celof-content" aria-label="Mostrar u ocultar información sobre celulares en oferta">
+  <div class="efe-celof-content" id="efe-celof-content">
+  <h2>Celulares en oferta en Tiendas EFE</h2>
+  <p>Compara celulares en oferta para estudiar, trabajar, tomar fotografías y entretenerte. En Tiendas EFE puedes revisar modelos de Samsung, Xiaomi, Apple y Motorola según disponibilidad. Consulta el precio vigente y las condiciones de compra en cada ficha.</p>
+  
+    <h2>¿Qué tipo de celular necesitas?</h2>
+    <ul>
+      <li><strong>Gama de entrada.</strong> Compara modelos para llamadas, mensajería y tareas cotidianas.</li>
+      <li><strong>Gama media.</strong> Evalúa pantalla, cámaras y rendimiento para un uso variado.</li>
+      <li><strong>Gama alta.</strong> Compara procesadores, cámaras y funciones avanzadas según tu presupuesto.</li>
+    </ul>
+    <h2>Celulares 4G y 5G</h2>
+    <p>Antes de elegir un celular 5G, verifica las bandas del modelo y la cobertura de tu operador. La velocidad también depende de la red y del plan contratado.</p>
+    <h2>Compara cámara, batería y memoria</h2>
+    <ul>
+      <li><strong>Cámara.</strong> Revisa enfoque, estabilización y grabación de video además de megapíxeles.</li>
+      <li><strong>Batería.</strong> Compara capacidad en mAh y potencia de carga compatible en W. La autonomía varía según el uso.</li>
+      <li><strong>Memoria.</strong> Distingue RAM física, RAM virtual y almacenamiento interno.</li>
+      <li><strong>Resistencia.</strong> Consulta las pruebas de caídas del fabricante. La clasificación IP se refiere al polvo y al agua bajo condiciones de prueba.</li>
+    </ul>
+    <h2>Modelos de celulares para comparar</h2>
+    <p>Consulta las fichas para comprobar precio, color, disponibilidad y especificaciones de cada variante.</p>
+    <ul>
+      <li><a href="https://www.efe.com.pe/galaxy-a17-256gb-negro-sm-a175fzkkltp.html">Samsung Galaxy A17 256 GB</a></li>
+      <li><a href="https://www.efe.com.pe/catalog/product/view/id/583964/s/xiaomi-redmi-note-15-256gb-8gb-morado-m-ps40428192/category/1254/">Xiaomi Redmi Note 15 256 GB</a></li>
+      <li><a href="https://www.efe.com.pe/iphone-15-de-128-gb-en-negro-mtp03be-a.html">Apple iPhone 15 128 GB</a></li>
+      <li><a href="https://www.efe.com.pe/moto-g47-4-128-gris-motog47gri128in.html">Motorola Moto G47 128 GB</a></li>
+    </ul>
+    <h2>Tabla para elegir un celular</h2>
+    <div class="efe-celof-table-wrap">
+      <table>
+        <thead><tr><th>Uso</th><th>Qué comparar</th><th>Qué revisar</th></tr></thead>
+        <tbody>
+          <tr><td>Estudio y trabajo</td><td>RAM y almacenamiento</td><td>Aplicaciones y autonomía</td></tr>
+          <tr><td>Fotografía</td><td>Cámara y estabilización</td><td>Video y fotos con poca luz</td></tr>
+          <tr><td>Juegos</td><td>Procesador y pantalla</td><td>Rendimiento sostenido y temperatura</td></tr>
+          <tr><td>Conectividad</td><td>4G o 5G y SIM</td><td>Bandas compatibles con tu operador</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Verifica el IMEI antes de comprar</h2>
+    <p>Marca *#06# para consultar el IMEI y compáralo con el código físico del equipo o su empaque. Revisa su estado en <a href="https://checatuimei.osiptel.gob.pe/">Checa tu IMEI de OSIPTEL</a>. Evita publicar el número.</p>
+    <h2>Preguntas frecuentes sobre celulares en oferta</h2>
+    <div class="efe-celof-faq">
+    <details><summary>¿Cómo elegir un celular en oferta?</summary><p>Compara el precio vigente, el almacenamiento, la memoria RAM, la cámara y la conectividad del modelo. Revisa también la garantía y las condiciones de entrega en la ficha del producto.</p></details>
+    <details><summary>¿Qué diferencia hay entre un celular 4G y uno 5G?</summary><p>Un celular 5G puede conectarse a redes 5G compatibles. La velocidad depende del equipo, la cobertura y el plan de tu operador. Un equipo 4G funciona en redes 4G compatibles.</p></details>
+    <details><summary>¿Qué significa el IMEI de un celular?</summary><p>El IMEI identifica al equipo móvil. Puedes consultarlo marcando *#06# y verificar su estado en la herramienta Checa tu IMEI de OSIPTEL. Evita compartirlo públicamente.</p></details>
+    <details><summary>¿Cuánta memoria necesita un celular?</summary><p>Depende de tus aplicaciones y archivos. Compara la RAM física para multitarea y el almacenamiento interno para fotos, videos y aplicaciones. Algunas fichas también mencionan RAM virtual.</p></details>
+    <details><summary>¿Qué debo revisar en la cámara de un celular?</summary><p>Además de los megapíxeles, revisa la estabilización, el enfoque, las opciones de video y las muestras disponibles. El resultado depende también de la iluminación y del procesamiento.</p></details>
+    <details><summary>¿Cómo saber si un celular resiste golpes?</summary><p>Consulta las pruebas y especificaciones del fabricante para el modelo exacto. Una clasificación IP se refiere al ingreso de polvo y agua bajo condiciones de prueba y no acredita resistencia a caídas.</p></details>
+    <details><summary>¿Qué marcas de celulares puedo comparar en Tiendas EFE?</summary><p>En el catálogo de Tiendas EFE puedes comparar modelos de Samsung, Xiaomi, Apple y Motorola, entre otras marcas según disponibilidad.</p></details>
+    <details><summary>¿Cuánto cuestan los celulares en oferta?</summary><p>El precio depende del modelo, la capacidad y la promoción vigente. Consulta el precio y las condiciones de compra en la ficha de cada celular de Tiendas EFE.</p></details>
+    </div>
+    <h2>Otras categorías de tecnología</h2>
+    <ul>
+      <li><a href="https://www.efe.com.pe/tecnologia/celulares/accesorios-de-celulares.html">Accesorios de celulares</a></li>
+      <li><a href="https://www.efe.com.pe/tecnologia/computacion/tablets-y-tabletas-graficas.html">Tablets</a></li>
+      <li><a href="https://www.efe.com.pe/tecnologia/computacion/laptops.html">Laptops</a></li>
+    </ul>
+    <h2>Guías del blog sobre celulares</h2>
+    <ul>
+      <li><a href="https://www.efe.com.pe/blog/post/los-10-mejores-celulares-calidad-precio-en-peru">Los 10 mejores celulares calidad-precio en Perú</a></li>
+      <li><a href="https://www.efe.com.pe/blog/post/los-7-celulares-mas-economicos-en-peru-con-buena-bateria">Los 7 celulares más económicos en Perú con buena batería</a></li>
+      <li><a href="https://www.efe.com.pe/blog/post/celulares-gamers-en-peru-los-mejores-modelos-para-jugar-free-fire-y-call-of-duty">Celulares gamers en Perú: los mejores modelos para jugar</a></li>
+      <li><a href="https://www.efe.com.pe/blog/post/iphone18-apple-tiendas-efe">iPhone 18 en Tiendas EFE</a></li>
+      <li><a href="https://www.efe.com.pe/blog/post/iphone-17-lanzamiento-caracteristicas-y-novedades-en-tecnologia-apple-2025">iPhone 17: lanzamiento, características y novedades</a></li>
+    </ul>
+    <p><a href="https://www.efe.com.pe/tecnologia/celulares/celulares-y-smartphones.html">Explora celulares y smartphones en Tiendas EFE</a>.</p>
+  
+</div>
+  <label class="efe-celof-button" for="efe-celof-toggle"><span class="efe-celof-more">Ver todo</span><span class="efe-celof-less">Ver menos</span></label>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.efe.com.pe/efe/celulares-en-oferta.html#webpage",
+      "url": "https://www.efe.com.pe/efe/celulares-en-oferta.html",
+      "name": "Celulares en oferta | Samsung, Xiaomi, Apple y más | Tiendas EFE",
+      "inLanguage": "es-PE",
+      "breadcrumb": {
+        "@id": "https://www.efe.com.pe/efe/celulares-en-oferta.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.efe.com.pe/efe/celulares-en-oferta.html#preguntas"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.efe.com.pe/efe/celulares-en-oferta.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tiendas EFE",
+          "item": "https://www.efe.com.pe/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Celulares en oferta",
+          "item": "https://www.efe.com.pe/efe/celulares-en-oferta.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.efe.com.pe/efe/celulares-en-oferta.html#preguntas",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo elegir un celular en oferta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compara el precio vigente, el almacenamiento, la memoria RAM, la cámara y la conectividad del modelo. Revisa también la garantía y las condiciones de entrega en la ficha del producto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué diferencia hay entre un celular 4G y uno 5G?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un celular 5G puede conectarse a redes 5G compatibles. La velocidad depende del equipo, la cobertura y el plan de tu operador. Un equipo 4G funciona en redes 4G compatibles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué significa el IMEI de un celular?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El IMEI identifica al equipo móvil. Puedes consultarlo marcando *#06# y verificar su estado en la herramienta Checa tu IMEI de OSIPTEL. Evita compartirlo públicamente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánta memoria necesita un celular?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de tus aplicaciones y archivos. Compara la RAM física para multitarea y el almacenamiento interno para fotos, videos y aplicaciones. Algunas fichas también mencionan RAM virtual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué debo revisar en la cámara de un celular?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Además de los megapíxeles, revisa la estabilización, el enfoque, las opciones de video y las muestras disponibles. El resultado depende también de la iluminación y del procesamiento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo saber si un celular resiste golpes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Consulta las pruebas y especificaciones del fabricante para el modelo exacto. Una clasificación IP se refiere al ingreso de polvo y agua bajo condiciones de prueba y no acredita resistencia a caídas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué marcas de celulares puedo comparar en Tiendas EFE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En el catálogo de Tiendas EFE puedes comparar modelos de Samsung, Xiaomi, Apple y Motorola, entre otras marcas según disponibilidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuestan los celulares en oferta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El precio depende del modelo, la capacidad y la promoción vigente. Consulta el precio y las condiciones de compra en la ficha de cada celular de Tiendas EFE."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

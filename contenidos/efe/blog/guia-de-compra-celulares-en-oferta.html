@@ -1,0 +1,250 @@
+<style>
+.efe-celof{--tinta:#102c56;--azul:#0049ae;--borde:#c3d3e6;--claro:#eef7ff;--sol:#ffda34;max-width:960px;margin:0 auto;color:#233955;font:16px/1.65 Arial,Helvetica,sans-serif;text-align:left;overflow-wrap:break-word}
+.efe-celof *{box-sizing:border-box}
+.efe-celof :is(h1,h2,h3,p,li,summary,td,th){font-family:inherit;letter-spacing:normal;text-align:left;text-transform:none;color:inherit}
+.efe-celof :is(h1,h2,h3){text-wrap:balance;color:var(--tinta);font-weight:750;line-height:1.2}
+.efe-celof h1{font-size:clamp(30px,4.5vw,48px);margin:10px 0 16px;letter-spacing:-.035em}
+.efe-celof h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.025em;margin:38px 0 14px}
+.efe-celof h3{font-size:19px;margin:22px 0 8px}
+.efe-celof :is(p,li){font-size:16px;line-height:1.65;margin:0 0 14px}
+.efe-celof :is(ul,ol){padding:0 0 0 23px;margin:12px 0 20px}
+.efe-celof li{margin:0 0 8px;padding-left:3px}
+.efe-celof li::marker{font-weight:bold;color:var(--azul)}
+.efe-celof a{color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+.efe-celof a:hover{text-decoration-thickness:2px}
+.efe-celof :focus-visible{outline:3px solid #e17400;outline-offset:3px}
+.efe-celof [id]{scroll-margin-top:110px}
+.efe-celof .ef-kicker{display:flex;align-items:center;gap:10px;text-transform:uppercase;color:var(--azul);font:bold 12px/1.4 Arial;letter-spacing:.13em;margin-bottom:8px}
+.efe-celof .ef-kicker:before{content:"";width:27px;height:5px;background:var(--sol)}
+.efe-celof .ef-intro{font-size:18px;line-height:1.6}
+.efe-celof .ef-nav{border-block:1px solid var(--borde);display:flex;gap:8px 24px;flex-wrap:wrap;padding:13px 0;font:bold 14px/1.5 Arial;margin:20px 0 26px}
+.efe-celof .ef-nav a{text-decoration:none}
+.efe-celof .ef-nav a:hover{text-decoration:underline}
+.efe-celof .ef-tabla{overflow:auto;margin:20px 0 10px;border-radius:8px;border:1px solid #778698}
+.efe-celof table{width:100%;min-width:665px;margin:0;border-collapse:collapse;table-layout:auto;background:white;font-variant-numeric:tabular-nums}
+.efe-celof :is(td,th){font-size:14px;line-height:1.48;padding:13px 12px;vertical-align:middle;border:1px solid #8896a6;border-top:0;border-left:0}
+.efe-celof thead th{background:#093d8d;color:white;font-weight:bold}
+.efe-celof th:first-child{width:20%}
+.efe-celof td:nth-child(3){width:17%}
+.efe-celof tr>:last-child{white-space:nowrap;border-right:0}
+.efe-celof tbody tr:last-child>*{border-bottom:0}
+.efe-celof tbody tr:nth-child(even){background:#f1f7ff}
+.efe-celof .ef-pie{font:14px/1.55 Arial;color:#465f77}
+.efe-celof .ef-nota{background:var(--claro);padding:16px 20px;border-left:5px solid #0c64cd;margin:20px 0}
+.efe-celof .ef-nativo{display:none}
+.efe-celof .ef-nativo:has(.product-item){display:block}
+.efe-celof .ef-nativo:has(.product-item) + .ef-grid{display:none}
+.efe-celof .ef-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,44%),1fr));gap:12px;margin-block:15px}
+.efe-celof .ef-producto{display:flex;flex-direction:column;align-items:flex-start;background:white;border:1px solid var(--borde);border-radius:12px;padding:14px;text-decoration:none;min-width:0;color:var(--tinta);line-height:1.35}
+.efe-celof .ef-producto:hover{border-color:#085fc9;box-shadow:0 3px 10px #14498e17}
+.efe-celof .ef-producto img{display:block;align-self:center;width:100%;max-width:175px;height:auto;aspect-ratio:1;object-fit:contain;font-size:12px}
+.efe-celof .ef-producto span{font:bold 12px/1.4 Arial;letter-spacing:.04em;color:var(--azul);margin:12px 0 4px}
+.efe-celof .ef-producto strong{font-size:16px;margin-bottom:16px}
+.efe-celof .ef-producto b{margin-top:auto;font:bold 14px/1.4 Arial;color:var(--azul)}
+.efe-celof .ef-cta{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:26px;background:#063c98;color:white;margin:28px 0 18px;border-radius:14px}
+.efe-celof .ef-cta strong{font:bold 23px/1.24 Arial;flex:1 1 280px;color:white}
+.efe-celof .ef-cta a{display:inline-block;background:var(--sol);color:#102c56;border-radius:30px;padding:13px 20px;text-decoration:none;font:bold 15px/1.35 Arial}
+.efe-celof .ef-cta a:hover{background:#ffeb85}
+.efe-celof details{border-top:1px solid var(--borde);padding:0}
+.efe-celof details:last-of-type{border-bottom:1px solid var(--borde)}
+.efe-celof summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;padding:16px 0;font-size:16px;line-height:1.4;font-weight:700;color:var(--tinta)}
+.efe-celof summary::-webkit-details-marker{display:none}
+.efe-celof summary:after{content:"+";font:24px/1 Arial;color:var(--azul)}
+.efe-celof details[open] summary:after{content:"−"}
+.efe-celof details[open] summary{color:var(--azul)}
+@media(max-width:680px){
+.efe-celof .ef-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.efe-celof .ef-producto{padding:10px}
+.efe-celof .ef-producto strong{font-size:15px}
+.efe-celof .ef-nav{gap:8px 17px}
+.efe-celof .ef-tabla th:first-child{position:sticky;left:0;background:#f2f7ff;box-shadow:1px 0 0 #8896a6}
+.efe-celof .ef-tabla thead th:first-child{background:#093d8d}
+.efe-celof .ef-tabla :is(th,td){padding:10px 9px}
+}
+
+.efe-celof .ef-top{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,3vw,34px);align-items:center}
+.efe-celof .ef-portada{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.efe-celof .ef-top h1{font-size:clamp(30px,3.55vw,42px);line-height:1.13;margin-bottom:18px;text-wrap:pretty}
+.efe-celof .ef-top p.ef-intro{font-size:17px;margin:0}
+.efe-celof .ef-tipos{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:0;list-style:none;counter-reset:gamer;margin-top:20px}
+.efe-celof .ef-tipos li{position:relative;padding:14px 0 14px 40px;border-top:1px solid var(--borde);margin:0;font-size:15px;counter-increment:gamer}
+.efe-celof .ef-tipos li::before{content:counter(gamer,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:700;color:var(--azul)}
+.efe-celof .ef-tipos strong{display:block;color:var(--tinta);font-size:17px}
+.efe-celof .ef-nota p{margin:0}
+.efe-celof .ef-tabla td:nth-child(3){width:auto}
+.efe-celof .ef-tabla th:first-child{width:19%}
+.efe-celof .ef-tabla a{overflow-wrap:anywhere}
+@media(max-width:760px){.efe-celof .ef-top,.efe-celof .ef-tipos{grid-template-columns:1fr}.efe-celof .ef-portada{max-width:480px;margin:auto}.efe-celof .ef-top h1{font-size:31px}}
+@media(min-width:681px){.efe-celof .ef-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.efe-celof .ef-tabla th small,.efe-celof .ef-producto small{display:block;font-size:12px;line-height:1.45;color:#475c77;font-weight:500;margin-top:5px;overflow-wrap:anywhere}
+.efe-celof .ef-tabla tr>:last-child{white-space:normal}
+.efe-celof .ef-tabla thead tr th:first-child{width:22%}
+.efe-celof .ef-tabla[aria-labelledby="ef-modelos"] table{min-width:760px}
+.efe-celof .ef-tabla[aria-labelledby="ef-modelos"] tr>:last-child{white-space:nowrap}
+.efe-celof .ef-tabla[aria-labelledby="ef-modelos"] tr>:first-child{width:20%}
+.efe-celof .ef-tabla[aria-labelledby="ef-modelos"] tr>:nth-child(4){width:16%}
+.efe-celof .ef-work .ef-producto{background:#f3f8ff;border-top:4px solid #0c56bf}
+.efe-celof .ef-work .ef-producto span{margin-top:0}
+.efe-celof .ef-producto span{font-size:12px;letter-spacing:0}
+.efe-celof .ef-producto img{max-width:190px}
+.efe-celof .ef-tabla[aria-labelledby="ef-planos"] tr>:nth-child(2){width:25%}
+.efe-celof .ef-nativo{position:relative;margin:18px 0 26px}
+.efe-celof .ef-nativo .block-title{display:none}
+.efe-celof .ef-nativo .block-products-list{margin:0!important;clear:both}
+.efe-celof .ef-nativo .product-items{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:0!important;padding:4px 2px 12px!important;list-style:none;width:100%!important;scrollbar-width:thin}
+.efe-celof .ef-nativo li.product-item{flex:0 0 calc((100% - 48px)/4)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:14px!important;float:none!important;background:#fff;border:1px solid var(--borde);border-radius:12px;box-sizing:border-box;scroll-snap-align:start;list-style:none}
+.efe-celof .ef-nativo li.product-item::marker{content:""}
+.efe-celof .ef-nativo .product-item-info{width:100%!important;min-width:0!important;max-width:none!important}
+.efe-celof .ef-nativo .product-item-photo,.efe-celof .ef-nativo .product-image-container{display:block;width:100%!important}
+.efe-celof .ef-nativo .product-image-photo{width:100%!important;height:auto!important;max-width:100%}
+.efe-celof .ef-nativo .product-item-name{display:block;margin:10px 0 8px;font-size:14px;line-height:1.35}
+.efe-celof .ef-nativo .product-item-name a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none;color:var(--tinta)}
+.efe-celof .ef-car-btn{position:absolute;top:36%;z-index:5;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--borde);background:#fff;color:#102c56;font:700 22px/1 Arial;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.efe-celof .ef-car-prev{left:-14px}
+.efe-celof .ef-car-next{right:-14px}
+.efe-celof .ef-car-btn[disabled]{opacity:.35;cursor:default}
+.efe-celof .ef-car-btn[hidden]{display:none}
+@media(max-width:1023px){.efe-celof .ef-nativo .product-items{gap:12px!important}.efe-celof .ef-nativo li.product-item{flex-basis:calc((100% - 12px)/2)!important;padding:10px!important}.efe-celof .ef-car-btn{width:34px;height:34px}.efe-celof .ef-car-prev{left:-6px}.efe-celof .ef-car-next{right:-6px}}
+.efe-celof .ef-top{grid-template-columns:1fr}
+.efe-celof .ef-kicker:before{content:none}
+</style>
+<article class="efe-celof" lang="es-PE">
+<p class="ef-intro">Clases, trabajos en grupo, redes, fotos y juegos: tu celular hace de todo. Si buscas <strong>celulares en oferta</strong> y tienes un presupuesto ajustado, esta guía de Tiendas EFE te ayuda a elegir bien sin pagar por lo que no vas a usar.</p>
+<nav class="ef-nav" aria-label="Secciones de la guía"><a href="#ef-perfil">Según tu día</a><a href="#ef-baratos">Económicos</a><a href="#ef-128">128 GB</a><a href="#ef-oferta">En oferta</a><a href="#ef-tips">Tips</a><a href="#ef-mas">Más para explorar</a><a href="#ef-faq">Preguntas frecuentes</a></nav>
+<h2 id="ef-perfil">Qué celular en oferta elegir según tu día a día</h2>
+<div class="ef-tabla" role="region" aria-labelledby="ef-perfil" tabindex="0"><table aria-labelledby="ef-perfil"><thead><tr><th scope="col">Si lo usas para</th><th scope="col">Prioriza</th><th scope="col">Revisa en la ficha</th></tr></thead><tbody>
+<tr><th scope="row">Clases y trabajos</th><td>Batería y almacenamiento</td><td>128 GB o más, carga rápida</td></tr>
+<tr><th scope="row">Redes y contenido</th><td>Cámara frontal y trasera</td><td>Estabilización y grabación de video</td></tr>
+<tr><th scope="row">Juegos</th><td>Procesador, RAM y pantalla</td><td>Frecuencia de actualización y batería</td></tr>
+<tr><th scope="row">Primer celular</th><td>Precio y facilidad de uso</td><td>Garantía y condiciones de entrega</td></tr>
+</tbody></table></div>
+<h2 id="ef-baratos">Celulares económicos con buena memoria</h2>
+<p>Los equipos de gama media con 256 GB te dan espacio para apps, fotos y archivos de clase. Compara opciones de <a href="https://www.efe.com.pe/efe/celulares-xiaomi.html">Xiaomi</a>, <a href="https://www.efe.com.pe/efe/motorola.html">Motorola</a>, <a href="https://www.efe.com.pe/efe/honor.html">Honor</a> y <a href="https://www.efe.com.pe/efe/samsung-celulares.html">Samsung</a>.</p>
+<div class="ef-nativo">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="9" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A175FZKKLTP`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A576BDBNLTP`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`EDGE70FUSAZUL`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`5109CCTS`^],`1--5`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`5109CJGW`^],`1--6`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A376BZAFLTP`^],`1--7`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MOTOG17BLUE2`^],`1--8`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`REDMI17BLK256`^],`1--9`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`NEO3GT-256-12AMA`^]^]"}}</div>
+<h2 id="ef-128">Celulares de 128 GB para empezar</h2>
+<p>Si guardas tus archivos en la nube y tu presupuesto es corto, un celular de 128 GB puede ser suficiente para estudiar y usar redes.</p>
+<div class="ef-nativo">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="10" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MTP03BE/A`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MOTOG47GRI128IN`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-S741BZKLLTP`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A566EZKBLTP`^],`1--5`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A075MZKELTP`^],`1--6`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`A7PROBLACK`^],`1--7`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`A5BLACK`^],`1--8`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MOTOG06VER128IN`^],`1--9`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`G05ROJO`^],`1--10`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`PS95378723`^]^]"}}</div>
+<h2 id="ef-oferta">Celulares en oferta en Tiendas EFE</h2>
+<p>Estos equipos figuran con descuento en Tiendas EFE. Las promociones cambian según la fecha y el stock: confirma el precio vigente en cada ficha o revisa todos los <a href="https://www.efe.com.pe/efe/celulares-en-oferta.html">celulares en oferta</a>.</p>
+<div class="ef-nativo">{{widget type="Magento\CatalogWidget\Block\Product\ProductsList" show_pager="0" products_count="11" template="Magento_CatalogWidget::product/widget/content/grid.phtml" conditions_encoded="^[`1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Combine`,`aggregator`:`any`,`value`:`1`,`new_child`:``^],`1--1`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`N17PRO5GBLU+BUN`^],`1--2`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`NOTE17BLK+BUND`^],`1--3`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SIGNAT1TBNEGIN`^],`1--4`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`RAZR70ULTR1TBCO`^],`1--5`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MOTO GREEN G06`^],`1--6`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-A576BDBNLTP`^],`1--7`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SM-S948BZKMLTP`^],`1--8`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`MOTOG06AZL128IN`^],`1--9`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`N17PRO5GBLK+BUN`^],`1--10`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`NOTE17BLUE+BUND`^],`1--11`:^[`type`:`Smile||ElasticsuiteVirtualCategory||Model||Rule||WidgetCondition||Product`,`attribute`:`sku`,`operator`:`^[^]`,`value`:`SIGNAT1TBOLIVIN`^]^]"}}</div>
+<h2 id="ef-tips">Tips para comprar tu celular sin pasarte del presupuesto</h2>
+<ul>
+<li><strong>Compara lo mismo con lo mismo.</strong> Misma capacidad y misma RAM entre modelos.</li>
+<li><strong>No pagues por lo que no usas.</strong> Si no juegas títulos pesados, no necesitas el procesador más potente.</li>
+<li><strong>Revisa la batería.</strong> Compara la capacidad en mAh y la potencia de carga.</li>
+<li><strong>Confirma la conectividad.</strong> Si eliges 5G, revisa las bandas y la cobertura de tu operador.</li>
+<li><strong>Verifica el IMEI.</strong> Al recibir el equipo, consulta <a href="https://checatuimei.osiptel.gob.pe/">Checa tu IMEI de OSIPTEL</a>.</li>
+</ul>
+<h2 id="ef-mas">Más para explorar en Tiendas EFE</h2>
+<ul>
+<li><a href="https://www.efe.com.pe/tecnologia/celulares/accesorios-de-celulares.html">Accesorios de celulares</a></li>
+<li><a href="https://www.efe.com.pe/tecnologia/computacion/laptops.html">Laptops para estudiar</a> y <a href="https://www.efe.com.pe/tecnologia/computacion/tablets-y-tabletas-graficas.html">tablets</a></li>
+<li><a href="https://www.efe.com.pe/efe/apple-celulare2.html">iPhone</a> y <a href="https://www.efe.com.pe/tecnologia/celulares/celulares-y-smartphones.html">todos los celulares</a></li>
+</ul>
+<p>También puedes leer: <a href="https://www.efe.com.pe/blog/post/los-7-celulares-mas-economicos-en-peru-con-buena-bateria">Los 7 celulares más económicos con buena batería</a>, <a href="https://www.efe.com.pe/blog/post/celulares-gamers-en-peru-los-mejores-modelos-para-jugar-free-fire-y-call-of-duty">Celulares gamers en Perú</a> y <a href="https://www.efe.com.pe/blog/post/los-10-mejores-celulares-calidad-precio-en-peru">Los 10 mejores celulares calidad-precio</a>.</p>
+<h2 id="ef-faq">Preguntas frecuentes sobre celulares en oferta</h2>
+<details><summary>¿Qué celular en oferta conviene para un estudiante?</summary><p>Uno con batería para todo el día, al menos 128 GB de almacenamiento y memoria RAM suficiente para clases virtuales, apuntes y redes sociales. Compara el precio vigente en la ficha.</p></details>
+<details><summary>¿Cuánta memoria necesita un celular para estudiar y jugar?</summary><p>Con 128 GB cubres apps de estudio y redes. Si descargas juegos pesados o grabas mucho video, 256 GB te dan más espacio.</p></details>
+<details><summary>¿Qué revisar en un celular para jugar?</summary><p>El procesador, la memoria RAM, la frecuencia de actualización de la pantalla y la batería. Revisa también cómo se comporta la temperatura en sesiones largas.</p></details>
+<details><summary>¿Cómo encontrar celulares baratos sin equivocarme?</summary><p>Define tu presupuesto, compara la misma capacidad entre marcas y revisa vendedor, garantía y condiciones de entrega antes de comprar.</p></details>
+<details><summary>¿Vale la pena un celular 5G si soy estudiante?</summary><p>Vale la pena si tu operador tiene cobertura 5G donde estudias o vives y el modelo es compatible con sus bandas. Si no, un 4G puede bastar.</p></details>
+<details><summary>¿Puedo comprar mi primer celular a cuotas?</summary><p>Depende de los medios de pago disponibles para cada producto. Revisa las opciones de financiamiento al momento de la compra.</p></details>
+<details><summary>¿Dónde ver celulares en oferta en Perú?</summary><p>En Tiendas EFE puedes revisar los <a href="https://www.efe.com.pe/efe/celulares-en-oferta.html">celulares en oferta</a> y filtrar por marca, precio y memoria.</p></details>
+<div class="ef-cta"><strong>Revisa todas las promociones vigentes</strong><a href="https://www.efe.com.pe/efe/celulares-en-oferta.html">Ver celulares en oferta →</a></div>
+<p class="ef-pie">Consulta el precio y la disponibilidad vigentes en la ficha de cada producto.</p>
+</article>
+<script>
+(function(){document.querySelectorAll('.efe-celof .ef-nativo').forEach(function(c){var l=c.querySelector('.product-items');if(!l||c.querySelector('.ef-car-btn'))return;function mk(cls,txt,dir,lab){var b=document.createElement('button');b.type='button';b.className='ef-car-btn '+cls;b.setAttribute('aria-label',lab);b.textContent=txt;b.addEventListener('click',function(){var g=parseFloat(getComputedStyle(l).columnGap)||16;l.scrollBy({left:dir*(l.clientWidth+g),behavior:'smooth'})});c.appendChild(b);return b}var p=mk('ef-car-prev','\u2039',-1,'Ver productos anteriores'),n=mk('ef-car-next','\u203A',1,'Ver más productos');function up(){var none=l.scrollWidth-l.clientWidth<6;p.hidden=n.hidden=none;p.disabled=l.scrollLeft<6;n.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-6}l.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up()})})();
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://www.efe.com.pe/blog/post/guia-de-compra-celulares-en-oferta#articulo",
+   "mainEntityOfPage": "https://www.efe.com.pe/blog/post/guia-de-compra-celulares-en-oferta",
+   "url": "https://www.efe.com.pe/blog/post/guia-de-compra-celulares-en-oferta",
+   "headline": "Celulares en oferta: guía para estudiantes y jóvenes",
+   "description": "Guía para elegir celulares en oferta en Tiendas EFE si eres estudiante: batería, memoria, juegos y presupuesto.",
+   "inLanguage": "es-PE",
+   "image": "https://www.efe.com.pe/media/mageplaza/blog/post/c/e/celulares-en-oferta-efe.jpg",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "author": {
+    "@type": "Organization",
+    "name": "Tiendas EFE",
+    "url": "https://www.efe.com.pe/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Tiendas EFE",
+    "url": "https://www.efe.com.pe/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.efe.com.pe/blog/post/guia-de-compra-celulares-en-oferta#preguntas",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Qué celular en oferta conviene para un estudiante?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Uno con batería para todo el día, al menos 128 GB de almacenamiento y memoria RAM suficiente para clases virtuales, apuntes y redes sociales. Compara el precio vigente en la ficha."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánta memoria necesita un celular para estudiar y jugar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Con 128 GB cubres apps de estudio y redes. Si descargas juegos pesados o grabas mucho video, 256 GB te dan más espacio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué revisar en un celular para jugar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "El procesador, la memoria RAM, la frecuencia de actualización de la pantalla y la batería. Revisa también cómo se comporta la temperatura en sesiones largas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo encontrar celulares baratos sin equivocarme?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Define tu presupuesto, compara la misma capacidad entre marcas y revisa vendedor, garantía y condiciones de entrega antes de comprar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Vale la pena un celular 5G si soy estudiante?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vale la pena si tu operador tiene cobertura 5G donde estudias o vives y el modelo es compatible con sus bandas. Si no, un 4G puede bastar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo comprar mi primer celular a cuotas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depende de los medios de pago disponibles para cada producto. Revisa las opciones de financiamiento al momento de la compra."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Dónde ver celulares en oferta en Perú?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En Tiendas EFE puedes revisar los celulares en oferta y filtrar por marca, precio y memoria."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
